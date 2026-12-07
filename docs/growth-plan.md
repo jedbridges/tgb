@@ -152,6 +152,10 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-07: programme page rows link to the free text when the page is indexable, and
+  each programme page links once to /translations/ (landing page to text or translations
+  page to buy click). Watch: visits to /translations/ and text pages from programme pages,
+  and `affiliate_click` with placement `text` or `translations`.
 - 2026-11-30: re-ran the edition verifier on current master and removed the one ISBN it
   proved wrong (A Modest Proposal pointed at a different Penguin volume); the button falls
   back to search. Remaining near misses are left for the chairman. Watch: buy clicks on
