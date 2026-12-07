@@ -12,6 +12,7 @@ import { abs } from '~/lib/url';
 import { amazonUrl } from '~/lib/affiliates';
 import { describeEdition, editionKey } from '~/lib/editions';
 import Disclosure from '~/components/Disclosure.astro';
+import { textPageIndexable } from '~/lib/passages';
 
 export async function getStaticPaths() {
   const programs = await getCollection('programs');
@@ -33,6 +34,9 @@ const unique = new Set(allWorks.map((w) => w.id)).size;
 // How much of this list can be read today for nothing, which is the first question a
 // student handed the list tends to ask.
 const freeReads = await loadFreeReads();
+// A hosted text is linked from a row only when its page is one we index (a guide marks a
+// passage in it); bare text pages are noindexed and would send readers to a dead end.
+const readHere = (id: string) => freeReads.get(id)?.where === 'here' && textPageIndexable(`/books/${id}/text`);
 const freeCount = new Set(allWorks.filter((w) => freeReads.has(w.id)).map((w) => w.id)).size;
 const p = program.data;
 const paragraphs = p.description.split(/\n\n+/);
@@ -76,6 +80,7 @@ const pageDescription = `The complete ${listName.replace(/Reading List$/, 'readi
         <dl class="facts ui" data-pagefind-ignore>
           <div><dt>Works</dt><dd>{unique}</dd></div>
           {freeCount > 0 && <div><dt>Free to read</dt><dd><a href={url('/free/') + `?program=${program.id}`}>{freeCount} of them →</a></dd></div>}
+          <div><dt>Translations</dt><dd><a href={url('/translations/')}>Our pick for every book →</a></dd></div>
           <div><dt>{p.segmentLabel}s</dt><dd>{segments.length}</dd></div>
           {p.url && <div><dt>Official list</dt><dd><a href={p.url} rel="noopener" target="_blank">{new URL(p.url).hostname.replace(/^www\./, '')}</a></dd></div>}
           <div><dt>Source</dt><dd><details class="facts__src"><summary>How this list was checked</summary><p>{p.sourceNote.replace(/https?:\/\/\S+/g, '').replace(/\s+,/g, ',').replace(/,\s*,/g, ',').trim()}</p></details></dd></div>
@@ -122,6 +127,7 @@ const pageDescription = `The complete ${listName.replace(/Reading List$/, 'readi
                   )}
                 </span>
                 <span class="row__end">
+                  {readHere(w.id) && <a class="row__free ui" href={freeReads.get(w.id)!.url}>Read free<span class="visually-hidden">: {w.data.title}</span></a>}
                   <span class="row__diff ui" title={difficultyLabel(w.data.difficulty)}>{difficultyLabel(w.data.difficulty)}</span>
                 </span>
               </li>
@@ -197,6 +203,8 @@ const pageDescription = `The complete ${listName.replace(/Reading List$/, 'readi
   .row__buy:hover { border-bottom-color: currentColor; }
   .foot { padding-block: var(--s2) var(--s3); }
   .row__end { display: flex; align-items: baseline; gap: var(--s1); justify-self: end; }
+  .row__free { color: var(--accent); text-decoration: none; font-size: var(--step--2); white-space: nowrap; border-bottom: 1px solid color-mix(in oklch, currentColor 45%, transparent); }
+  .row__free:hover { border-bottom-color: currentColor; }
   .row__diff { color: var(--ink-mute); font-size: var(--step--2); letter-spacing: var(--tracking-caps); text-transform: uppercase; white-space: nowrap; }
   /* This is the page a student actually arrives on with a syllabus in hand, and until now
      it was the one surface that could not tell them which of 131 entries has 2,500 words
