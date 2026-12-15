@@ -38,6 +38,25 @@ for (const p of books) {
   for (const img of html.matchAll(/<img\b[^>]*>/g)) if (!/\bwidth=/.test(img[0]) || !/\bheight=/.test(img[0])) imgBad++;
 }
 books.length ? ok(`${books.length} book pages`) : console.log('· no book pages yet');
+// Internal links tell search which guides matter, so a guide that no other guide links to
+// is reachable only from author, shelf and programme pages. This is a number to watch, not
+// a gate: it is reported on every build so a change that strands guides shows up here.
+{
+  const slugOf = (p: string) => /\/books\/([^/]+)\/index\.html$/.exec(p)![1];
+  const indexable = new Set<string>();
+  const linkedFrom = new Map<string, Set<string>>();
+  for (const p of books) {
+    const html = readFileSync(p, 'utf8');
+    const me = slugOf(p);
+    if (!/<meta name="robots" content="noindex/.test(html)) indexable.add(me);
+    for (const m of html.matchAll(/href="(?:https?:\/\/[^/"]+)?\/books\/([^/"#?]+)\/?["#?]/g)) {
+      if (m[1] === me) continue;
+      (linkedFrom.get(m[1]) ?? linkedFrom.set(m[1], new Set()).get(m[1])!).add(me);
+    }
+  }
+  const stranded = [...indexable].filter((s) => ![...(linkedFrom.get(s) ?? [])].some((from) => indexable.has(from)));
+  if (books.length) ok(`${stranded.length} of ${indexable.size} indexable guide pages are linked from no other guide page`);
+}
 jsonldBad ? fail(`${jsonldBad} book pages with missing/invalid Book JSON-LD`) : books.length && ok('Book JSON-LD present and valid');
 tagBad ? fail(`${tagBad} book pages missing affiliate tag`) : tag && ok('Amazon tag on every book page');
 shopBad ? fail(`${shopBad} book pages missing the Bookshop affiliate id`) : shop && ok('Bookshop id on every book page');
