@@ -156,8 +156,9 @@ watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 - 2026-12-15: worked the edition near-miss checklist against Bookshop's own product pages
   (Amazon could not be opened from the session). Nine rows matched on title, translator,
   publisher and format and were applied; thirteen were rejected (ebook, wrong book, wrong
-  translation, another publisher or a reprint mill); fourteen are not on Bookshop and stay
-  for the owner to check on Amazon. Link: Confirmed (4). Watch: buy clicks on the nine.
+  translation, another publisher or a reprint mill); fifteen are not on Bookshop or are near
+  matches left for the owner to check on Amazon. Link: Confirmed (4). Watch: buy clicks
+  on the nine.
 
 - 2026-12-15: `validate:content` checks the ISBN-13 check digit on every `isbn13` in a
   guide's front matter (none start 979). The Descartes Hackett volume (Cress, 4th edition)
