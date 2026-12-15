@@ -121,8 +121,9 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
    Advertising API answers which ASINs exist in one request per ten. It needs the
    owner's Associates API credentials.
 3. **Review suspect existing ISBNs** (link 4). Done for the eleven the verifier flagged
-   (see the log). One remains for the owner: No Exit links a library rebind of the right
-   Vintage text. Run the verifier again whenever editions change, since a wrong ISBN can
+   (see the log), and No Exit now links the Vintage International trade paperback in
+   place of a library rebind. `validate:content` now refuses any ISBN-13 whose check
+   digit fails. Run the verifier again whenever editions change, since a wrong ISBN can
    arrive with any content edit. Covers are drawn from `cover.isbn13`, so a corrected
    ISBN can leave the old edition's cover in place (Pere Goriot, The Red and the Black,
    and the eight ebook replacements).
@@ -157,6 +158,13 @@ watch. Outcomes with figures go in `reports/growth-log.md`, not here.
   indexable guides. Guides linked from no other guide fell from 107 to 18; the smoke check
   now prints that count on every build. Link: Found (1). Watch: the smoke count, then
   impressions on the formerly stranded guides once Search Console is connected.
+- 2026-12-15: `validate:content` checks the ISBN-13 check digit on every `isbn13` in a
+  guide's front matter (none start 979). The Descartes Hackett volume (Cress, 4th edition)
+  had a mistyped final digit in both Descartes guides; it is now the ISBN Hackett's
+  edition carries, still listed as not stocked by Bookshop so that button stays a search.
+  No Exit points at the Vintage International trade paperback (Gilbert and Abel, 1989)
+  instead of a library rebind of it; Bookshop stocks it. Link: Confirmed (4). Watch:
+  `affiliate_click` on the two Descartes guides and on No Exit.
 
 - 2026-12-07: programme page rows link to the free text when the page is indexable, and
   each programme page links once to /translations/ (landing page to text or translations
