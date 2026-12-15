@@ -6,6 +6,9 @@ import { url, workUrl, textUrl, authorUrl } from '~/lib/url';
 import { breadcrumbs } from '~/lib/seo';
 import { textMap } from '~/lib/passages';
 import Signup from '~/components/Signup.astro';
+import Disclosure from '~/components/Disclosure.astro';
+import { amazonUrl, bookshopUrl } from '~/lib/affiliates';
+import { describeEdition, editionKey } from '~/lib/editions';
 
 /* One contents page per work that has a text. The pages exist only for works the fetch
    script has written sections for, so a book without one has no dead link to here. */
@@ -27,6 +30,12 @@ const total = sections.reduce((n, s) => n + s.data.words, 0);
 const minutes = Math.max(1, Math.round(total / 220));
 const time = minutes < 90 ? `${minutes} minutes` : `${Math.round(minutes / 60)} hours`;
 const highlights = d.highlights;
+/* The contents page is where readers sent by an AI assistant or a search for "read X
+   online" land, and it is a page they choose from rather than read. Same rule as the
+   section footer: a product page for a confirmed ISBN, otherwise nothing. */
+const pick = describeEdition(work, author.data.name, d.recommendedEdition);
+const buy = pick.named && pick.precise && d.recommendedEdition?.isbn13 ? pick : null;
+const edKey = editionKey(d.recommendedEdition);
 /* Where each marked passage falls in this text, so the contents can say which parts the
    guide has something to say about, and the passage list can open the right part. */
 const placed = textMap().get(work.id) ?? [];
@@ -44,6 +53,14 @@ const countIn = (section: string) => placed.filter((p) => p.section === section)
       <p class="text-index__by">by <a href={authorUrl(author.id)}>{author.data.name}</a> · {yearLabel(work)}</p>
       <p class="text-index__ed">{first.edition}. {sections.length} {sections.length === 1 ? 'part' : 'parts'}, about {total.toLocaleString()} words, {time} of reading. <a href={first.sourceUrl} rel="noopener">Source edition</a>.</p>
       <p class="text-index__guide"><a class="btn" href={workUrl(work.id)}>The reading guide →</a></p>
+      {buy && (
+        <p class="text-index__buy ui">
+          Prefer it in print? The guide recommends the {buy.editionName ?? 'edition it names'}:{' '}
+          <a href={amazonUrl(buy.target)} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={work.id} data-placement="contents" data-edition={edKey}>Amazon<span class="visually-hidden">, opens in a new tab</span></a> or{' '}
+          <a href={bookshopUrl(buy.target)} target="_blank" rel="sponsored noopener" data-affiliate="bookshop" data-work={work.id} data-placement="contents" data-edition={edKey}>Bookshop.org<span class="visually-hidden">, opens in a new tab</span></a>.
+        </p>
+      )}
+      {buy && <Disclosure compact />}
     </header>
 
     <div class="text-index__grid">
@@ -129,6 +146,9 @@ const countIn = (section: string) => placed.filter((p) => p.section === section)
   .text-index__by a { color: inherit; }
   .text-index__ed { margin-top: var(--s1); color: var(--ink-soft); max-width: 60ch; line-height: 1.5; }
   .text-index__guide { margin-top: var(--s2); }
+  .text-index__buy { margin-top: var(--s1); color: var(--ink-soft); font-size: var(--step--1); max-width: 60ch; line-height: 1.5; }
+  .text-index__buy a { color: var(--ink-strong); }
+  .text-index__head :global(.disclosure) { margin-top: var(--s0); }
   .text-index__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: var(--s4) var(--s5); margin-top: var(--s4); align-items: start; }
   .text-index__h { font-style: italic; font-size: var(--step-2); margin: var(--s4) 0 var(--s2); }
   .toc { list-style: none; margin: 0; padding: 0; counter-reset: part; max-width: 60ch; }

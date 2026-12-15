@@ -19,6 +19,8 @@ description: >-
   separate 20-volume Shelf of Fiction (1917) is not included here. For the anthology
   volumes this file lists the most significant pieces and summarises the rest in a note.
 sourceNote: "Volume contents from https://en.wikipedia.org/wiki/Harvard_Classics cross-checked against the volume list at https://www.myharvardclassics.com/categories/20120212 and the Internet Archive scans linked from Wikipedia, checked 2026-09-21"
+set:
+  query: Harvard Classics complete set
 segmentLabel: Volume
 order: 4
 segments:

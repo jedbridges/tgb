@@ -9,7 +9,7 @@ import { programUrl, url, workUrl, authorUrl } from '~/lib/url';
 import { breadcrumbs } from '~/lib/seo';
 import { loadFreeReads } from '~/lib/free';
 import { abs } from '~/lib/url';
-import { amazonUrl } from '~/lib/affiliates';
+import { amazonUrl, amazonSearchUrl } from '~/lib/affiliates';
 import { describeEdition, editionKey } from '~/lib/editions';
 import Disclosure from '~/components/Disclosure.astro';
 import { textPageIndexable } from '~/lib/passages';
@@ -79,6 +79,9 @@ const pageDescription = `The complete ${listName.replace(/Reading List$/, 'readi
         <div class="prose head__desc">{paragraphs.map((t) => <p>{t}</p>)}</div>
         <dl class="facts ui" data-pagefind-ignore>
           <div><dt>Works</dt><dd>{unique}</dd></div>
+          {/* A reader who lands on a series' page is often looking for the set itself, as a
+              gift or a shelf. Out of print, so a search for secondhand sets, said plainly. */}
+          {p.set && <div><dt>The whole set</dt><dd><a href={amazonSearchUrl(p.set.query)} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={`set:${program.id}`} data-placement="set">Secondhand sets on Amazon →<span class="visually-hidden">, opens in a new tab</span></a></dd></div>}
           {freeCount > 0 && <div><dt>Free to read</dt><dd><a href={url('/free/') + `?program=${program.id}`}>{freeCount} of them →</a></dd></div>}
           <div><dt>Translations</dt><dd><a href={url('/translations/')}>Our pick for every book →</a></dd></div>
           <div><dt>{p.segmentLabel}s</dt><dd>{segments.length}</dd></div>
