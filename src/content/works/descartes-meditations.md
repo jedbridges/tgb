@@ -26,7 +26,7 @@ otherEditions:
     translator: Donald A. Cress
     publisher: Hackett
     year: 1998
-    isbn13: "9780872204209"
+    isbn13: "9780872204201"
     why: >-
       Cheap, accurate, and bound with the Discourse, which is how many courses assign both.
   - title: The Philosophical Writings of Descartes, Volume 2

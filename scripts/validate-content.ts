@@ -37,6 +37,24 @@ for (const p of programs) {
 }
 for (const slug of works.keys()) if (!referenced.has(slug)) warn(`work ${slug} is in no program`);
 
+// ISBNs
+function isValidIsbn13(v: string): boolean {
+  if (!/^97[89]\d{10}$/.test(v)) return false;
+  let sum = 0;
+  for (let i = 0; i < 12; i++) sum += Number(v[i]) * (i % 2 ? 3 : 1);
+  return (10 - (sum % 10)) % 10 === Number(v[12]);
+}
+/** Every `isbn13` key anywhere in a work's front matter, with a readable path to it. */
+function isbnFields(node: unknown, path = ''): [string, string][] {
+  if (Array.isArray(node)) return node.flatMap((n, i) => isbnFields(n, `${path}[${i}]`));
+  if (!node || typeof node !== 'object') return [];
+  return Object.entries(node as Record<string, unknown>).flatMap(([k, v]) => {
+    const p = path ? `${path}.${k}` : k;
+    return k === 'isbn13' && v != null ? [[p, String(v)] as [string, string]] : isbnFields(v, p);
+  });
+}
+const isbn979: string[] = [];
+
 // works
 const BANNED = /\b(timeless|masterpiece|delve|tapestry|in conclusion|testament to|rich tapestry)\b/i;
 const REQUIRED_H = ['## Overview', '## How to read it', '## Questions it raises'];
@@ -72,6 +90,14 @@ for (const [slug, { data, body }] of works) {
   }
   // The jacket a reader sees must be the edition the guide tells them to buy. Hand-placed
   // scans (manual, archive) are exempt: they are chosen by eye and may be a better image.
+  /* The schema only checks the shape. A mistyped digit still matches it, and the buy
+     buttons then point at another book or a dead page, so every ISBN-13 the front matter
+     carries must also pass its check digit. 979 ISBNs are valid but have no ISBN-10, so
+     their Amazon button falls back to search; they are counted, not refused. */
+  for (const [field, value] of isbnFields(data)) {
+    if (!isValidIsbn13(value)) err(`${slug}: ${field} ${value} is not a valid ISBN-13 (check digit or form)`);
+    else if (value.startsWith('979')) isbn979.push(`${slug}: ${field}`);
+  }
   const recIsbn = data.recommendedEdition?.isbn13, coverIsbn = data.cover?.isbn13;
   if (recIsbn && coverIsbn && String(recIsbn) !== String(coverIsbn) && !['manual', 'archive'].includes(data.cover?.source))
     err(`${slug}: cover.isbn13 ${coverIsbn} differs from recommendedEdition.isbn13 ${recIsbn}`);
@@ -123,5 +149,6 @@ if (existsSync('content/newsletter.yaml')) {
     err(`newsletter: send.day is not a day of the week: ${n?.send?.day}`);
 }
 
+if (isbn979.length) console.log(`${isbn979.length} ISBN-13s start 979 and have no ISBN-10, so their Amazon button is a search: ${isbn979.join('; ')}`);
 console.log(`${works.size} works, ${authors.size} authors, ${programs.length} programs · ${errors} errors, ${warnings} warnings`);
 if (errors) process.exit(1);

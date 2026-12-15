@@ -18,7 +18,7 @@ recommendedEdition:
   translator: Donald A. Cress
   publisher: Hackett
   year: 1998
-  isbn13: "9780872204209"
+  isbn13: "9780872204201"
   why: >-
     Cheap, accurate and paired with the Meditations, which is how most courses assign it.
 otherEditions:
