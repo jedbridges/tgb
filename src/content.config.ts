@@ -158,6 +158,9 @@ const programs = defineCollection({
     sourceNote: z.string(),
     segmentLabel: z.string(),
     order: z.number().int(),
+    /** For a published series sold as a boxed set: the words to search a retailer for. The
+        sets are out of print and change hands secondhand, so this is a search, not an ISBN. */
+    set: z.object({ query: z.string() }).optional(),
     segments: z.array(z.object({
       id: slug,
       label: z.string(),

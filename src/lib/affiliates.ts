@@ -38,6 +38,15 @@ export function amazonUrl(w: BuyTarget): string {
   return u.toString();
 }
 
+/** A plain Amazon books search, for things with no single product page, like a secondhand set. */
+export function amazonSearchUrl(query: string): string {
+  const u = new URL('https://www.amazon.com/s');
+  u.searchParams.set('k', query);
+  u.searchParams.set('i', 'stripbooks');
+  if (AMAZON_TAG) { u.searchParams.set('tag', AMAZON_TAG); u.searchParams.set('linkCode', 'll1'); }
+  return u.toString();
+}
+
 /**
  * Bookshop does not carry everything, and a deep link to an ISBN it has never heard of is
  * a 404 with our affiliate id on it.

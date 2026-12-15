@@ -24,6 +24,8 @@ description: >-
   collected volumes (the Greek dramatists, Plato, Aristotle, Hippocrates, Shakespeare,
   Freud) list the major works individually and roll the remainder into a note.
 sourceNote: "Second-edition contents from https://en.wikipedia.org/wiki/Great_Books_of_the_Western_World (first-edition list plus the 1990 changes) cross-checked against the full 60-volume table of contents at https://www.bopsecrets.org/gateway/book-lists/greatbooks.htm, checked 2026-09-21"
+set:
+  query: Great Books of the Western World complete set
 segmentLabel: Volume
 order: 3
 segments:
