@@ -1,0 +1,187 @@
+---
+/*
+ * A gift guide: great books worth wrapping, grouped by the person they are for.
+ *
+ * Everything a buy button needs already lives in each work's recommended edition, so this
+ * page holds only the choice of books, the grouping and one short note on why each makes
+ * a good present. The edition line, the reason for that edition and both links come from
+ * the same front matter the guide uses, so a corrected ISBN corrects this page too. Only
+ * works whose pick carries an ISBN Bookshop stocks are chosen, so both buttons land on the
+ * product page; a work that loses its ISBN drops out at build time rather than sending a
+ * gift buyer to a search.
+ */
+import Base from '~/layouts/Base.astro';
+import Book3D from '~/components/Book3D.astro';
+import Disclosure from '~/components/Disclosure.astro';
+import Signup from '~/components/Signup.astro';
+import { loadCatalog, hasGuide, placeholderAuthor, yearShort } from '~/lib/catalog';
+import { amazonUrl, bookshopUrl, isbn13ToAsin } from '~/lib/affiliates';
+import notStocked from '~/assets/bookshop-missing.json';
+import { describeEdition, editionKey } from '~/lib/editions';
+import { authorUrl, workUrl, abs, url } from '~/lib/url';
+import { breadcrumbs } from '~/lib/seo';
+
+interface Pick { slug: string; note: string }
+interface Group { id: string; label: string; intro: string; picks: Pick[] }
+
+const GROUPS: Group[] = [
+  {
+    id: 'starting',
+    label: 'For someone who keeps meaning to start',
+    intro: 'Short, clear and good company from the first page. None of these needs a course to enjoy.',
+    picks: [
+      { slug: 'marcus-aurelius-meditations', note: 'A Roman emperor\'s private notebook, written on campaign and never meant for anyone else. Hays makes it sound like a person talking to himself, which is what it is, and it can be opened at any page.' },
+      { slug: 'austen-pride-and-prejudice', note: 'The safest present here: funny from the first sentence and short enough to finish over the holidays. Give it to someone who has only seen the adaptations.' },
+      { slug: 'sophocles-antigone', note: 'Oedipus the King, Antigone and the play about Oedipus\'s death, in one paperback. Each reads in an evening, and Fagles wrote them to be spoken aloud.' },
+      { slug: 'epic-of-gilgamesh', note: 'The oldest story on any reading list: a king loses his friend and walks to the end of the world to escape dying. Under a hundred pages, and stranger than anyone expects.' },
+    ],
+  },
+  {
+    id: 'winter',
+    label: 'For a long winter',
+    intro: 'Big books for someone with time off and a chair by the window.',
+    picks: [
+      { slug: 'tolstoy-war-and-peace', note: 'Easier going than its reputation: mostly families, dances and love affairs, with the war arriving in pieces. For the reader with a quiet January ahead.' },
+      { slug: 'cervantes-don-quixote', note: 'The first great novel is also one of the funniest. In the second half the characters have read the first, and that joke still feels new four hundred years on.' },
+      { slug: 'george-eliot-middlemarch', note: 'A whole English town, its marriages, debts and ambitions, told by a narrator who is fair to every one of them. Best for someone with patience and a long holiday.' },
+      { slug: 'montaigne-essays', note: 'A thousand pages to dip into rather than read through: essays on cannibals, thumbs, friendship and sleep. The right book for someone who reads a few pages before bed.' },
+    ],
+  },
+  {
+    id: 'poetry',
+    label: 'For a poetry reader',
+    intro: 'Translations by poets, in editions that look as good on a shelf as they read.',
+    picks: [
+      { slug: 'beowulf', note: 'A monster, his mother and a dragon, put into English by a Nobel laureate. The Old English faces each page, which turns a short poem into a handsome object.' },
+      { slug: 'sappho-poems', note: 'Most of what survives of Sappho is fragments, and Carson prints the gaps as brackets and white space. A small, beautiful book for anyone who keeps poetry by the bed.' },
+      { slug: 'dante-divine-comedy', note: 'Hell, Purgatory and Paradise in one cloth Everyman volume with a ribbon marker. Of everything on this page it is the one that most looks like a present.' },
+      { slug: 'lucretius-on-the-nature-of-things', note: 'A Roman poem arguing that the world is made of atoms and that death is nothing to fear. Stallings puts it in rhyming couplets that move quickly.' },
+    ],
+  },
+  {
+    id: 'history',
+    label: 'For the history reader and the arguer',
+    intro: 'For someone who reads about wars and politics and has never gone back to the sources.',
+    picks: [
+      { slug: 'thucydides-peloponnesian-war', note: 'Athens against Sparta, told by an Athenian general who lost his command in it. The Landmark edition puts a map beside nearly every page, so the campaigns are easy to follow.' },
+      { slug: 'herodotus-histories', note: 'The first historian, a traveller who believed half of what he was told and wrote down all of it. A big, heavy, well made book for someone who likes maps.' },
+      { slug: 'plato-republic', note: 'For the friend who argues about politics at dinner. Plato asks what justice is and whether it pays, and Bloom\'s close translation lets a reader check the argument step by step.' },
+      { slug: 'homer-iliad', note: 'Where most of the reading lists begin: the anger of Achilles and the last weeks of Troy. Lattimore keeps Homer\'s long lines and repetitions, so it reads as grave as it is.' },
+    ],
+  },
+  {
+    id: 'short',
+    label: 'Short enough to finish by New Year',
+    intro: 'Each is under 120 pages and fits a stocking.',
+    picks: [
+      { slug: 'kafka-metamorphosis', note: 'A man wakes up as an insect, and his family\'s first worry is his job. Sixty pages, read in an afternoon, and hard to forget.' },
+      { slug: 'woolf-a-room-of-ones-own', note: 'Woolf on money, rooms and why there was no woman Shakespeare. Witty enough to read aloud, and the easiest way into her.' },
+      { slug: 'mann-death-in-venice', note: 'A famous writer on holiday comes apart in a city with cholera in it. Heim\'s translation catches how dryly Mann tells it.' },
+    ],
+  },
+];
+
+const { works, authors } = await loadCatalog();
+const bySlug = new Map(works.map((w) => [w.id, w]));
+const missing = new Set(notStocked as string[]);
+const groups = GROUPS.map((g) => ({
+  ...g,
+  rows: g.picks.flatMap(({ slug, note }) => {
+    const w = bySlug.get(slug);
+    const ed = w?.data.recommendedEdition;
+    // Both buttons must land on the edition itself, or the book is left off the page.
+    if (!w || !hasGuide(w) || !ed?.isbn13 || !isbn13ToAsin(ed.isbn13) || missing.has(ed.isbn13)) return [];
+    const author = authors.get(w.data.author.id) ?? placeholderAuthor(w.data.author.id);
+    const info = describeEdition(w, author.data.name, ed);
+    return [{ w, ed, author, info, note }];
+  }),
+})).filter((g) => g.rows.length);
+const total = groups.reduce((n, g) => n + g.rows.length, 0);
+const title = 'Great Books to Give: A Gift Guide';
+const description = `${total} great books that make good presents, from Gilgamesh to Middlemarch, each in the edition we would wrap, with a line on who it suits.`;
+const itemList = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: title, numberOfItems: total,
+  itemListElement: groups.flatMap((g) => g.rows).map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(workUrl(r.w.id)), name: r.w.data.title })),
+};
+---
+<Base title={title} suffix={false} description={description} jsonld={[itemList, breadcrumbs([{ name: 'Gift guide', path: '/gifts/' }])]}>
+  <section class="wrap head page-open" data-pagefind-body data-pagefind-filter="type:Page">
+    <span class="visually-hidden" data-pagefind-meta="type:Page"></span>
+    <h1 class="italic" data-pagefind-meta="title">Great books to give</h1>
+    <p class="lede">A great book is an easy present to get wrong: the wrong translation, a cramped edition, a doorstop for someone who wanted something short. These {total} are the books we would wrap, in the edition each guide recommends, grouped by who they suit.</p>
+    <nav class="jump ui" aria-label="Sections">
+      {groups.map((g) => <a href={`#${g.id}`}>{g.label}</a>)}
+    </nav>
+  </section>
+  {groups.map((g) => (
+    <section class="wrap group" id={g.id} aria-labelledby={`${g.id}-h`}>
+      <header class="group__head">
+        <h2 class="group__label" id={`${g.id}-h`}>{g.label}</h2>
+        <p class="group__intro">{g.intro}</p>
+      </header>
+      <ol class="gifts">
+        {g.rows.map(({ w, ed, author, info, note }) => (
+          <li class="gift">
+            <a class="gift__cover" href={workUrl(w.id)} tabindex="-1" aria-hidden="true">
+              <Book3D work={w} authorName={author.data.name} width={76} decorative />
+            </a>
+            <div class="gift__body">
+              <p class="gift__work">
+                <a class="gift__title" href={workUrl(w.id)}>{w.data.title}</a>
+                <span class="gift__by">by <a href={authorUrl(author.id)}>{author.data.name}</a><span class="gift__year ui"> · {yearShort(w)}</span></span>
+              </p>
+              <p class="gift__note">{note}</p>
+              <p class="gift__ed ui">
+                {ed.title ?? w.data.title}{info.translator && <>, translated by {info.translator}</>}{!info.translator && info.editor && <>, edited by {info.editor}</>}{ed.publisher && <>, {ed.publisher}</>}
+              </p>
+              {ed.why && <p class="gift__why">{ed.why}</p>}
+              <p class="gift__buy">
+                <a class="btn" href={amazonUrl(info.target)} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={w.id} data-placement="gifts" data-edition={editionKey(ed)}>
+                  Amazon<span class="visually-hidden">: {w.data.title}, the {info.editionName ?? info.short}, opens in a new tab</span>
+                </a>
+                <a class="btn" href={bookshopUrl(info.target)} target="_blank" rel="sponsored noopener" data-affiliate="bookshop" data-work={w.id} data-placement="gifts" data-edition={editionKey(ed)}>
+                  Bookshop.org<span class="visually-hidden">: {w.data.title}, the {info.editionName ?? info.short}, opens in a new tab</span>
+                </a>
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+  <section class="wrap more">
+    <p>Choosing for someone who already owns the obvious ones? Every book on the lists has <a href={url('/translations/')}>our pick of translation</a>, and many have an older one they can <a href={url('/free/')}>read free</a> first.</p>
+  </section>
+  <div class="wrap"><Signup from="gifts" /></div>
+  <section class="wrap foot"><Disclosure /></section>
+</Base>
+<style>
+  .head { padding-block: var(--s4) var(--s2); display: grid; gap: var(--s1); }
+  .head h1 { font-size: var(--step-4); }
+  .lede { font-size: var(--step-1); color: var(--ink-soft); max-width: 52ch; text-wrap: pretty; }
+  .jump { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s1); margin-top: var(--s1); font-size: var(--step--1); }
+  .jump a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--edge); }
+  .jump a:hover { color: var(--accent); border-color: currentColor; }
+  .group { padding-block: var(--s2); scroll-margin-top: var(--stick); }
+  .group__head { border-bottom: var(--rule-section); padding-bottom: var(--s0); display: grid; gap: var(--s-1); }
+  .group__label { font-style: italic; font-size: var(--step-2); }
+  .group__intro { color: var(--ink-soft); max-width: var(--measure); text-wrap: pretty; }
+  .gifts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap: 0 var(--s3); }
+  .gift { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--s1); align-items: start; padding-block: var(--s2); border-bottom: 1px solid var(--edge); }
+  .gift p { margin: 0; min-width: 0; }
+  .gift__cover { display: block; padding-top: var(--s-1); }
+  .gift__body { display: grid; gap: var(--s-1); align-content: start; }
+  .gift__work { display: grid; gap: 2px; }
+  .gift__title { font-size: var(--step-1); font-style: italic; color: var(--ink-strong); text-decoration: none; line-height: 1.2; }
+  .gift__title:hover { color: var(--accent); }
+  .gift__by { color: var(--ink-soft); font-size: var(--step--1); }
+  .gift__by a { color: inherit; }
+  .gift__year { color: var(--ink-mute); font-size: var(--step--2); }
+  .gift__note { line-height: var(--lh-prose); text-wrap: pretty; }
+  .gift__ed { color: var(--ink-strong); font-size: var(--step--2); margin-top: var(--s-1); }
+  .gift__why { color: var(--ink-soft); font-size: var(--step--1); line-height: var(--lh-ui); text-wrap: pretty; }
+  .gift__buy { display: flex; flex-wrap: wrap; gap: var(--s-1); margin-top: var(--s-1); }
+  .gift__buy .btn { font-size: var(--step--2); padding: 0.55em 1em; }
+  .more { padding-block: var(--s2); color: var(--ink-soft); max-width: var(--measure); }
+  .foot { padding-block: var(--s3); }
+</style>

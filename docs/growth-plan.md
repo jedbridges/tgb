@@ -153,6 +153,12 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-15: /gifts/, a holiday gift guide of nineteen guided works whose recommended
+  edition has an ISBN both retailers stock, grouped by who they suit, linked from the
+  footer and, from mid November to the end of December, a line under the home hero. The
+  one-line notes were drafted at the owner's request for the owner to review and rewrite;
+  edition lines, reasons and links come from front matter. Placement `gifts`. Link:
+  Handed off (4). Watch: `affiliate_click` with placement `gifts` before Christmas.
 - 2026-12-15: started a trial that indexes every section of ten free texts, the most
   assigned works, to see whether bare chapters bring readers from Bing and ChatGPT. The
   list and the date to judge it by are in docs/search-plan.md (2d).
