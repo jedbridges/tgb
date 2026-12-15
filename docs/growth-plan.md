@@ -153,6 +153,11 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-15: the "Read next" shelf keeps every curated pick first and tops a short list
+  up from the scored picks, preferring guides no curated list names and offering only
+  indexable guides. Guides linked from no other guide fell from 107 to 18; the smoke check
+  now prints that count on every build. Link: Found (1). Watch: the smoke count, then
+  impressions on the formerly stranded guides once Search Console is connected.
 - 2026-12-15: `validate:content` checks the ISBN-13 check digit on every `isbn13` in a
   guide's front matter (none start 979). The Descartes Hackett volume (Cress, 4th edition)
   had a mistyped final digit in both Descartes guides; it is now the ISBN Hackett's

@@ -135,16 +135,34 @@ export async function sortedByAssignment(works: Work[]) {
   return [...works].sort((a, b) => count(b) - count(a) || a.data.year - b.data.year || a.data.title.localeCompare(b.data.title));
 }
 
+/** Every work some other work names in its curated `related` list. */
+let _curatedTargets: Set<string> | null = null;
+async function curatedTargets() {
+  if (_curatedTargets) return _curatedTargets;
+  const { works } = await loadCatalog();
+  _curatedTargets = new Set(works.flatMap((w) => w.data.related.map((r) => r.id).filter((id) => id !== w.id)));
+  return _curatedTargets;
+}
+
+/**
+ * The "Read next" shelf. A curated `related` list is the editor's word and always comes
+ * first, in its own order. A curated list shorter than the limit used to leave the shelf
+ * short, and with it about a sixth of the guides were linked from no other guide at all.
+ * Now the free slots are topped up from the scored picks (themes, genre, era, author,
+ * programme), and among equal scores a guide that no curated list names wins, so the
+ * links go where they are missing. Only guides with an indexable page are offered, so the
+ * shelf never sends a reader or a crawler to a noindexed stub.
+ */
 export async function relatedWorks(work: Work, limit = 6): Promise<Work[]> {
   const { works, assigned } = await loadCatalog();
-  if (work.data.related.length) {
-    const picks = await Promise.all(work.data.related.map((r) => getEntry('works', r.id)));
-    return picks.filter(Boolean) as Work[];
-  }
+  const curated = (await Promise.all(work.data.related.map((r) => getEntry('works', r.id)))).filter(Boolean) as Work[];
+  if (curated.length >= limit) return curated;
+  const taken = new Set([work.id, ...curated.map((w) => w.id)]);
+  const named = await curatedTargets();
   const mine = new Set(work.data.themes.map((t) => t.id));
   const myPrograms = new Set((assigned.get(work.id) ?? []).map((a) => `${a.program.id}/${a.segment.id}`));
   const scored = works
-    .filter((w) => w.id !== work.id)
+    .filter((w) => !taken.has(w.id) && hasGuide(w))
     .map((w) => {
       let s = 0;
       for (const t of w.data.themes) if (mine.has(t.id)) s += 2;
@@ -152,10 +170,10 @@ export async function relatedWorks(work: Work, limit = 6): Promise<Work[]> {
       if (w.data.era.id === work.data.era.id) s += 1;
       if (w.data.author.id === work.data.author.id) s += 3;
       for (const a of assigned.get(w.id) ?? []) if (myPrograms.has(`${a.program.id}/${a.segment.id}`)) s += 1.5;
-      return { w, s };
+      return { w, s, orphan: named.has(w.id) ? 0 : 1 };
     })
-    .sort((a, b) => b.s - a.s || a.w.data.year - b.w.data.year);
-  return scored.slice(0, limit).map((x) => x.w);
+    .sort((a, b) => b.s - a.s || b.orphan - a.orphan || a.w.data.year - b.w.data.year);
+  return [...curated, ...scored.slice(0, limit - curated.length).map((x) => x.w)];
 }
 
 /** Compact row for the client-side browse index. Keys are short on purpose. */
