@@ -19,6 +19,7 @@ recommendedEdition:
   publisher: Dover
   year: 1954
   why: Facing-page French and English facsimile, the only edition in general use.
+  isbn13: "9780486600680"
 cover:
   source: generated
 synopsis: >-

@@ -153,6 +153,12 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-15: worked the edition near-miss checklist against Bookshop's own product pages
+  (Amazon could not be opened from the session). Nine rows matched on title, translator,
+  publisher and format and were applied; thirteen were rejected (ebook, wrong book, wrong
+  translation, another publisher or a reprint mill); fourteen are not on Bookshop and stay
+  for the owner to check on Amazon. Link: Confirmed (4). Watch: buy clicks on the nine.
+
 - 2026-12-15: `validate:content` checks the ISBN-13 check digit on every `isbn13` in a
   guide's front matter (none start 979). The Descartes Hackett volume (Cress, 4th edition)
   had a mistyped final digit in both Descartes guides; it is now the ISBN Hackett's

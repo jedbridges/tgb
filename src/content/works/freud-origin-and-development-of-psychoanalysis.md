@@ -19,6 +19,7 @@ recommendedEdition:
   publisher: W. W. Norton
   year: 1989
   why: The Standard Edition translation; the clearest short entry to Freud's own account of his method.
+  isbn13: "9780393008470"
 cover: { source: generated }
 synopsis: >-
   Five lectures given at Clark University in Massachusetts in September 1909, on Freud's only

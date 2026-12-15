@@ -20,6 +20,7 @@ recommendedEdition:
   publisher: Penguin Classics
   year: 2005
   why: A fresh translation of thirty tales from the Danish, edited by Jackie Wullschlager, that restores Andersen's plain and ironic voice.
+  isbn13: "9780143039525"
 cover:
   source: generated
 synopsis: >-
