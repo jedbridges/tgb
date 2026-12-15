@@ -144,10 +144,31 @@ export function passagesIn(work: string, section: string): Placed[] {
   return (textMap().get(work) ?? []).filter((p) => p.section === section);
 }
 
-/** Whether a text page is one of ours to index: a section with commentary, or the contents of a work that has any. */
+/**
+ * A trial, from December 2026: every section of these ten texts is indexed, bare or not, to
+ * learn whether plain chapters of the most assigned books bring readers from Bing and ChatGPT.
+ * They are the texts whose works the most programs assign. docs/search-plan.md (2d) has the
+ * reasoning and the date to judge it by; emptying this list ends the trial.
+ */
+export const TEXT_INDEX_TRIAL: ReadonlySet<string> = new Set([
+  'hobbes-leviathan',
+  'rousseau-discourse-on-inequality',
+  'machiavelli-prince',
+  'homer-odyssey',
+  'augustine-confessions',
+  'virgil-aeneid',
+  'homer-iliad',
+  'plato-republic',
+  'descartes-meditations',
+  'plato-apology',
+]);
+
+/** Whether a text page is one of ours to index: a section with commentary, the contents of a
+ *  work that has any, or any page of a work in the index trial. */
 export function textPageIndexable(path: string): boolean {
   const m = path.replace(/\/$/, '').match(/^\/books\/([^/]+)\/text(?:\/([^/]+))?$/);
   if (!m) return false;
+  if (TEXT_INDEX_TRIAL.has(m[1])) return true;
   const placed = textMap().get(m[1]) ?? [];
   return m[2] ? placed.some((p) => p.section === m[2]) : placed.length > 0;
 }

@@ -4,7 +4,7 @@ import Base from '~/layouts/Base.astro';
 import { authorOf, yearLabel } from '~/lib/catalog';
 import { url, workUrl, textUrl, authorUrl } from '~/lib/url';
 import { breadcrumbs } from '~/lib/seo';
-import { textMap } from '~/lib/passages';
+import { textMap, TEXT_INDEX_TRIAL } from '~/lib/passages';
 import Signup from '~/components/Signup.astro';
 import Disclosure from '~/components/Disclosure.astro';
 import { amazonUrl, bookshopUrl } from '~/lib/affiliates';
@@ -42,7 +42,7 @@ const placed = textMap().get(work.id) ?? [];
 const sectionOf = (i: number) => placed.find((p) => p.index === i)?.section;
 const countIn = (section: string) => placed.filter((p) => p.section === section).length;
 ---
-<Base title={`Read ${d.title} online, free`} description={`The full text of ${d.title} by ${author.data.name}, ${first.edition.replace(/^The /, 'the ')}, in ${sections.length} parts, with the reading guide alongside.`} noindex={placed.length === 0}
+<Base title={`Read ${d.title} online, free`} description={`The full text of ${d.title} by ${author.data.name}, ${first.edition.replace(/^The /, 'the ')}, in ${sections.length} parts, with the reading guide alongside.`} noindex={placed.length === 0 && !TEXT_INDEX_TRIAL.has(work.id)}
   jsonld={breadcrumbs([{ name: 'Books', path: '/books/' }, { name: d.title, path: workUrl(work.id) }, { name: 'Text', path: textUrl(work.id) }])}>
   <article class="wrap text-index" data-pagefind-ignore>
     <header class="text-index__head page-open">

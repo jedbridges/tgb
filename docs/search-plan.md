@@ -199,6 +199,15 @@ indexed carefully rather than wholesale.
   means plus where it sits on the reading lists.
 - **noindex, follow:** section pages with bare text and no commentary. They still serve
   readers and pass links. Each one joins the index by itself when a note is added.
+- **Index trial (from 2026-12-15):** every section of ten texts is indexed bare,
+  listed in `TEXT_INDEX_TRIAL` in `src/lib/passages.ts`: the texts whose works the most
+  programs assign (Leviathan, the Second Discourse, the Prince, the Odyssey, the
+  Confessions, the Aeneid, the Iliad, the Republic, the Meditations, the Apology), 173
+  pages. AI assistants already send readers to the free texts, and ChatGPT search draws on
+  Bing's index, so the question is whether bare chapters of the most searched books earn
+  visits and buy clicks or only add copies of Gutenberg. Judge it after 2027-01-15 on Bing
+  and ChatGPT landings on those pages against the other texts: widen the list if they
+  bring readers, empty it if they do not.
 - **Canonical and attribution:** every text page names the source edition and links to
   it, which is what the licences ask and what keeps the pages honest.
 - **Quote pages.** The highlights already in the guides become the seed for

@@ -153,6 +153,9 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-15: started a trial that indexes every section of ten free texts, the most
+  assigned works, to see whether bare chapters bring readers from Bing and ChatGPT. The
+  list and the date to judge it by are in docs/search-plan.md (2d).
 - 2026-12-15: worked the edition near-miss checklist against Bookshop's own product pages
   (Amazon could not be opened from the session). Nine rows matched on title, translator,
   publisher and format and were applied; thirteen were rejected (ebook, wrong book, wrong
