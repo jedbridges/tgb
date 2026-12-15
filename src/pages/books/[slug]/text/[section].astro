@@ -4,7 +4,7 @@ import Base from '~/layouts/Base.astro';
 import { authorOf, yearLabel } from '~/lib/catalog';
 import { url, workUrl, textUrl, authorUrl } from '~/lib/url';
 import { breadcrumbs } from '~/lib/seo';
-import { passagesIn } from '~/lib/passages';
+import { passagesIn, TEXT_INDEX_TRIAL } from '~/lib/passages';
 import Signup from '~/components/Signup.astro';
 import Disclosure from '~/components/Disclosure.astro';
 import { amazonUrl, bookshopUrl } from '~/lib/affiliates';
@@ -43,7 +43,7 @@ const description = placed.length
   ? `${t.heading} of ${d.title} by ${author.data.name}, ${t.edition.replace(/^The /, 'the ')}, with the reading guide's note on ${placed.length === 1 ? 'the passage it marks here' : `the ${placed.length} passages it marks here`}.`
   : `${t.heading} of ${d.title} by ${author.data.name}, ${t.edition.replace(/^The /, 'the ')}. Read online with the reading guide alongside.`;
 ---
-<Base title={`${d.title}: ${t.heading}`} description={description} noindex={placed.length === 0}
+<Base title={`${d.title}: ${t.heading}`} description={description} noindex={placed.length === 0 && !TEXT_INDEX_TRIAL.has(work.id)}
   jsonld={breadcrumbs([{ name: 'Books', path: '/books/' }, { name: d.title, path: workUrl(work.id) }, { name: 'Text', path: textUrl(work.id) }, { name: t.heading, path: textUrl(work.id, t.section) }])}>
   <article class="wrap passage" data-pagefind-body data-pagefind-filter="type:Passage">
     <span class="visually-hidden" data-pagefind-meta="type:Passage"></span>
