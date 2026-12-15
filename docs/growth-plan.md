@@ -153,6 +153,13 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-15: worked the edition near-miss checklist against Bookshop's own product pages
+  (Amazon could not be opened from the session). Nine rows matched on title, translator,
+  publisher and format and were applied; thirteen were rejected (ebook, wrong book, wrong
+  translation, another publisher or a reprint mill); fifteen are not on Bookshop or are near
+  matches left for the owner to check on Amazon. Link: Confirmed (4). Watch: buy clicks
+  on the nine.
+
 - 2026-12-15: the "Read next" shelf keeps every curated pick first and tops a short list
   up from the scored picks, preferring guides no curated list names and offering only
   indexable guides. Guides linked from no other guide fell from 107 to 18; the smoke check
