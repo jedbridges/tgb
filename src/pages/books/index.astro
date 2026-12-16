@@ -30,7 +30,7 @@ const facets = {
   authors: [...authors.values()].sort((a, b) => a.data.sortName.localeCompare(b.data.sortName)).map((a) => ({ id: a.id, label: a.data.name })),
 };
 ---
-<Base title="All the books" description={`Browse all ${works.length} works assigned across the great college reading lists. Filter by program, era, theme, form, difficulty and length, or search inside the summaries.`}
+<Base title={`Browse All ${works.length} Great Books by Era, Theme and Length`} description={`Browse all ${works.length} works assigned across the great college reading lists. Filter by program, era, theme, form, difficulty and length, or search inside the summaries.`}
   jsonld={breadcrumbs([{ name: 'Books', path: '/books/' }])}>
   <section class="wrap browse-head page-open">
     <h1 class="italic">All the books</h1>
