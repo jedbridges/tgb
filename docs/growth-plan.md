@@ -153,6 +153,13 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-16: rechecked every recommended ISBN on bookshop.org. 41 guides that pointed at an
+  ebook ISBN or a delisted edition now carry the print ISBN of the same translation, checked
+  against Bookshop's product record for publisher, translator and format, which also gives
+  their Amazon button a real product page. 22 ISBNs that had stopped resolving on Bookshop
+  (mostly Hackett) now fall back to a Bookshop search. Fourteen of the changed guides moved
+  to a generated cover until `fetch-covers.ts --from-isbn` fetches the new jacket on the
+  Mac. Link 4; watch Bookshop clicks that end in an order.
 - 2026-12-16: /translations/ offers a Bookshop button beside Amazon on each row whose
   recommended ISBN Bookshop stocks, and on a phone the buttons sit under the pick in
   place of squeezing the title. Link: Handed off (4). Watch: `affiliate_click` with

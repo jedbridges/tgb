@@ -18,7 +18,7 @@ recommendedEdition:
   publisher: Oxford World's Classics
   year: 2008
   why: Pat Rogers's selection, which gives all three poems Adler names with notes, in one volume.
-  isbn13: "9780191525308"
+  isbn13: "9780199537617"
 cover:
   source: generated
 synopsis: >-

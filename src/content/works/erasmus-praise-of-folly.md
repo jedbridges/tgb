@@ -19,7 +19,7 @@ recommendedEdition:
   publisher: Penguin Classics
   year: 1993
   why: Standard translation with A. H. T. Levi's notes and Erasmus' letter to Dorp defending the book.
-  isbn13: "9780141920214"
+  isbn13: "9780140446081"
 cover:
   source: generated
 synopsis: >-

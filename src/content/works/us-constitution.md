@@ -17,7 +17,7 @@ recommendedEdition:
   title: The Constitution of the United States of America, with the Declaration of Independence
   publisher: Penguin Civic Classics
   year: 2012
-  isbn13: "9780143122456"
+  isbn13: "9780143121961"
   why: >-
     Cheap, complete with all amendments, and includes the Declaration most programs pair with it.
 otherEditions:

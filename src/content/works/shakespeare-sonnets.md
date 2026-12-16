@@ -13,12 +13,12 @@ difficulty: 3
 length: short
 pages: 180
 recommendedEdition:
-  title: Shakespeare's Sonnets
+  title: Shakespeare's Sonnets and Poems
   publisher: Folger Shakespeare Library (Simon and Schuster)
-  year: 2004
+  year: 2006
   why: All 154 sonnets with facing-page paraphrase and notes, which is what a first reader needs.
-  isbn13: "9780671669263"
-cover: { source: openlibrary, isbn13: "9780671669263" }
+  isbn13: "9780743273282"
+cover: { source: generated }
 synopsis: >-
   A sequence of 154 fourteen-line poems, printed in 1609 in circumstances nobody has explained,
   with a dedication to a Mr W. H. that has generated four centuries of speculation. The first

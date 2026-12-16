@@ -17,7 +17,7 @@ recommendedEdition:
   title: "Anselm of Canterbury: The Major Works"
   publisher: Oxford University Press
   why: Oxford World's Classics prints the Proslogion with the Monologion, Gaunilo's reply and Anselm's answer.
-  isbn13: "9780192825254"
+  isbn13: "9780199540082"
 otherEditions:
   - title: "Anselm: Basic Writings"
     translator: Thomas Williams
