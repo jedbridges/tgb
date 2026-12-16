@@ -153,6 +153,10 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-16: the "Start here" card on each shelf page (themes, eras, forms, difficulty
+  and length) names the book's recommended edition with an Amazon link, and a Bookshop
+  link where stocked (placement `shelf`). Product pages only; 63 of 71 shelves qualify.
+  Link: Handed off (4). Watch: `affiliate_click` with placement `shelf`.
 - 2026-12-16: author pages list the recommended edition of each guided work under the
   shelf, with an Amazon link and, where Bookshop stocks it, a Bookshop link (placement
   `author`). Only product pages: a work whose pick has no ISBN is left out. 238 of 328
