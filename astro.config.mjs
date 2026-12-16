@@ -88,6 +88,18 @@ export default defineConfig({
     formats: ['webp'],
   },
   vite: {
-    build: { assetsInlineLimit: 0 },
+    build: {
+      assetsInlineLimit: 0,
+      /*
+       * Who the stylesheets are written for. Astro builds for esnext, and the CSS minifier
+       * takes that literally: it dropped every -webkit-backdrop-filter as redundant and
+       * left light-dark() as it was. Safari before 18 knows only the prefixed blur, and
+       * Safari before 17.5 has no light-dark() at all, so on an iPhone a year or two old
+       * every colour token was invalid and the frosted bars were flat. These are Vite's
+       * own Baseline targets: the minifier now keeps the prefixes and writes fallbacks
+       * for what those browsers lack.
+       */
+      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+    },
   },
 });
