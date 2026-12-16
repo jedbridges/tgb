@@ -18,7 +18,7 @@ recommendedEdition:
   publisher: Manchester University Press
   year: 1993
   why: The Revels Plays edition by Bevington and Rasmussen prints both surviving versions side by side, which is what the argument about the play turns on.
-  isbn13: "9780719015540"
+  isbn13: "9780719016431"
 cover:
   source: generated
 synopsis: >-

@@ -17,7 +17,7 @@ recommendedEdition:
   publisher: Oxford World's Classics
   year: 2008
   why: Pairs the novel with the parody of Richardson that provoked it, with notes on the topical jokes.
-  isbn13: "9780192669278"
+  isbn13: "9780199536986"
 cover:
   source: generated
 synopsis: >-

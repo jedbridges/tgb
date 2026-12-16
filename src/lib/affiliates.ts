@@ -51,13 +51,17 @@ export function amazonSearchUrl(query: string): string {
  * Bookshop does not carry everything, and a deep link to an ISBN it has never heard of is
  * a 404 with our affiliate id on it.
  *
- * Every recommended ISBN on the site was checked against bookshop.org: 314 of the 419 are
- * stocked and 105 are not, almost all of them Hackett or the ebook ISBNs of Penguin and
- * Oxford paperbacks. The misses are listed rather than the hits because the list is
- * shorter, and because a new ISBN should be assumed to work until it is shown not to.
+ * Every recommended ISBN on the site was checked against bookshop.org in December 2026:
+ * 380 of the 463 are stocked and 83 are not. Most misses are Hackett, whose list Bookshop
+ * no longer carries (some Hackett ISBNs that worked in October now 404); the rest are
+ * editions it has dropped. Ebook and out-of-print ISBNs found in October were replaced with
+ * the print edition of the same translation. The misses are listed rather than the hits
+ * because the list is shorter, and because a new ISBN should be assumed to work until it
+ * is shown not to.
  *
- * Re-check it when the recommended editions change: fetch bookshop.org/a/{id}/{isbn} from
- * a bookshop.org page and see whether it lands on /p/books/.
+ * Re-check it when the recommended editions change, and every few months: from a
+ * bookshop.org page, fetch /book/{isbn} for each ISBN. A miss returns 404, sometimes after
+ * redirecting to a /p/books/ address, so check the status, not only the final URL.
  */
 const BOOKSHOP_MISSING = new Set(notStocked as string[]);
 

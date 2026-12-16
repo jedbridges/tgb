@@ -17,14 +17,14 @@ recommendedEdition:
   title: Principles of Human Knowledge and Three Dialogues
   publisher: Oxford University Press
   why: Oxford World's Classics prints the Principles with the Dialogues, which restate the argument in conversation.
-  isbn13: "9780192835499"
+  isbn13: "9780199555178"
 otherEditions:
   - title: A Treatise Concerning the Principles of Human Knowledge
     editor: Kenneth Winkler
     publisher: Hackett
     year: 1982
     why: The treatise on its own, cheaply, with an introduction that takes the argument seriously rather than as a curiosity.
-cover: { source: openlibrary, isbn13: "9780192835499" }
+cover: { source: generated }
 synopsis: >-
   Berkeley argues that matter does not exist. Nothing is real except minds and their ideas, and to be is either to perceive or to be perceived. The ordinary things we call bodies are collections of sensible qualities, and since those qualities exist only in perception, so do the things. An introduction attacks abstract general ideas as the source of philosophical confusion, and Locke's distinction between primary and secondary qualities is dismantled. The regularity of what we perceive is then explained by God, who keeps the world in being and presents our sensations in a lawful order we call nature.
 whyItMatters: >-

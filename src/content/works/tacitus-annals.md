@@ -20,7 +20,7 @@ recommendedEdition:
   publisher: Penguin Classics
   year: 1996
   why: Fluent and long assigned; A. J. Woodman's Hackett translation is closer to the Latin for those who want it.
-  isbn13: "9780141904795"
+  isbn13: "9780140440607"
 cover:
   source: generated
 synopsis: >-

@@ -19,7 +19,7 @@ recommendedEdition:
   publisher: Oxford World's Classics
   year: 2009
   why: Both short works together with good notes; the Harvard Classics uses the older Church and Brodribb translation.
-  isbn13: "9780191587542"
+  isbn13: "9780199539260"
 cover:
   source: generated
 synopsis: >-

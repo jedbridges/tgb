@@ -19,7 +19,7 @@ recommendedEdition:
   publisher: Penguin Classics
   year: 2000
   why: Clear prose translation with The Would-Be Gentleman and other late comedies in the same volume.
-  isbn13: "9780141913384"
+  isbn13: "9780140447286"
 cover:
   source: generated
 synopsis: >-
