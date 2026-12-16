@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { CatalogRow } from '~/lib/catalog';
 import { search, facetsToFilters } from '~/lib/search';
+import { readRows } from './rows';
 
 type Facet = { id: string; label: string };
 type Facets = {
@@ -80,7 +81,8 @@ function passes(r: CatalogRow, s: State, except?: Family): boolean {
 }
 
 
-export default function Browse({ rows, facets, total }: { rows: CatalogRow[]; facets: Facets; total: number }) {
+export default function Browse({ facets, total }: { facets: Facets; total: number }) {
+  const [rows] = useState<CatalogRow[]>(readRows);
   const [s, setS] = useState<State>(EMPTY);
   const [hits, setHits] = useState<Map<string, number> | null>(null); // slug -> rank when q active
   const [searching, setSearching] = useState(false);
