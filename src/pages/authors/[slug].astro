@@ -2,10 +2,14 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import Base from '~/layouts/Base.astro';
 import Signup from '~/components/Signup.astro';
+import Disclosure from '~/components/Disclosure.astro';
 import BookCard from '~/components/BookCard.astro';
 import { placeholderAuthor, loadCatalog, hasGuide } from '~/lib/catalog';
-import { authorUrl, programUrl, taxUrl, url } from '~/lib/url';
+import { authorUrl, programUrl, taxUrl, url, workUrl } from '~/lib/url';
 import { personLd, breadcrumbs } from '~/lib/seo';
+import { amazonUrl, bookshopUrl } from '~/lib/affiliates';
+import { describeEdition, editionKey } from '~/lib/editions';
+import notStocked from '~/assets/bookshop-missing.json';
 
 export async function getStaticPaths() {
   const authors = await getCollection('authors');
@@ -22,6 +26,18 @@ const f = (y?: number) => (y === undefined ? '' : y < 0 ? `${-y} BCE` : `${y}`);
 const dates = a.floruit ?? (a.born !== undefined ? `${f(a.born)} – ${f(a.died) || ''}` : '');
 const progs = new Map<string, string>();
 for (const w of mine) for (const x of assigned.get(w.id) ?? []) progs.set(x.program.id, x.program.data.name);
+/* The description promises where to buy, and readers searching an author's name are often
+   choosing which book of theirs to start with. Each guided work with a recommended edition
+   that resolves to a product page gets its edition and a quiet buy link, the same pick the
+   guide makes; a work without one is left out rather than sent to a search page, which would
+   list the very translations the guide has settled. */
+const missing = new Set(notStocked as string[]);
+const editions = mine.flatMap((w) => {
+  const ed = w.data.recommendedEdition;
+  const pick = describeEdition(w, a.name, ed);
+  if (!hasGuide(w) || !ed?.isbn13 || !pick.precise || !pick.editionName) return [];
+  return [{ w, ed, pick, bookshop: !missing.has(ed.isbn13) }];
+});
 const hasBio = author.body && author.body.trim().length > 40;
 ---
 <Base title={a.name} description={`${a.name}${dates ? ` (${dates})` : ''}: ${mine.length} ${mine.length === 1 ? 'work' : 'works'} on the great college reading lists, with summaries and where to buy.`}
@@ -45,6 +61,24 @@ const hasBio = author.body && author.body.trim().length > 40;
         {mine.map((w, i) => <BookCard work={w} authorName={a.name} width={140} index={i} eager={i < 4} />)}
       </div>
     </section>
+    {editions.length > 0 && (
+      <section class="wrap eds" data-pagefind-ignore aria-labelledby="eds-h">
+        <h2 class="h" id="eds-h">{editions.length === 1 ? 'The edition we recommend' : 'The editions we recommend'}</h2>
+        <ul class="eds__list">
+          {editions.map(({ w, ed, pick, bookshop }) => (
+            <li class="ed">
+              <a class="ed__title" href={workUrl(w.id)}>{w.data.title}</a>
+              <span class="ed__name ui">{pick.editionName}</span>
+              <span class="ed__buy ui">
+                <a href={amazonUrl(pick.target)} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={w.id} data-edition={editionKey(ed)} data-placement="author">Amazon<span class="visually-hidden">: {w.data.title}, {pick.editionName}, opens in a new tab</span></a>
+                {bookshop && <a href={bookshopUrl(pick.target)} target="_blank" rel="sponsored noopener" data-affiliate="bookshop" data-work={w.id} data-edition={editionKey(ed)} data-placement="author">Bookshop.org<span class="visually-hidden">: {w.data.title}, {pick.editionName}, opens in a new tab</span></a>}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div class="eds__note"><Disclosure /></div>
+      </section>
+    )}
     {progs.size > 0 && (
       <section class="wrap progs" data-pagefind-ignore>
         <h2 class="h">Assigned by</h2>
@@ -62,5 +96,15 @@ const hasBio = author.body && author.body.trim().length > 40;
   .bio { margin-top: var(--s2); }
   .h { font-style: italic; font-size: var(--step-2); margin-bottom: var(--s2); }
   .progs { padding-top: var(--s4); }
+  .eds { padding-top: var(--s4); }
+  .eds__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 0 var(--s3); border-top: var(--rule-section); }
+  .ed { display: grid; gap: 2px; padding-block: var(--s0); border-bottom: 1px solid var(--edge); min-width: 0; }
+  .ed__title { font-style: italic; font-size: var(--step-0); color: var(--ink-strong); text-decoration: none; }
+  .ed__title:hover { color: var(--accent); }
+  .ed__name { color: var(--ink-soft); font-size: var(--step--2); }
+  .ed__buy { display: flex; flex-wrap: wrap; gap: var(--s1); font-size: var(--step--2); }
+  .ed__buy a { display: inline-flex; align-items: center; min-height: 24px; color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in oklch, currentColor 45%, transparent); line-height: 1.2; }
+  .ed__buy a:hover { border-bottom-color: currentColor; }
+  .eds__note { margin-top: var(--s1); max-width: var(--measure); }
   .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 </style>

@@ -153,6 +153,11 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-16: author pages list the recommended edition of each guided work under the
+  shelf, with an Amazon link and, where Bookshop stocks it, a Bookshop link (placement
+  `author`). Only product pages: a work whose pick has no ISBN is left out. 238 of 328
+  author pages gain links; their descriptions already promised where to buy. Link: Handed
+  off (4). Watch: `affiliate_click` with placement `author`.
 - 2026-12-16: in gift season every guide page carries one line under its buy buttons
   pointing to /gifts/; the nineteen books on that page link to their own section of it.
   The choice of books moved to `src/lib/gifts.ts` so the page and the guides share it and
