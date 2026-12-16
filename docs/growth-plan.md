@@ -153,6 +153,10 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-16: /translations/ offers a Bookshop button beside Amazon on each row whose
+  recommended ISBN Bookshop stocks, and on a phone the buttons sit under the pick in
+  place of squeezing the title. Link: Handed off (4). Watch: `affiliate_click` with
+  placement `translations` split by retailer.
 - 2026-12-16: programme page rows carry a Bookshop link beside the Amazon one wherever
   Bookshop stocks the recommended ISBN (placement `program`, retailer `bookshop`). Link:
   Handed off (4). Watch: `affiliate_click` on programme pages split by retailer.

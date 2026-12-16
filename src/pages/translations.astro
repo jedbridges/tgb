@@ -11,7 +11,8 @@
 import { getCollection } from 'astro:content';
 import Base from '~/layouts/Base.astro';
 import { loadCatalog, hasGuide, placeholderAuthor, yearShort } from '~/lib/catalog';
-import { amazonUrl } from '~/lib/affiliates';
+import { amazonUrl, bookshopUrl } from '~/lib/affiliates';
+import notStocked from '~/assets/bookshop-missing.json';
 import { describeEdition, editionKey, isTranslated } from '~/lib/editions';
 import { authorUrl, workUrl, abs, url } from '~/lib/url';
 import { breadcrumbs } from '~/lib/seo';
@@ -19,6 +20,13 @@ import Disclosure from '~/components/Disclosure.astro';
 import Signup from '~/components/Signup.astro';
 
 const { works, authors } = await loadCatalog();
+/* Bookshop sits beside Amazon only where it stocks the recommended ISBN, so its button is
+   always the edition itself and never a search across the translations this page ranks. */
+const missing = new Set(notStocked as string[]);
+const onBookshop = (w: (typeof works)[number], precise: boolean) => {
+  const isbn = w.data.recommendedEdition?.isbn13;
+  return Boolean(precise && isbn && !missing.has(isbn));
+};
 const eras = (await getCollection('eras')).sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
 const rows = works
   .filter((w) => hasGuide(w) && isTranslated(w))
@@ -67,6 +75,11 @@ const itemList = {
               <a class="btn" href={amazonUrl(info.target)} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={w.id} data-placement="translations" data-edition={editionKey(w.data.recommendedEdition)}>
                 Amazon<span class="visually-hidden">: {w.data.title}, the {info.editionName}, opens in a new tab</span>
               </a>
+              {onBookshop(w, info.precise) && (
+                <a class="btn" href={bookshopUrl(info.target)} target="_blank" rel="sponsored noopener" data-affiliate="bookshop" data-work={w.id} data-placement="translations" data-edition={editionKey(w.data.recommendedEdition)}>
+                  Bookshop.org<span class="visually-hidden">: {w.data.title}, the {info.editionName}, opens in a new tab</span>
+                </a>
+              )}
             </p>
           </li>
         ))}
@@ -102,11 +115,11 @@ const itemList = {
   .row__pub { color: var(--ink-mute); font-size: var(--step--2); }
   .row__why { color: var(--ink-soft); font-size: var(--step--1); line-height: var(--lh-ui); max-width: 60ch; text-wrap: pretty; }
   .row__more { color: var(--accent); font-size: var(--step--2); text-decoration: none; margin-top: 2px; }
+  .row__buy { display: flex; flex-wrap: wrap; gap: var(--s-1); justify-content: flex-end; align-content: start; }
   .row__buy .btn { font-size: var(--step--2); padding: 0.55em 1em; }
   .foot { padding-block: var(--s3); }
   @media (max-width: 760px) {
-    .row { grid-template-columns: minmax(0, 1fr) auto; }
-    .row__pick { grid-column: 1 / -1; grid-row: 2; }
-    .row__buy { grid-column: 2; grid-row: 1; }
+    .row { grid-template-columns: minmax(0, 1fr); }
+    .row__buy { justify-content: flex-start; }
   }
 </style>
