@@ -20,7 +20,7 @@ recommendedEdition:
   year: 2016
   isbn13: "9780520290884"
   why: The first complete modern translation, with Cohen's long Guide that most readers need as much as the text.
-cover: { source: generated }
+cover: { source: openlibrary, isbn13: "9780520290884" }
 synopsis: >-
   The book that founded classical mechanics. Newton sets out definitions of mass, motion and force, states his three laws of motion, and in Book I derives the motion of bodies under centripetal forces by geometry, proving that an inverse-square force produces orbits that are conic sections. Book II treats motion in resisting media and demolishes Descartes's vortices. Book III applies the results to the solar system, deriving universal gravitation from the moon and planets and explaining the tides, the precession of the equinoxes and the paths of comets.
 keywords: [laws of motion, universal gravitation, inverse square, Kepler's laws, comets, tides, General Scholium, hypotheses non fingo]
