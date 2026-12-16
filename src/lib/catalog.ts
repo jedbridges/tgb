@@ -202,3 +202,6 @@ export async function catalogRecord(w: Work) {
   };
 }
 export type CatalogRow = Awaited<ReturnType<typeof catalogRecord>>;
+
+/** A taxonomy label set mid-sentence: lower case, except the words that keep a capital. */
+export const inSentence = (label: string) => label.toLowerCase().replace(/\bgod\b/g, 'God');
