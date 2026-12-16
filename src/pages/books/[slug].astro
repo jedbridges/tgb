@@ -17,6 +17,7 @@ import { amazonUrl, bookshopUrl } from '~/lib/affiliates';
 import { describeEdition, editionKey, isTranslated } from '~/lib/editions';
 import { freeReadFor, SOURCE_NAME } from '~/lib/free';
 import { toneFor } from '~/lib/tone';
+import { giftSeason, giftGroupOf } from '~/lib/gifts';
 
 export async function getStaticPaths() {
   const works = await getCollection('works');
@@ -55,6 +56,11 @@ const guided = await guidedCount();
  * guide, and as of this commit none are left: all 689 carry one.
  */
 const hasGuideHere = work.data.status !== 'stub';
+/* In gift season a guide points to the gift page under its buy buttons: a reader choosing
+   a book for themselves is often also choosing one for someone else. A book on that page
+   links to its own section there. */
+const giftLine = hasGuideHere && giftSeason();
+const giftGroup = giftLine ? giftGroupOf(work) : undefined;
 const hasNamedEdition = Boolean(work.data.recommendedEdition?.translator || work.data.recommendedEdition?.publisher);
 const d = work.data;
 const [era, genre, region, language] = await Promise.all([
@@ -129,7 +135,12 @@ const langCode: Record<string, string> = { greek: 'grc', latin: 'la', hebrew: 'h
             the reader who wants the edition, and the edition sits right under the story,
             still in the first screen on a desktop. The facts follow as reference. */}
         <p class="work__synopsis" style="--i:3">{d.synopsis}</p>
-        <div id="buy-inline" class="set-hold" data-pagefind-ignore><BuyButtons work={work} authorName={author.data.name} /></div>
+        <div id="buy-inline" class="set-hold" data-pagefind-ignore>
+          <BuyButtons work={work} authorName={author.data.name} />
+          {giftLine && (giftGroup
+            ? <p class="work__gift ui">Giving it as a present? It is on our gift guide: <a href={`${url('/gifts/')}#${giftGroup.id}`}>{giftGroup.label}</a>.</p>
+            : <p class="work__gift ui">Shopping for someone else? <a href={url('/gifts/')}>Great books to give</a>, each in the edition we would wrap.</p>)}
+        </div>
         <dl class="work__facts ui" data-pagefind-ignore>
           <div><dt>Written</dt><dd>{yearLabel(work)}</dd></div>
           <div><dt>Era</dt><dd><a href={taxUrl('eras', d.era.id)}>{era?.data.label}</a></dd></div>
@@ -356,6 +367,9 @@ const langCode: Record<string, string> = { greek: 'grc', latin: 'la', hebrew: 'h
   .dots { display: inline-flex; gap: 3px; vertical-align: 0.02em; margin-right: 0.4em; }
   .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--edge); }
   .dots i.on { background: var(--accent); }
+  .work__gift { margin-top: var(--s0); font-size: var(--step--1); color: var(--ink-mute); }
+  .work__gift a { color: var(--ink-soft); }
+  .work__gift a:hover { color: var(--accent); }
   .work__synopsis { font-size: var(--step-1); line-height: var(--lh-tight-prose); max-width: 60ch; text-wrap: pretty; }
   .work__grid { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--s4); padding-block: var(--s3); border-top: var(--rule); }
   .work__main { display: grid; gap: var(--s4); min-width: 0; }
