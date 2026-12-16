@@ -7,6 +7,9 @@ import { placeholderAuthor, loadCatalog, sortedByAssignment, yearShort, lengthLa
 import { url, taxUrl, workUrl, authorUrl } from '~/lib/url';
 import { breadcrumbs } from '~/lib/seo';
 import { abs } from '~/lib/url';
+import { amazonUrl, bookshopUrl } from '~/lib/affiliates';
+import { describeEdition, editionKey } from '~/lib/editions';
+import notStocked from '~/assets/bookshop-missing.json';
 
 type Kind = 'themes' | 'genres' | 'eras' | 'difficulties' | 'lengths';
 interface Props { kind: Kind; entry: { id: string; data: { label: string; description?: string; order?: number } }; kindLabel: string; match: (w: Work) => boolean }
@@ -29,6 +32,13 @@ const authorName = (w: Work) => (authors.get(w.data.author.id) ?? placeholderAut
 const note = await getEntry('shelfNotes', `${kind}-${entry.id}`);
 const Content = note ? (await render(note)).Content : null;
 const startHere = note?.data.startHere ? await getEntry('works', note.data.startHere.id) : null;
+/* The "Start here" pick is the one book the essay tells a newcomer to buy, so it carries the
+   guide's recommended edition and a link to it, but only to a product page: a search would
+   reopen the choice of translation the guide has made. */
+const startEd = startHere?.data.recommendedEdition;
+const startPick = startHere ? describeEdition(startHere, authorName(startHere), startEd) : null;
+const startBuy = Boolean(startEd?.isbn13 && startPick?.precise && startPick.editionName);
+const startBookshop = startBuy && !(notStocked as string[]).includes(startEd!.isbn13!);
 const pairing = note?.data.pairing ? await Promise.all(note.data.pairing.works.map((w) => getEntry('works', w.id))) : null;
 
 /* The other shelves of this kind, so every shelf is one link from every other. */
@@ -61,12 +71,21 @@ const crumbs = breadcrumbs([{ name: 'Books', path: '/books/' }, { name: entry.da
       {(startHere || pairing) && (
         <aside class="note__picks" aria-label="Where to start">
           {startHere && (
-            <a class="pick" href={workUrl(startHere.id)}>
+            <div class="pick pick--start">
               <span class="pick__k ui">Start here</span>
-              <span class="pick__t">{startHere.data.title}</span>
+              <a class="pick__t pick__link" href={workUrl(startHere.id)}>{startHere.data.title}</a>
               <span class="pick__a ui">{authorName(startHere)} · {yearShort(startHere)} · {difficultyLabel(startHere.data.difficulty)} · {lengthLabel[startHere.data.length]}</span>
               {note!.data.startHereNote && <span class="pick__n">{note!.data.startHereNote}</span>}
-            </a>
+              {startBuy && (
+                <span class="pick__ed ui">
+                  <span>{startPick!.editionName}</span>
+                  <span class="pick__buy">
+                    <a href={amazonUrl(startPick!.target)} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={startHere.id} data-edition={editionKey(startEd)} data-placement="shelf">Amazon<span class="visually-hidden">: {startHere.data.title}, {startPick!.editionName}, opens in a new tab</span></a>
+                    {startBookshop && <a href={bookshopUrl(startPick!.target)} target="_blank" rel="sponsored noopener" data-affiliate="bookshop" data-work={startHere.id} data-edition={editionKey(startEd)} data-placement="shelf">Bookshop.org<span class="visually-hidden">: {startHere.data.title}, {startPick!.editionName}, opens in a new tab</span></a>}
+                  </span>
+                </span>
+              )}
+            </div>
           )}
           {pairing && pairing[0] && pairing[1] && (
             <div class="pick pick--pair">
@@ -114,11 +133,16 @@ const crumbs = breadcrumbs([{ name: 'Books', path: '/books/' }, { name: entry.da
   .note__text { font-size: var(--step-0); }
   .note__picks { display: grid; gap: var(--s2); position: sticky; top: calc(var(--stick) + var(--s1)); }
   .pick { display: grid; gap: 0.3rem; padding: var(--s2); border-radius: 6px; background: var(--paper-bright); box-shadow: 0 1px 0 var(--edge), 0 12px 30px -18px rgb(var(--shadow-ink) / calc(0.35 * var(--shadow-a))); text-decoration: none; color: inherit; transition: box-shadow var(--dur-fast), transform var(--dur-fast); }
-  a.pick:hover { transform: translateY(-2px); box-shadow: 0 1px 0 var(--edge), 0 18px 34px -16px rgb(var(--shadow-ink) / calc(0.45 * var(--shadow-a))); }
   .pick__k { font-size: var(--step--2); font-weight: 500; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--accent); }
   .pick__t { font-family: var(--font-display); font-size: var(--step-2); line-height: var(--lh-heading); color: var(--ink-strong); text-wrap: balance; }
   .pick__t a { color: inherit; text-decoration: none; }
   .pick__t a:hover { color: var(--accent); }
+  .pick__link { text-decoration: none; }
+  .pick__link:hover { color: var(--accent); }
+  .pick__ed { display: grid; gap: 2px; margin-top: var(--s-1); padding-top: var(--s-1); border-top: 1px solid var(--edge); color: var(--ink-soft); font-size: var(--step--2); }
+  .pick__buy { display: flex; flex-wrap: wrap; gap: var(--s1); }
+  .pick__buy a { display: inline-flex; align-items: center; min-height: 24px; color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in oklch, currentColor 45%, transparent); line-height: 1.2; }
+  .pick__buy a:hover { border-bottom-color: currentColor; }
   .pick__amp { font-style: italic; color: var(--ink-mute); font-size: var(--step-0); }
   .pick__a { font-size: var(--step--2); color: var(--ink-mute); }
   .pick__n { font-size: var(--step--1); color: var(--ink-soft); line-height: 1.5; margin-top: 0.2rem; }
