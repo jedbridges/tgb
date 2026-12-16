@@ -9,7 +9,8 @@ import { programUrl, url, workUrl, authorUrl } from '~/lib/url';
 import { breadcrumbs } from '~/lib/seo';
 import { loadFreeReads } from '~/lib/free';
 import { abs } from '~/lib/url';
-import { amazonUrl, amazonSearchUrl } from '~/lib/affiliates';
+import { amazonUrl, amazonSearchUrl, bookshopUrl } from '~/lib/affiliates';
+import notStocked from '~/assets/bookshop-missing.json';
 import { describeEdition, editionKey } from '~/lib/editions';
 import Disclosure from '~/components/Disclosure.astro';
 import { textPageIndexable } from '~/lib/passages';
@@ -18,6 +19,7 @@ export async function getStaticPaths() {
   const programs = await getCollection('programs');
   return programs.map((program) => ({ params: { slug: program.id }, props: { program } }));
 }
+const missing = new Set(notStocked as string[]);
 const { program } = Astro.props;
 const { authors } = await loadCatalog();
 const segments = [...program.data.segments].sort((a, b) => a.order - b.order);
@@ -115,6 +117,9 @@ const pageDescription = `The complete ${listName.replace(/Reading List$/, 'readi
             // Only a product page: a search would list the competing translations this row
             // has just settled, so a row without a usable ISBN shows the name and no link.
             const buy = Boolean(ed?.isbn13) && pick.precise;
+            // Bookshop pays a larger share and some readers would rather buy there, but only
+            // where it stocks the ISBN; otherwise its link would be a search.
+            const bookshop = buy && !missing.has(ed!.isbn13!);
             return (
               <li class="row" data-slug={w.id}>
                 <span class="row__n ui">{i + 1}</span>
@@ -125,7 +130,8 @@ const pageDescription = `The complete ${listName.replace(/Reading List$/, 'readi
                   {pick.editionName && (
                     <span class="row__ed ui">
                       <span class="row__ed-name">{pick.editionName}</span>
-                      {buy && <a class="row__buy" href={amazonUrl(pick.target)} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={w.id} data-edition={editionKey(ed)} data-placement="program">Amazon<span class="visually-hidden">: {w.data.title}, {pick.editionName}, opens in a new tab</span></a>}
+                      {buy && <span class="row__links"><a class="row__buy" href={amazonUrl(pick.target)} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={w.id} data-edition={editionKey(ed)} data-placement="program">Amazon<span class="visually-hidden">: {w.data.title}, {pick.editionName}, opens in a new tab</span></a>
+                      {bookshop && <a class="row__buy" href={bookshopUrl(pick.target)} target="_blank" rel="sponsored noopener" data-affiliate="bookshop" data-work={w.id} data-edition={editionKey(ed)} data-placement="program">Bookshop.org<span class="visually-hidden">: {w.data.title}, {pick.editionName}, opens in a new tab</span></a>}</span>}
                     </span>
                   )}
                 </span>
@@ -203,6 +209,7 @@ const pageDescription = `The complete ${listName.replace(/Reading List$/, 'readi
   .row__ed { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s1); color: var(--ink-mute); font-size: var(--step--2); }
   .row__ed-name { min-width: 0; }
   .row__buy { display: inline-flex; align-items: center; min-height: 24px; margin-block: -0.3em; color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in oklch, currentColor 45%, transparent); line-height: 1.2; }
+  .row__links { display: inline-flex; flex-wrap: wrap; gap: 0 var(--s1); }
   .row__buy:hover { border-bottom-color: currentColor; }
   .foot { padding-block: var(--s2) var(--s3); }
   .row__end { display: flex; align-items: baseline; gap: var(--s1); justify-self: end; }
