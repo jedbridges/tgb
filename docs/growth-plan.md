@@ -153,6 +153,12 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-16: in gift season every guide page carries one line under its buy buttons
+  pointing to /gifts/; the nineteen books on that page link to their own section of it.
+  The choice of books moved to `src/lib/gifts.ts` so the page and the guides share it and
+  the season test. Link: Handed off (4). Watch: visits to /gifts/ from guide pages and
+  `affiliate_click` with placement `gifts` before Christmas; the line drops on the first
+  deploy in January.
 - 2026-12-15: /gifts/, a holiday gift guide of nineteen guided works whose recommended
   edition has an ISBN both retailers stock, grouped by who they suit, linked from the
   footer and, from mid November to the end of December, a line under the home hero. The

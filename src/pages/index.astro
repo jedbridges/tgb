@@ -7,6 +7,7 @@ import Seal from '~/components/Seal.astro';
 import { placeholderAuthor, loadCatalog, sortedByAssignment, hasGuide } from '~/lib/catalog';
 import { programUrl, taxUrl, url } from '~/lib/url';
 import { websiteLd } from '~/lib/seo';
+import { giftSeason } from '~/lib/gifts';
 
 const { works, authors, programs } = await loadCatalog();
 const top = (await sortedByAssignment(works)).slice(0, 12);
@@ -36,10 +37,8 @@ const progCount = (p: (typeof programs)[number]) => new Set(p.data.segments.flat
  * starts with the Greeks. The order after it moves outward rather than straight into the
  * dark, and argument keeps its place, third.
  */
-// The gift guide gets a line under the hero from mid November to the end of the year,
-// decided at build time; the site deploys often enough that it drops off in early January.
-const today = new Date();
-const giftSeason = (today.getMonth() === 10 && today.getDate() >= 15) || today.getMonth() === 11;
+// The gift guide gets a line under the hero in gift season (see src/lib/gifts.ts).
+const inGiftSeason = giftSeason();
 const HEADLINE_WORDS = [
   'wonder',     // nature and the cosmos, 178 works
   'poetry',     // lyric and epic
@@ -80,7 +79,7 @@ const HEADLINE_WORDS = [
         <a class="btn btn--accent" href={url('/books/')}>Browse the shelf</a>
         <button class="btn" type="button" data-open-search="ask">Ask the books a question</button>
       </div>
-      {giftSeason && <p class="hero__gift ui">Giving a book this year? <a href={url('/gifts/')}>Great books to give, each in the edition we would wrap</a></p>}
+      {inGiftSeason && <p class="hero__gift ui">Giving a book this year? <a href={url('/gifts/')}>Great books to give, each in the edition we would wrap</a></p>}
     </div>
   </section>
 
