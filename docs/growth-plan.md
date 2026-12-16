@@ -153,6 +153,10 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-16: the home page title carries the site's own query, "The Great Books List",
+  and the book and author indexes name what they hold in place of "All the books" and
+  "Authors". Link: Found and Chosen (1, 2). Watch: home page impressions for "great books
+  list" once Search Console is connected.
 - 2026-12-16: author page titles say what the page holds, templated from data: "Name:
   Books in Order and the Best Translations" (or Editions, or one title for a single work),
   falling back to the bare name past 70 characters; descriptions match. Link: Chosen (2).
