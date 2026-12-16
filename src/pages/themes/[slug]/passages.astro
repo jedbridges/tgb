@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '~/layouts/Base.astro';
 import ClipList from '~/components/ClipList.astro';
-import { placeholderAuthor, loadCatalog, sortedByAssignment, yearShort } from '~/lib/catalog';
+import { placeholderAuthor, loadCatalog, sortedByAssignment, yearShort, inSentence } from '~/lib/catalog';
 import { url, workUrl, authorUrl, taxUrl } from '~/lib/url';
 import { abs } from '~/lib/url';
 import { breadcrumbs } from '~/lib/seo';
@@ -33,7 +33,7 @@ const rows = onShelf
   }));
 const count = rows.reduce((n, r) => n + r.passages.length, 0);
 const label = entry.data.label;
-const lower = label.toLowerCase();
+const lower = inSentence(label);
 const itemList = {
   '@context': 'https://schema.org', '@type': 'ItemList', name: `Passages about ${lower} from the great books`, numberOfItems: count,
   itemListElement: rows.flatMap((r) => r.passages.map((p) => ({ '@type': 'ListItem', position: 0, url: `${abs(workUrl(r.work.id))}#passage-${p.n}`, name: `${r.work.data.title}, ${p.location ?? 'passage'}` }))).map((it, i) => ({ ...it, position: i + 1 })),
