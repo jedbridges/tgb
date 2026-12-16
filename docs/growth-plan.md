@@ -153,6 +153,10 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-16: author page titles say what the page holds, templated from data: "Name:
+  Books in Order and the Best Translations" (or Editions, or one title for a single work),
+  falling back to the bare name past 70 characters; descriptions match. Link: Chosen (2).
+  Watch: search click-through on author pages once Search Console is connected.
 - 2026-12-16: the "Start here" card on each shelf page (themes, eras, forms, difficulty
   and length) names the book's recommended edition with an Amazon link, and a Bookshop
   link where stocked (placement `shelf`). Product pages only; 63 of 71 shelves qualify.

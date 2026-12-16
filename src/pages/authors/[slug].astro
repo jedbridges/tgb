@@ -8,7 +8,7 @@ import { placeholderAuthor, loadCatalog, hasGuide } from '~/lib/catalog';
 import { authorUrl, programUrl, taxUrl, url, workUrl } from '~/lib/url';
 import { personLd, breadcrumbs } from '~/lib/seo';
 import { amazonUrl, bookshopUrl } from '~/lib/affiliates';
-import { describeEdition, editionKey } from '~/lib/editions';
+import { describeEdition, editionKey, isTranslated } from '~/lib/editions';
 import notStocked from '~/assets/bookshop-missing.json';
 
 export async function getStaticPaths() {
@@ -38,9 +38,21 @@ const editions = mine.flatMap((w) => {
   if (!hasGuide(w) || !ed?.isbn13 || !pick.precise || !pick.editionName) return [];
   return [{ w, ed, pick, bookshop: !missing.has(ed.isbn13) }];
 });
+/* Readers search an author's name with "books in order" or "best translation" after it.
+   The title says what the page holds, and only what it holds: the works in the order they
+   were written and, where the page lists them, the editions we recommend. */
+const edWord = editions.some((e) => isTranslated(e.w)) ? 'Translation' : 'Edition';
+const fullTitle = editions.length === 0
+  ? `${a.name}: Works on the Great Books Lists`
+  : mine.length === 1
+    ? `${a.name}: ${mine[0].data.title} and the Best ${edWord}`
+    : `${a.name}: Books in Order and the Best ${edWord}s`;
+const pageTitle = fullTitle.length <= 70 ? fullTitle : a.name;
+const n = mine.length;
+const pageDescription = `${n === 1 ? `The one work by ${a.name}` : `The ${n} works by ${a.name}`}${dates ? ` (${dates})` : ''} on the great college reading lists, in the order written${editions.length ? (n === 1 ? `, with the ${edWord.toLowerCase()} we recommend and where to buy it` : `, with the ${edWord.toLowerCase()}s we recommend and where to buy them`) : ', each with a reading guide'}.`;
 const hasBio = author.body && author.body.trim().length > 40;
 ---
-<Base title={a.name} description={`${a.name}${dates ? ` (${dates})` : ''}: ${mine.length} ${mine.length === 1 ? 'work' : 'works'} on the great college reading lists, with summaries and where to buy.`}
+<Base title={pageTitle} suffix={pageTitle !== a.name ? false : undefined} description={pageDescription}
   jsonld={[personLd(author), breadcrumbs([{ name: 'Authors', path: '/authors/' }, { name: a.name, path: authorUrl(author.id) }])]}>
   <article data-pagefind-body data-pagefind-filter="type:Author">
     <span class="visually-hidden" data-pagefind-meta="type:Author"></span>
