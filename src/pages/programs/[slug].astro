@@ -15,6 +15,8 @@ import { describeEdition, editionKey } from '~/lib/editions';
 import Disclosure from '~/components/Disclosure.astro';
 import { textPageIndexable } from '~/lib/passages';
 import GiftNudge from '~/components/GiftNudge.astro';
+import Faq from '~/components/Faq.astro';
+import { programFaq, faqLd } from '~/lib/faq';
 
 export async function getStaticPaths() {
   const programs = await getCollection('programs');
@@ -59,6 +61,12 @@ const itemList = {
  * list", "great books of the western world list". The title says the name, the word "list"
  * and the one fact that makes this page better than a PDF, that it is complete and in order.
  */
+const firstWork = resolved[0]?.items[0]?.work;
+const faq = programFaq({
+  program, unique, freeCount, segments: resolved, first: firstWork,
+  firstAuthor: firstWork ? (authors.get(firstWork.data.author.id) ?? placeholderAuthor(firstWork.data.author.id)).data.name : undefined,
+  freeHref: url('/free/') + `?program=${program.id}`,
+});
 const listName = /\blist$/i.test(p.name) ? p.name : `${p.name} Reading List`;
 const titleLong = `${listName}: All ${unique} Books in Order`;
 // Keep the words "reading list" when the full form is too long, and drop "in Order" before them.
@@ -67,7 +75,7 @@ const pageTitle = titleLong.length <= 65 ? titleLong : titleMid.length <= 65 ? t
 const pageDescription = `The complete ${listName.replace(/Reading List$/, 'reading list')}: all ${unique} books in the program's own order, with a guide to each and the translation to buy.`;
 ---
 <Base title={pageTitle} suffix={false} description={pageDescription}
-  jsonld={[itemList, ...segmentLists, breadcrumbs([{ name: 'Programs', path: '/programs/' }, { name: p.name, path: programUrl(program.id) }])]}>
+  jsonld={[itemList, ...segmentLists, breadcrumbs([{ name: 'Programs', path: '/programs/' }, { name: p.name, path: programUrl(program.id) }]), faqLd(faq, programUrl(program.id))]}>
   <article data-pagefind-body data-pagefind-filter="type:Program">
     <span class="visually-hidden" data-pagefind-meta="type:Program"></span>
     <span class="visually-hidden" data-pagefind-meta={`slug:${program.id}`}></span>
@@ -147,6 +155,7 @@ const pageDescription = `The complete ${listName.replace(/Reading List$/, 'readi
         </ol>
       </section>
     ))}
+    <div class="wrap"><Faq items={faq} /></div>
     <section class="wrap foot" data-pagefind-ignore><Disclosure /></section>
   </article>
   {/* A programme page is a reading list someone is sizing up against their own year. */}

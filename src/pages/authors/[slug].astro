@@ -11,13 +11,15 @@ import { amazonUrl, bookshopUrl } from '~/lib/affiliates';
 import { describeEdition, editionKey, isTranslated } from '~/lib/editions';
 import notStocked from '~/assets/bookshop-missing.json';
 import GiftNudge from '~/components/GiftNudge.astro';
+import Faq from '~/components/Faq.astro';
+import { authorFaq, faqLd } from '~/lib/faq';
 
 export async function getStaticPaths() {
   const authors = await getCollection('authors');
   return authors.map((author) => ({ params: { slug: author.id }, props: { author } }));
 }
 const { author } = Astro.props;
-const { works, assigned } = await loadCatalog();
+const { works, assigned, programs } = await loadCatalog();
 const mine = works.filter((w) => w.data.author.id === author.id || w.data.coauthors.some((c) => c.id === author.id)).sort((a, b) => a.data.year - b.data.year);
 const { Content } = await render(author);
 const a = author.data;
@@ -51,10 +53,11 @@ const fullTitle = editions.length === 0
 const pageTitle = fullTitle.length <= 70 ? fullTitle : a.name;
 const n = mine.length;
 const pageDescription = `${n === 1 ? `The one work by ${a.name}` : `The ${n} works by ${a.name}`}${dates ? ` (${dates})` : ''} on the great college reading lists, in the order written${editions.length ? (n === 1 ? `, with the ${edWord.toLowerCase()} we recommend and where to buy it` : `, with the ${edWord.toLowerCase()}s we recommend and where to buy them`) : ', each with a reading guide'}.`;
+const faq = authorFaq({ author, works: mine, assigned, programTotal: programs.length, url });
 const hasBio = author.body && author.body.trim().length > 40;
 ---
 <Base title={pageTitle} suffix={pageTitle !== a.name ? false : undefined} description={pageDescription}
-  jsonld={[personLd(author), breadcrumbs([{ name: 'Authors', path: '/authors/' }, { name: a.name, path: authorUrl(author.id) }])]}>
+  jsonld={[personLd(author), breadcrumbs([{ name: 'Authors', path: '/authors/' }, { name: a.name, path: authorUrl(author.id) }]), ...(faq.length ? [faqLd(faq, authorUrl(author.id))] : [])]}>
   <article data-pagefind-body data-pagefind-filter="type:Author">
     <span class="visually-hidden" data-pagefind-meta="type:Author"></span>
     <span class="visually-hidden" data-pagefind-meta={`slug:${author.id}`}></span>
@@ -99,6 +102,7 @@ const hasBio = author.body && author.body.trim().length > 40;
         <ul class="chips">{[...progs].map(([id, name]) => <li><a class="tag" href={programUrl(id)}>{name}</a></li>)}</ul>
       </section>
     )}
+    <div class="wrap"><Faq items={faq} /></div>
   </article>
   {/* An author page is browsed, not read, so the offer at the foot interrupts nothing. */}
   <div class="wrap"><Signup from="author" /></div>

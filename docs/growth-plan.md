@@ -153,6 +153,12 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-17: every guide, author and program page ends with short answers to the
+  questions readers ask, built from front matter and marked up as FAQPage, for AI answer
+  engines and assistants that lift a direct answer under a question. Link: Found (1).
+  Watch: AI referrals (chatgpt.com, perplexity.ai, copilot, gemini) to guide pages in GA4
+  and impressions on question queries in Search Console once it is connected.
+
 - 2026-12-17: Augustine's On Christian Teaching links the Oxford World's Classics paperback
   (Green, 2008), confirmed on Bookshop. Checked and left: Sachs's Metaphysics (Bookshop dates
   the ISBN 1999, the guide 2002) and Rosen's Copernicus (the guessed ISBN is not on Bookshop).

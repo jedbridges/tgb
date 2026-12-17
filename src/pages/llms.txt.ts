@@ -29,7 +29,7 @@ export const GET: APIRoute = async () => {
     '## Books',
     '',
     `- [All the books](${u('/books/')}): ${works.length} works with filters by program, era, theme, form, difficulty and length. ${guided} have a written reading guide.`,
-    `- Each book page (${u('/books/')}{slug}/) has a synopsis, why it is on the lists, key themes, marked passages with notes, difficulty and length, which programs assign it and where, which translation or edition to read and why (with the alternatives compared), and where to read it free when it is out of copyright. Book, Quotation and BreadcrumbList structured data; free editions are marked isAccessibleForFree.`,
+    `- Each book page (${u('/books/')}{slug}/) has a synopsis, why it is on the lists, key themes, marked passages with notes, difficulty and length, which programs assign it and where, which translation or edition to read and why (with the alternatives compared), and where to read it free when it is out of copyright. Each ends with short answers to the questions readers ask (which translation, how long, how hard, who assigns it, where to read it free), marked up as FAQPage. Book, Quotation and BreadcrumbList structured data; free editions are marked isAccessibleForFree.`,
     `- [Approachable](${u('/books/difficulty/approachable/')}), [moderate](${u('/books/difficulty/moderate/')}), [demanding](${u('/books/difficulty/demanding/')}), [difficult](${u('/books/difficulty/difficult/')}) and [formidable](${u('/books/difficulty/formidable/')}): the works by difficulty, each with a note on where to start.`,
     `- [Short](${u('/books/length/short/')}), [medium](${u('/books/length/medium/')}), [long](${u('/books/length/long/')}) and [epic](${u('/books/length/epic/')}): the works by length.`,
     '',
