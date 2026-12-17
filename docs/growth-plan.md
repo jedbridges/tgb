@@ -153,6 +153,13 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-17: eight guides whose recommended edition had no ISBN now link a product page: the
+  Odyssey (Lattimore, Harper Perennial Modern Classics 2007) and Plutarch's Lives (Modern
+  Library 2001, Volume 1, which holds the lives the reading lists assign) confirmed on
+  Bookshop's product record for title, translator, publisher, year and format; the
+  Declaration and five Bible books take the ISBN their siblings already carry for the same
+  edition. The gift delivery line now gives Bookshop's own last day, Friday 18 December.
+  Link: Handed off (4). Watch: `affiliate_click` on the Odyssey, which every list assigns.
 - 2026-12-17: in gift season, shelf pages, programme pages, author pages with editions and
   /translations/ carry one line pointing to /gifts/ (`src/components/GiftNudge.astro`), so
   the gift guide is reachable from every page people browse while choosing, not only the

@@ -15,10 +15,11 @@ difficulty: 2
 length: epic
 pages: 1500
 recommendedEdition:
-  title: Plutarch's Lives
+  title: Plutarch's Lives, Volume 1
   translator: John Dryden, revised by Arthur Hugh Clough
   publisher: Modern Library
   year: 2001
+  isbn13: "9780375756764"
   why: The complete Lives in the version Great Books and the Harvard Classics use, in two paperback volumes.
 otherEditions:
   - title: Greek Lives

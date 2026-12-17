@@ -16,6 +16,7 @@ recommendedEdition:
   title: The Declaration of Independence and the Constitution of the United States
   publisher: Penguin Civic Classics
   year: 2012
+  isbn13: "9780143121961"
   why: >-
     Richard Beeman's pocket edition with a clear introduction; the text itself is freely available from the National Archives.
 otherEditions:

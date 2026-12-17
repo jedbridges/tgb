@@ -18,6 +18,7 @@ recommendedEdition:
   translator: Richmond Lattimore
   publisher: Harper Perennial Modern Classics
   year: 2007
+  isbn13: "9780061244186"
   why: Line-for-line and plain, the companion to his Iliad and the translation the Great Books set uses.
 otherEditions:
   - title: The Odyssey
