@@ -5,7 +5,8 @@
  * deploys when something is pushed, so a line chosen at build time could still be telling
  * readers to use the post on Christmas Eve. Both lines are in the HTML, hidden, and a few
  * lines of script show the one for today. Without script neither shows, which is the safe
- * failure.
+ * failure. From the 25th to the 31st a third line speaks to readers spending a gift card;
+ * the gift season ends with December, and the line with it.
  *
  * The claims are the retailers' own: Amazon shows a delivery estimate on each product
  * page, Bookshop.org's holiday guidelines recommend Priority or UPS over its standard
@@ -21,6 +22,9 @@ const { class: cls } = Astro.props;
 </p>
 <p class:list={['gift-delivery ui', cls]} data-gift-until="24" data-gift-from="19" hidden>
   Ordering late? Amazon's page for the book shows whether it can still arrive by Christmas. If it cannot, choose the Kindle edition there and "Buy for others", and the book arrives by email.
+</p>
+<p class:list={['gift-delivery ui', cls]} data-gift-until="31" data-gift-from="25" hidden>
+  Spending a gift card? Amazon and Bookshop.org gift cards both work on these links, and each opens the edition we recommend.
 </p>
 <script is:inline>
   (() => {

@@ -153,6 +153,10 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-17: from 25 to 31 December the gift delivery line on guides and /gifts/ becomes a
+  line for readers spending an Amazon or Bookshop.org gift card. Link: Handed off (4).
+  Watch: `affiliate_click` on guide pages in the last week of December against the week
+  before Christmas.
 - 2026-12-17: A Doll's House, Hedda Gabler and The Master Builder link the Oxford World's
   Classics Four Major Plays (McFarlane and Arup, 2008), confirmed on Bookshop's product
   record. Alter's Wisdom Books was left alone: Bookshop sells the 2011 paperback and the
