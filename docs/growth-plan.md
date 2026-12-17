@@ -153,6 +153,10 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-17: Augustine's On Christian Teaching links the Oxford World's Classics paperback
+  (Green, 2008), confirmed on Bookshop. Checked and left: Sachs's Metaphysics (Bookshop dates
+  the ISBN 1999, the guide 2002) and Rosen's Copernicus (the guessed ISBN is not on Bookshop).
+  Link: Handed off (4).
 - 2026-12-17: from 25 to 31 December the gift delivery line on guides and /gifts/ becomes a
   line for readers spending an Amazon or Bookshop.org gift card. Link: Handed off (4).
   Watch: `affiliate_click` on guide pages in the last week of December against the week

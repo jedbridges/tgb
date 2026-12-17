@@ -19,6 +19,7 @@ recommendedEdition:
   translator: R. P. H. Green
   publisher: Oxford World's Classics
   year: 2008
+  isbn13: "9780199540631"
   why: A modern, accurate translation by the editor of the Latin text, with concise notes.
 cover: { source: generated }
 synopsis: >-
