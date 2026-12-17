@@ -19,6 +19,8 @@ import { freeReadFor, SOURCE_NAME } from '~/lib/free';
 import { toneFor } from '~/lib/tone';
 import { giftSeason, giftGroupOf } from '~/lib/gifts';
 import GiftDelivery from '~/components/GiftDelivery.astro';
+import Faq from '~/components/Faq.astro';
+import { workFaq, faqLd } from '~/lib/faq';
 
 export async function getStaticPaths() {
   const works = await getCollection('works');
@@ -115,11 +117,20 @@ const pickLine = pick.named && pick.short !== d.title
   ? `Best ${noun.toLowerCase()} of ${d.title}: ${pick.short}${d.recommendedEdition?.publisher && pick.short !== d.recommendedEdition.publisher ? ` (${d.recommendedEdition.publisher})` : ''}.${others.length ? ` Also good: ${others.join(', ')}.` : ''} `
   : '';
 const description = clip(pickLine + d.synopsis, 158);
+/* Questions a reader asks about the book, answered from the facts above. Guides only: a
+   stub is noindexed, and its answers would be most of what it says. */
+const { programs } = await loadCatalog();
+const difficultyEntry = (await getCollection('difficulties')).find((x) => x.data.value === d.difficulty);
+const faq = hasGuideHere ? workFaq({
+  work, author, mine, programTotal: programs.length, difficultyNote: difficultyEntry?.data.description,
+  free: freeRead ? freeRead : hasText ? { where: 'here', url: textUrl(work.id), edition: textSections[0].data.edition, translator: textSections[0].data.translator } : undefined,
+  url,
+}) : [];
 const langCode: Record<string, string> = { greek: 'grc', latin: 'la', hebrew: 'he', french: 'fr', german: 'de', italian: 'it', spanish: 'es', russian: 'ru' };
 ---
 <Base title={pageTitle} suffix={!hasGuideHere} description={description} type="book" image={og}
   noindex={!hasGuideHere}
-  jsonld={[bookLd(work, author, og ? new URL(og, Astro.site).toString() : undefined, freeHere), ...quotationsLd(work, author), breadcrumbs([{ name: 'Books', path: '/books/' }, { name: d.title, path: workUrl(work.id) }])]}>
+  jsonld={[bookLd(work, author, og ? new URL(og, Astro.site).toString() : undefined, freeHere), ...quotationsLd(work, author), breadcrumbs([{ name: 'Books', path: '/books/' }, { name: d.title, path: workUrl(work.id) }]), ...(faq.length ? [faqLd(faq, workUrl(work.id))] : [])]}>
   <article class="work" data-pagefind-body data-pagefind-filter="type:Book" data-work-view={work.id} data-work-guide={hasGuideHere ? "yes" : "no"} data-work-lists={String(count)}>
     {searchMeta.map(([k, v]) => <span class="visually-hidden" data-pagefind-meta={`${k}:${v}`}></span>)}
     {searchFilters.map(([k, v]) => <span class="visually-hidden" data-pagefind-filter={`${k}:${v}`}></span>)}
@@ -220,6 +231,7 @@ const langCode: Record<string, string> = { greek: 'grc', latin: 'la', hebrew: 'h
                 </ol>
               </section>
             )}
+            <Faq items={faq} />
           </>
         )}
         {/* Other names for the book and its author rank near the title; keywords, the

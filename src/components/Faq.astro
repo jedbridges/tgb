@@ -1,0 +1,32 @@
+---
+/*
+ * Questions readers ask, each answered in a sentence or two from the page's own facts.
+ * The words here and the FAQPage markup come from the same list (src/lib/faq.ts), so the
+ * two cannot disagree. Kept out of the site search index: the same facts are already
+ * indexed where they live, and an excerpt of "How long is ..." helps nobody.
+ */
+import type { Faq } from '~/lib/faq';
+interface Props { items: Faq[]; heading?: string; class?: string }
+const { items, heading = 'Questions readers ask', class: cls } = Astro.props;
+---
+{items.length > 0 && (
+  <section class:list={['faq', cls]} id="questions" aria-labelledby="questions-h" data-pagefind-ignore>
+    <h2 class="faq__h" id="questions-h">{heading}</h2>
+    <dl class="faq__list">
+      {items.map((f) => (
+        <div class="faq__item">
+          <dt>{f.q}</dt>
+          <dd>{f.a}{f.more && <> <a class="faq__more ui" href={f.more.href}>{f.more.label} →</a></>}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+)}
+<style>
+  .faq { display: grid; gap: var(--s2); padding-top: var(--s2); border-top: var(--rule-section); scroll-margin-top: var(--stick, 5rem); }
+  .faq__h { font-style: italic; font-size: var(--step-2); }
+  .faq__list { margin: 0; display: grid; gap: var(--s2); max-width: var(--measure); }
+  .faq__item dt { font-size: var(--step-1); color: var(--ink-strong); }
+  .faq__item dd { margin: var(--s-1) 0 0; color: var(--ink-soft); line-height: var(--lh-prose); text-wrap: pretty; }
+  .faq__more { font-size: var(--step--1); white-space: nowrap; }
+</style>
