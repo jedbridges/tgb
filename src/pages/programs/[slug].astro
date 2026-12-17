@@ -14,6 +14,7 @@ import notStocked from '~/assets/bookshop-missing.json';
 import { describeEdition, editionKey } from '~/lib/editions';
 import Disclosure from '~/components/Disclosure.astro';
 import { textPageIndexable } from '~/lib/passages';
+import GiftNudge from '~/components/GiftNudge.astro';
 
 export async function getStaticPaths() {
   const programs = await getCollection('programs');
@@ -91,6 +92,7 @@ const pageDescription = `The complete ${listName.replace(/Reading List$/, 'readi
           <div><dt>Source</dt><dd><details class="facts__src"><summary>How this list was checked</summary><p>{p.sourceNote.replace(/https?:\/\/\S+/g, '').replace(/\s+,/g, ',').replace(/,\s*,/g, ',').trim()}</p></details></dd></div>
         </dl>
       </div>
+      <GiftNudge />
       <Bookcase segments={caseSegments} label={`${p.name} reading list`} />
       {segments.length > 1 && (
         <nav class="segnav ui" aria-label={`${p.segmentLabel}s`}>

@@ -10,6 +10,7 @@ import { abs } from '~/lib/url';
 import { amazonUrl, bookshopUrl } from '~/lib/affiliates';
 import { describeEdition, editionKey } from '~/lib/editions';
 import notStocked from '~/assets/bookshop-missing.json';
+import GiftNudge from '~/components/GiftNudge.astro';
 
 type Kind = 'themes' | 'genres' | 'eras' | 'difficulties' | 'lengths';
 interface Props { kind: Kind; entry: { id: string; data: { label: string; description?: string; order?: number } }; kindLabel: string; match: (w: Work) => boolean }
@@ -63,6 +64,7 @@ const crumbs = breadcrumbs([{ name: 'Books', path: '/books/' }, { name: entry.da
   </nav>
   <h1 class="italic" data-pagefind-meta="title" data-pagefind-weight="10">{entry.data.label}</h1>
   {entry.data.description && <p class="lede">{entry.data.description}</p>}
+  <GiftNudge />
   <p class="ui count" data-pagefind-ignore>{list.length} {list.length === 1 ? 'work' : 'works'} · <a href={url('/books/') + `?${param}=${paramValue}`}>Refine in the browser →</a>{kind === 'themes' && <> · <a href={url(`/themes/${entry.id}/passages`)}>Marked passages →</a></>}</p>
 
   {Content && (

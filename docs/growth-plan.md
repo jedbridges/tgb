@@ -153,6 +153,11 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-17: in gift season, shelf pages, programme pages, author pages with editions and
+  /translations/ carry one line pointing to /gifts/ (`src/components/GiftNudge.astro`), so
+  the gift guide is reachable from every page people browse while choosing, not only the
+  footer, the home hero and guide pages. Drops with the season. Link: Handed off (4).
+  Watch: visits to /gifts/ by referring page and `affiliate_click` with placement `gifts`.
 - 2026-12-17: in gift season the gift guide and every guide page carry one line on getting
   the book there by Christmas, chosen by the reader's own date in the browser so it changes
   without a deploy: to the 18th, check Amazon's delivery estimate and pick Priority or UPS at
