@@ -153,6 +153,10 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-17: A Doll's House, Hedda Gabler and The Master Builder link the Oxford World's
+  Classics Four Major Plays (McFarlane and Arup, 2008), confirmed on Bookshop's product
+  record. Alter's Wisdom Books was left alone: Bookshop sells the 2011 paperback and the
+  guide names the 2010 edition, a near miss for the owner. Link: Handed off (4).
 - 2026-12-17: eight guides whose recommended edition had no ISBN now link a product page: the
   Odyssey (Lattimore, Harper Perennial Modern Classics 2007) and Plutarch's Lives (Modern
   Library 2001, Volume 1, which holds the lives the reading lists assign) confirmed on

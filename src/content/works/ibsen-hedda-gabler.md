@@ -18,6 +18,7 @@ recommendedEdition:
   translator: James McFarlane and Jens Arup
   publisher: Oxford World's Classics
   year: 2008
+  isbn13: "9780199536191"
   why: Accurate translations from the Oxford Ibsen, with three of the other plays on the lists in the same volume.
 cover: { source: generated }
 synopsis: >-
