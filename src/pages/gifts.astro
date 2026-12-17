@@ -20,16 +20,16 @@ import { amazonUrl, bookshopUrl } from '~/lib/affiliates';
 import { describeEdition, editionKey } from '~/lib/editions';
 import { authorUrl, workUrl, abs, url } from '~/lib/url';
 import { breadcrumbs } from '~/lib/seo';
-import { GROUPS, giftReady } from '~/lib/gifts';
+import { GROUPS, giftReady, giftEdition } from '~/lib/gifts';
 
 const { works, authors } = await loadCatalog();
 const bySlug = new Map(works.map((w) => [w.id, w]));
 const groups = GROUPS.map((g) => ({
   ...g,
-  rows: g.picks.flatMap(({ slug, note }) => {
+  rows: g.picks.flatMap(({ slug, note, isbn13 }) => {
     const w = bySlug.get(slug);
-    if (!giftReady(w)) return [];
-    const ed = w!.data.recommendedEdition!;
+    if (!giftReady(w, isbn13)) return [];
+    const ed = giftEdition(w, isbn13)!;
     const author = authors.get(w!.data.author.id) ?? placeholderAuthor(w!.data.author.id);
     const info = describeEdition(w!, author.data.name, ed);
     return [{ w: w!, ed, author, info, note }];
