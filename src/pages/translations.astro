@@ -18,6 +18,7 @@ import { authorUrl, workUrl, abs, url } from '~/lib/url';
 import { breadcrumbs } from '~/lib/seo';
 import Disclosure from '~/components/Disclosure.astro';
 import Signup from '~/components/Signup.astro';
+import GiftNudge from '~/components/GiftNudge.astro';
 
 const { works, authors } = await loadCatalog();
 /* Bookshop sits beside Amazon only where it stocks the recommended ISBN, so its button is
@@ -51,6 +52,7 @@ const itemList = {
     <span class="visually-hidden" data-pagefind-meta="type:Page"></span>
     <h1 class="italic" data-pagefind-meta="title">The best translations</h1>
     <p class="lede">For most of the great books the translation is most of the decision. Here is the one we would hand you for each of {total} works, with a sentence on why. Where more than one is worth reading, the book page compares them. Many have an older translation you can <a href={url('/free/')}>read free</a> first.</p>
+    <GiftNudge />
     <nav class="jump ui" aria-label="Eras">
       {groups.map((g) => <a href={`#${g.era.id}`}>{g.era.data.label}</a>)}
     </nav>

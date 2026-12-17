@@ -10,6 +10,7 @@ import { personLd, breadcrumbs } from '~/lib/seo';
 import { amazonUrl, bookshopUrl } from '~/lib/affiliates';
 import { describeEdition, editionKey, isTranslated } from '~/lib/editions';
 import notStocked from '~/assets/bookshop-missing.json';
+import GiftNudge from '~/components/GiftNudge.astro';
 
 export async function getStaticPaths() {
   const authors = await getCollection('authors');
@@ -88,6 +89,7 @@ const hasBio = author.body && author.body.trim().length > 40;
             </li>
           ))}
         </ul>
+        <GiftNudge />
         <div class="eds__note"><Disclosure /></div>
       </section>
     )}

@@ -1,0 +1,20 @@
+---
+/*
+ * In gift season, one line pointing to the gift guide from pages people browse while
+ * choosing: shelves, reading lists, author pages and the translations list. A reader
+ * picking a book for themselves is often picking one for someone else too, and the gift
+ * page is where both buttons land on an edition we would wrap. Outside the season
+ * (src/lib/gifts.ts) it renders nothing.
+ */
+import { giftSeason } from '~/lib/gifts';
+import { url } from '~/lib/url';
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+const show = giftSeason();
+---
+{show && <p class:list={['gift-nudge ui', cls]} data-pagefind-ignore>Giving a book this year? <a href={url('/gifts/')}>Great books to give</a>, each in the edition we would wrap.</p>}
+<style>
+  .gift-nudge { margin-top: var(--s1); font-size: var(--step--1); color: var(--ink-mute); }
+  .gift-nudge a { color: var(--ink-soft); }
+  .gift-nudge a:hover { color: var(--accent); }
+</style>
