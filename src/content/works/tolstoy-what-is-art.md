@@ -18,6 +18,7 @@ recommendedEdition:
   translator: Richard Pevear and Larissa Volokhonsky
   publisher: Penguin Classics
   year: 1995
+  isbn13: "9780140446425"
   why: The first English translation made from the uncensored Russian text.
 cover:
   source: generated
