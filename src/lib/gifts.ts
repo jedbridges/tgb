@@ -7,7 +7,12 @@ import { hasGuide, type Work } from '~/lib/catalog';
 import { isbn13ToAsin } from '~/lib/affiliates';
 import notStocked from '~/assets/bookshop-missing.json';
 
-export interface Pick { slug: string; note: string }
+/**
+ * A pick normally wraps the guide's recommended edition. `isbn13` names one of the work's
+ * other editions instead, for a book whose best present is not the edition the guide
+ * recommends for study (the Odyssey, where the film's audience is looking for Wilson).
+ */
+export interface Pick { slug: string; note: string; isbn13?: string }
 export interface Group { id: string; label: string; intro: string; picks: Pick[] }
 
 export const GROUPS: Group[] = [
@@ -27,6 +32,8 @@ export const GROUPS: Group[] = [
     label: 'For a long winter',
     intro: 'Big books for someone with time off and a chair by the window.',
     picks: [
+      // Note drafted by Claude for the owner to rewrite, December 2026: the Nolan film sends people to this book.
+      { slug: 'homer-odyssey', isbn13: '9780393356250', note: 'For someone who saw the Nolan film and wants the whole story: the Cyclops, Circe, the visit to the dead, and a homecoming that fills half the book. Nolan named Emily Wilson\'s translation as the one to read, and it moves as fast as the film.' },
       { slug: 'tolstoy-war-and-peace', note: 'Easier going than its reputation: mostly families, dances and love affairs, with the war arriving in pieces. For the reader with a quiet January ahead.' },
       { slug: 'cervantes-don-quixote', note: 'The first great novel is also one of the funniest. In the second half the characters have read the first, and that joke still feels new four hundred years on.' },
       { slug: 'george-eliot-middlemarch', note: 'A whole English town, its marriages, debts and ambitions, told by a narrator who is fair to every one of them. Best for someone with patience and a long holiday.' },
@@ -80,12 +87,18 @@ export function giftSeason(today = new Date()): boolean {
 
 const missing = new Set(notStocked as string[]);
 
+/** The edition a pick wraps: the one its `isbn13` names, else the guide's recommendation. */
+export function giftEdition(w: Work | undefined, isbn13?: string) {
+  if (!isbn13) return w?.data.recommendedEdition;
+  return (w?.data.otherEditions ?? []).find((e) => e.isbn13 === isbn13);
+}
+
 /**
  * Whether a work makes the gift page: both buttons must land on the recommended edition
  * itself, or the book is left off rather than sending a gift buyer to a search.
  */
-export function giftReady(w: Work | undefined): boolean {
-  const isbn = w?.data.recommendedEdition?.isbn13;
+export function giftReady(w: Work | undefined, isbn13?: string): boolean {
+  const isbn = giftEdition(w, isbn13)?.isbn13;
   return Boolean(w && hasGuide(w) && isbn && isbn13ToAsin(isbn) && !missing.has(isbn));
 }
 

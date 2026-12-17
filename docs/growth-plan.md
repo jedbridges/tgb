@@ -153,6 +153,13 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-17: the Odyssey leads the "long winter" section of /gifts/, since the Nolan film
+  has people looking for it, and wraps Emily Wilson's Norton paperback (confirmed on
+  Bookshop's product record), the translation Nolan named, rather than the guide's
+  Lattimore. A gift pick may now name one of a work's other editions by `isbn13`. The note
+  was drafted by Claude at the owner's request and is marked in `src/lib/gifts.ts` for the
+  owner to rewrite. Link: Handed off (4). Watch: `affiliate_click` with placement `gifts`
+  on `homer-odyssey`.
 - 2026-12-17: Augustine's On Christian Teaching links the Oxford World's Classics paperback
   (Green, 2008), confirmed on Bookshop. Checked and left: Sachs's Metaphysics (Bookshop dates
   the ISBN 1999, the guide 2002) and Rosen's Copernicus (the guessed ISBN is not on Bookshop).
