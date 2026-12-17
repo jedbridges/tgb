@@ -18,6 +18,7 @@ recommendedEdition:
   title: The New Oxford Annotated Bible with Apocrypha, New Revised Standard Version
   publisher: Oxford University Press
   year: 2018
+  isbn13: "9780190276072"
   why: Standard study edition with the notes needed to follow the disputes Paul is addressing.
 cover: { source: generated }
 synopsis: >-

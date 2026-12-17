@@ -9,14 +9,15 @@
  *
  * The claims are the retailers' own: Amazon shows a delivery estimate on each product
  * page, Bookshop.org's holiday guidelines recommend Priority or UPS over its standard
- * media mail for gifts, and a Kindle book can be bought for someone else and sent by
- * email. No dates are promised for either retailer, since neither publishes this year's.
+ * media mail for gifts and its own banner gives Friday 18 December 2026 as the last day for
+ * Christmas delivery, and a Kindle book can be bought for someone else and sent by email.
+ * Amazon publishes no single date, so none is given for it.
  */
 interface Props { class?: string }
 const { class: cls } = Astro.props;
 ---
 <p class:list={['gift-delivery ui', cls]} data-gift-until="18" hidden>
-  Before you order: Amazon's page for the book shows whether it will arrive by Christmas, and at Bookshop.org choose Priority or UPS shipping, since its standard post is slow in December.
+  Before you order: Amazon's page for the book shows whether it will arrive by Christmas, and Bookshop.org asks for gift orders by Friday, December 18, with Priority shipping.
 </p>
 <p class:list={['gift-delivery ui', cls]} data-gift-until="24" data-gift-from="19" hidden>
   Ordering late? Amazon's page for the book shows whether it can still arrive by Christmas. If it cannot, choose the Kindle edition there and "Buy for others", and the book arrives by email.

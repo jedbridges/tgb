@@ -18,6 +18,7 @@ recommendedEdition:
   title: The New Oxford Annotated Bible with Apocrypha, New Revised Standard Version
   publisher: Oxford University Press
   year: 2018
+  isbn13: "9780190276072"
   why: Standard study edition; the maps of Paul's journeys are useful for this book in particular.
 cover: { source: generated }
 synopsis: >-
