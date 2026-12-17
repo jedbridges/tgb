@@ -14,6 +14,7 @@ import Base from '~/layouts/Base.astro';
 import Book3D from '~/components/Book3D.astro';
 import Disclosure from '~/components/Disclosure.astro';
 import Signup from '~/components/Signup.astro';
+import GiftDelivery from '~/components/GiftDelivery.astro';
 import { loadCatalog, placeholderAuthor, yearShort } from '~/lib/catalog';
 import { amazonUrl, bookshopUrl } from '~/lib/affiliates';
 import { describeEdition, editionKey } from '~/lib/editions';
@@ -47,6 +48,7 @@ const itemList = {
     <span class="visually-hidden" data-pagefind-meta="type:Page"></span>
     <h1 class="italic" data-pagefind-meta="title">Great books to give</h1>
     <p class="lede">A great book is an easy present to get wrong: the wrong translation, a cramped edition, a doorstop for someone who wanted something short. These {total} are the books we would wrap, in the edition each guide recommends, grouped by who they suit.</p>
+    <GiftDelivery />
     <nav class="jump ui" aria-label="Sections">
       {groups.map((g) => <a href={`#${g.id}`}>{g.label}</a>)}
     </nav>

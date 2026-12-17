@@ -18,6 +18,7 @@ import { describeEdition, editionKey, isTranslated } from '~/lib/editions';
 import { freeReadFor, SOURCE_NAME } from '~/lib/free';
 import { toneFor } from '~/lib/tone';
 import { giftSeason, giftGroupOf } from '~/lib/gifts';
+import GiftDelivery from '~/components/GiftDelivery.astro';
 
 export async function getStaticPaths() {
   const works = await getCollection('works');
@@ -140,6 +141,7 @@ const langCode: Record<string, string> = { greek: 'grc', latin: 'la', hebrew: 'h
           {giftLine && (giftGroup
             ? <p class="work__gift ui">Giving it as a present? It is on our gift guide: <a href={`${url('/gifts/')}#${giftGroup.id}`}>{giftGroup.label}</a>.</p>
             : <p class="work__gift ui">Shopping for someone else? <a href={url('/gifts/')}>Great books to give</a>, each in the edition we would wrap.</p>)}
+          {giftLine && <GiftDelivery />}
         </div>
         <dl class="work__facts ui" data-pagefind-ignore>
           <div><dt>Written</dt><dd>{yearLabel(work)}</dd></div>

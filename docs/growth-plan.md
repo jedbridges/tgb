@@ -153,6 +153,13 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-17: in gift season the gift guide and every guide page carry one line on getting
+  the book there by Christmas, chosen by the reader's own date in the browser so it changes
+  without a deploy: to the 18th, check Amazon's delivery estimate and pick Priority or UPS at
+  Bookshop.org; from the 19th to the 24th, check Amazon's estimate or send the Kindle edition
+  with "Buy for others". Nothing shows from the 25th. `src/components/GiftDelivery.astro`.
+  Link: Handed off (4). Watch: `affiliate_click` on guide pages and `gifts` from the 19th to
+  the 24th against the week before.
 - 2026-12-16: rechecked every recommended ISBN on bookshop.org. 41 guides that pointed at an
   ebook ISBN or a delisted edition now carry the print ISBN of the same translation, checked
   against Bookshop's product record for publisher, translator and format, which also gives
