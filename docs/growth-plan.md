@@ -153,6 +153,11 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-17: Tolstoy's What Is Art? links the Penguin Classics paperback (Pevear and
+  Volokhonsky), confirmed on Bookshop's product record for translators, publisher and format
+  (Bookshop dates it 1 January 1996, the US release of the 1995 edition). Other guides with no
+  ISBN wait: Google Books' daily quota was spent, and a guessed ISBN is not recorded. Link:
+  Handed off (4).
 - 2026-12-17: the Odyssey leads the "long winter" section of /gifts/, since the Nolan film
   has people looking for it, and wraps Emily Wilson's Norton paperback (confirmed on
   Bookshop's product record), the translation Nolan named, rather than the guide's
