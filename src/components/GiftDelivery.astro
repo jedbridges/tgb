@@ -1,0 +1,37 @@
+---
+/*
+ * One line on getting a book there by Christmas, shown in gift season beside the gift
+ * links. Which line fits depends on the reader's own date, not the build's: the site only
+ * deploys when something is pushed, so a line chosen at build time could still be telling
+ * readers to use the post on Christmas Eve. Both lines are in the HTML, hidden, and a few
+ * lines of script show the one for today. Without script neither shows, which is the safe
+ * failure.
+ *
+ * The claims are the retailers' own: Amazon shows a delivery estimate on each product
+ * page, Bookshop.org's holiday guidelines recommend Priority or UPS over its standard
+ * media mail for gifts, and a Kindle book can be bought for someone else and sent by
+ * email. No dates are promised for either retailer, since neither publishes this year's.
+ */
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<p class:list={['gift-delivery ui', cls]} data-gift-until="18" hidden>
+  Before you order: Amazon's page for the book shows whether it will arrive by Christmas, and at Bookshop.org choose Priority or UPS shipping, since its standard post is slow in December.
+</p>
+<p class:list={['gift-delivery ui', cls]} data-gift-until="24" data-gift-from="19" hidden>
+  Ordering late? Amazon's page for the book shows whether it can still arrive by Christmas. If it cannot, choose the Kindle edition there and "Buy for others", and the book arrives by email.
+</p>
+<script is:inline>
+  (() => {
+    const now = new Date();
+    if (now.getMonth() !== 11 && now.getMonth() !== 10) return;
+    const day = now.getMonth() === 10 ? 0 : now.getDate();
+    for (const p of document.querySelectorAll('p[data-gift-until]')) {
+      const from = Number(p.dataset.giftFrom ?? 0);
+      if (day >= from && day <= Number(p.dataset.giftUntil)) p.hidden = false;
+    }
+  })();
+</script>
+<style>
+  .gift-delivery { margin-top: var(--s-1); font-size: var(--step--1); color: var(--ink-mute); max-width: 60ch; text-wrap: pretty; }
+</style>
