@@ -158,6 +158,11 @@ watch. Outcomes with figures go in `reports/growth-log.md`, not here.
   engines and assistants that lift a direct answer under a question. Link: Found (1).
   Watch: AI referrals (chatgpt.com, perplexity.ai, copilot, gemini) to guide pages in GA4
   and impressions on question queries in Search Console once it is connected.
+- 2026-12-17: Tolstoy's What Is Art? links the Penguin Classics paperback (Pevear and
+  Volokhonsky), confirmed on Bookshop's product record for translators, publisher and format
+  (Bookshop dates it 1 January 1996, the US release of the 1995 edition). Other guides with no
+  ISBN wait: Google Books' daily quota was spent, and a guessed ISBN is not recorded. Link:
+  Handed off (4).
 - 2026-12-17: the Odyssey leads the "long winter" section of /gifts/, since the Nolan film
   has people looking for it, and wraps Emily Wilson's Norton paperback (confirmed on
   Bookshop's product record), the translation Nolan named, rather than the guide's
