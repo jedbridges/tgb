@@ -154,6 +154,11 @@ Ranked by expected revenue per hour of work, re-ranked every pass.
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-21: author pages carry a Person with a description (the opening sentence of the
+  existing bio), url and mainEntityOfPage, plus an ItemList of their guided works pointing at
+  each guide, and each Book's author shares the author page's `@id` so the graph joins up.
+  `smoke-dist.ts` checks it. Link: Found (1). Watch: impressions on `/authors/*` pages in
+  Search Console, four weeks after deploy against the four before.
 - 2026-12-17: every guide, author and program page ends with short answers to the
   questions readers ask, built from front matter and marked up as FAQPage, for AI answer
   engines and assistants that lift a direct answer under a question. Link: Found (1).

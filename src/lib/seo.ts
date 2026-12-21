@@ -36,7 +36,7 @@ export const bookLd = (work: Work, author: Author, image?: string, free?: { url:
     dateModified: lastModified(workFile(work.id)),
     publisher: organizationLd(),
     alternateName: d.originalTitle,
-    author: { '@type': 'Person', name: author.data.name, url: abs(authorUrl(author.id)) },
+    author: { '@type': 'Person', '@id': abs(authorUrl(author.id)), name: author.data.name, url: abs(authorUrl(author.id)) },
     inLanguage: LANG[d.language.id] ?? d.language.id,
     datePublished: d.year > 0 ? String(d.year) : undefined,
     // A work written in 750 BCE has no ISO publication date, but the period is a real fact
@@ -88,9 +88,27 @@ export const bookLd = (work: Work, author: Author, image?: string, free?: { url:
   };
 };
 
+/**
+ * The first sentence of an author's own bio, as plain text, clipped at a word if it runs
+ * long. Nothing is rewritten: it is the opening of what the owner wrote.
+ */
+export const bioLead = (body: string | undefined, max = 300): string | undefined => {
+  const text = (body ?? '').split(/\n\s*\n/)[0]
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
+  if (!text) return undefined;
+  const m = /^.+?[.!?](?=\s+[A-Z"'(]|$)/.exec(text);
+  const first = m ? m[0] : text;
+  if (first.length <= max) return first;
+  const cut = first.slice(0, max).replace(/\s+\S*$/, '');
+  return `${cut}...`;
+};
+
 export const personLd = (author: Author) => ({
   '@context': 'https://schema.org', '@type': 'Person',
   '@id': abs(authorUrl(author.id)),
+  url: abs(authorUrl(author.id)),
+  mainEntityOfPage: abs(authorUrl(author.id)),
+  description: bioLead(author.body),
   name: author.data.name,
   alternateName: author.data.aliases,
   dateModified: lastModified(authorFile(author.id)),
@@ -118,4 +136,10 @@ export const websiteLd = () => ({
   '@context': 'https://schema.org', '@type': 'WebSite', name: 'The Great Books', url: abs('/'),
   publisher: organizationLd(),
   potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: abs('/books/') + '?q={search_term_string}' }, 'query-input': 'required name=search_term_string' },
+});
+
+/** The author's guided works, in the order the page lists them, each pointing at its guide. */
+export const authorWorksLd = (name: string, works: Work[]) => ({
+  '@context': 'https://schema.org', '@type': 'ItemList', name: `Works by ${name}`, numberOfItems: works.length,
+  itemListElement: works.map((w, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(workUrl(w.id)), name: w.data.title })),
 });

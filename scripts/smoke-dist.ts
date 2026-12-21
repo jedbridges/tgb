@@ -147,6 +147,27 @@ if (!site) {
       if (/Our pick|No edition recommended yet/.test(html) === false) picksMissing++;
     }
   }
+  // Author pages: the Person carries a description, and an author with a guided work has an
+  // ItemList whose every URL is a page that was built.
+  {
+    let bad = 0, checked = 0, example = '';
+    for (const p of pages) {
+      const path = pathOf(p);
+      if (!/^\/authors\/[^/]+\/$/.test(path) || noindexed.has(path)) continue;
+      checked++;
+      const html = readFileSync(p, 'utf8');
+      const nodes = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .flatMap((m) => { const j = JSON.parse(m[1]); return Array.isArray(j) ? j : [j]; });
+      const person = nodes.find((n) => n['@type'] === 'Person');
+      const list = nodes.find((n) => n['@type'] === 'ItemList');
+      const guidedLinks = new Set([...html.matchAll(/href="(?:https?:\/\/[^/"]+)?(\/books\/[^/"#?]+\/)"/g)].map((m) => m[1]));
+      const why = !person?.description ? 'Person without description'
+        : list && !list.itemListElement.every((i: { url: string }) => existsSync(join(dist, new URL(i.url).pathname, 'index.html'))) ? 'ItemList url not built'
+        : !list && [...guidedLinks].some((l) => books.some((b) => pathOf(b) === l) && !noindexed.has(l)) ? 'ItemList missing' : '';
+      if (why) { bad++; example ||= `${path} (${why})`; }
+    }
+    bad ? fail(`${bad} of ${checked} author pages fail structured data, e.g. ${example}`) : checked && ok(`${checked} author pages carry Person description and ItemList`);
+  }
   titleLong ? fail(`${titleLong} indexable pages have a <title> over 70 characters`) : ok('titles fit a results page');
   picksMissing ? fail(`${picksMissing} guided book pages have no "Which translation" section`) : ok(`${guided} guided book pages answer which translation`);
   placementMissing ? fail(`${placementMissing} pages have affiliate links without data-placement`) : ok('every affiliate link says where it sits');
