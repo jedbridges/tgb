@@ -42,6 +42,14 @@ const stubSlugs = new Set(
     .map((f) => f.replace(/\.md$/, '')),
 );
 
+/* Authors with one work on the lists are noindexed on their page (src/pages/authors/[slug].astro
+   says why) and left out of the sitemap here. Counted the same way that page counts. */
+const worksPerAuthor = new Map();
+for (const f of readdirSync('src/content/works').filter((f) => f.endsWith('.md'))) {
+  const id = readFileSync(`src/content/works/${f}`, 'utf8').match(/^author:\s*["']?([^\s"']+)/m)?.[1];
+  if (id) worksPerAuthor.set(id, (worksPerAuthor.get(id) ?? 0) + 1);
+}
+
 export default defineConfig({
   site,
   output: 'static',
@@ -71,6 +79,8 @@ export default defineConfig({
         // A text page is listed only when the guide marks a passage in it, and so it carries
         // commentary of its own (docs/search-plan.md, 2d); bare Gutenberg text is noindexed.
         if (/\/books\/[^/]+\/text\//.test(page)) return textPageIndexable(new URL(page).pathname);
+        const au = page.match(/\/authors\/([^/]+)\/?$/);
+        if (au) return (worksPerAuthor.get(au[1]) ?? 0) > 1;
         const m = page.match(/\/books\/([^/]+)\/?$/);
         return !(m && stubSlugs.has(m[1]));
       },
