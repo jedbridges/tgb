@@ -56,8 +56,15 @@ const guided = mine.filter(hasGuide);
 const pageDescription = `${n === 1 ? `The one work by ${a.name}` : `The ${n} works by ${a.name}`}${dates ? ` (${dates})` : ''} on the great college reading lists, in the order written${editions.length ? (n === 1 ? `, with the ${edWord.toLowerCase()} we recommend and where to buy it` : `, with the ${edWord.toLowerCase()}s we recommend and where to buy them`) : ', each with a reading guide'}.`;
 const faq = authorFaq({ author, works: mine, assigned, programTotal: programs.length, url });
 const hasBio = author.body && author.body.trim().length > 40;
+/* An author with one work on the lists gets a page of a short bio and a single book, most
+   of which the guide already says. Two hundred of those read to a search engine as a shelf
+   of near-empty pages, and they bring next to no readers from search or AI answers.
+   They stay for readers, linked from every guide, but noindexed and out of the sitemap
+   (astro.config.mjs), so the site is judged on its guides and reading lists. An author
+   rejoins both the moment a second work names them. */
+const thin = mine.length <= 1;
 ---
-<Base title={pageTitle} suffix={pageTitle !== a.name ? false : undefined} description={pageDescription}
+<Base title={pageTitle} suffix={pageTitle !== a.name ? false : undefined} description={pageDescription} noindex={thin}
   jsonld={[personLd(author), ...(guided.length ? [authorWorksLd(a.name, guided)] : []), breadcrumbs([{ name: 'Authors', path: '/authors/' }, { name: a.name, path: authorUrl(author.id) }]), ...(faq.length ? [faqLd(faq, authorUrl(author.id))] : [])]}>
   <article data-pagefind-body data-pagefind-filter="type:Author">
     <span class="visually-hidden" data-pagefind-meta="type:Author"></span>

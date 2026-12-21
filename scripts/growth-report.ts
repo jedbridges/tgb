@@ -16,11 +16,18 @@
  * reports/growth.csv, and writes the full detail to reports/growth-YYYY-MM-DD.json for the
  * weekly improvement pass to read.
  *
+ * It also asks Google, page by page, whether a fixed sample of pages is indexed. Search
+ * Console's own sitemap count stays at zero for domain properties, and a page Google has
+ * crawled but chosen not to index earns nothing however good its title is. The sample is
+ * the same pages every run (every program, every twelfth guide, every sixteenth author), so
+ * the share indexed can be compared week to week; reports/index.csv keeps the trend.
+ *
  *   npm run growth             # the last 28 days against the 28 before
  *   npm run growth -- --days 7
+ *   npm run growth -- --no-index   # skip the index sample (about a minute of API calls)
  */
 import { createSign } from 'node:crypto';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
@@ -121,6 +128,49 @@ const totals = (rows: GscRow[]) => {
   return { clicks, impressions, ctr: impressions ? clicks / impressions : 0, position };
 };
 
+// ---------------------------------------------------------------- index coverage
+
+/** The pages to ask about: the same ones every run, so the share is comparable. */
+function indexSample(): string[] {
+  const slugs = (dir: string, ext: RegExp, skip?: (file: string) => boolean) =>
+    readdirSync(`src/content/${dir}`)
+      .filter((f) => ext.test(f) && !skip?.(f))
+      .sort()
+      .map((f) => f.replace(ext, ''));
+  const stub = (f: string) => /^status:\s*stub\s*$/m.test(readFileSync(`src/content/works/${f}`, 'utf8'));
+  const every = <T,>(xs: T[], n: number) => xs.filter((_, i) => i % n === 0);
+  return [
+    '/', '/books/', '/programs/', '/free/', '/translations/', '/gifts/',
+    ...slugs('programs', /\.ya?ml$/).map((s) => `/programs/${s}/`),
+    ...every(slugs('works', /\.md$/, stub), 12).map((s) => `/books/${s}/`),
+    ...every(slugs('authors', /\.md$/), 16).map((s) => `/authors/${s}/`),
+  ].map((p) => `https://${HOST}${p}`);
+}
+
+interface Inspection { url: string; state: string; verdict: string; lastCrawl?: string }
+
+async function inspect(token: string, site: string, urls: string[]): Promise<Inspection[]> {
+  const results: Inspection[] = [];
+  // Five at a time keeps well under the API's 600 a minute.
+  for (let i = 0; i < urls.length; i += 5) {
+    results.push(...await Promise.all(urls.slice(i, i + 5).map(async (url) => {
+      try {
+        const r = await call<{ inspectionResult?: { indexStatusResult?: { coverageState?: string; verdict?: string; lastCrawlTime?: string } } }>(
+          token, 'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', { inspectionUrl: url, siteUrl: site },
+        );
+        const s = r.inspectionResult?.indexStatusResult ?? {};
+        return { url, state: s.coverageState ?? 'unknown', verdict: s.verdict ?? '', lastCrawl: s.lastCrawlTime };
+      } catch (err) {
+        return { url, state: `error: ${(err as Error).message.slice(0, 80)}`, verdict: '' };
+      }
+    })));
+  }
+  return results;
+}
+
+/** A page's kind, for the coverage table: what was indexed matters more than how many. */
+const pageKind = (url: string) => new URL(url).pathname.split('/')[1] || 'home';
+
 // ---------------------------------------------------------------- GA4
 
 const GA_ADMIN = 'https://analyticsadmin.googleapis.com/v1beta';
@@ -178,6 +228,8 @@ const out: string[] = [`${HOST}, ${ymd(start)} to ${ymd(end)} (${days} days, aga
 const detail: Record<string, unknown> = { start: ymd(start), end: ymd(end), days };
 
 let search: ReturnType<typeof totals> | null = null;
+let indexShare: number | null = null;
+let indexCounts: { indexed: number; sampled: number; crawledNotIndexed: number; unknown: number } | null = null;
 let searchPrev: ReturnType<typeof totals> | null = null;
 try {
   const site = await gscSite(token);
@@ -223,6 +275,29 @@ try {
     ...(unclicked.length ? unclicked.map((p) => `  ${String(p.impressions).padStart(6)} impr  ${p.keys[0].replace(`https://${HOST}`, '')}`) : ['  none yet']),
   );
   Object.assign(detail, { site, search, searchPrev, queries, pages, striking, unclicked });
+
+  if (!process.argv.includes('--no-index')) {
+    const sample = await inspect(token, site, indexSample());
+    const isIndexed = (r: Inspection) => r.verdict === 'PASS';
+    const indexed = sample.filter(isIndexed).length;
+    const byState = new Map<string, number>();
+    for (const r of sample) byState.set(r.state, (byState.get(r.state) ?? 0) + 1);
+    const byKind = new Map<string, [number, number]>();
+    for (const r of sample) {
+      const k = byKind.get(pageKind(r.url)) ?? [0, 0];
+      byKind.set(pageKind(r.url), [k[0] + (isIndexed(r) ? 1 : 0), k[1] + 1]);
+    }
+    indexShare = indexed / sample.length;
+    out.push(
+      '',
+      `Index coverage (Google URL Inspection, ${sample.length} sample pages)`,
+      `  indexed       ${indexed} of ${sample.length} (${Math.round(indexShare * 100)}%)`,
+      ...[...byState].sort((a, b) => b[1] - a[1]).map(([state, n]) => `  ${String(n).padStart(4)}  ${state}`),
+      '  by kind: ' + [...byKind].map(([k, [i, n]]) => `${k} ${i}/${n}`).join(', '),
+    );
+    Object.assign(detail, { index: sample });
+    indexCounts = { indexed, sampled: sample.length, crawledNotIndexed: byState.get('Crawled - currently not indexed') ?? 0, unknown: byState.get('URL is unknown to Google') ?? 0 };
+  }
 } catch (err) {
   out.push('', `Search Console: ${(err as Error).message}`);
 }
@@ -265,4 +340,10 @@ appendFileSync(csv, [
   ymd(new Date()), days, search?.clicks ?? '', search?.impressions ?? '',
   search ? search.ctr.toFixed(4) : '', search ? search.position.toFixed(1) : '', clickTotal ?? '',
 ].join(',') + '\n');
-console.log(`\nWrote reports/growth-${ymd(new Date())}.json and appended to ${csv}`);
+if (indexCounts) {
+  const idx = 'reports/index.csv';
+  if (!existsSync(idx)) writeFileSync(idx, 'run_date,sampled,indexed,crawled_not_indexed,unknown_to_google\n');
+  const c = indexCounts;
+  appendFileSync(idx, [ymd(new Date()), c.sampled, c.indexed, c.crawledNotIndexed, c.unknown].join(',') + '\n');
+}
+console.log(`\nWrote reports/growth-${ymd(new Date())}.json and appended to ${csv}${indexCounts ? ' and reports/index.csv' : ''}`);
