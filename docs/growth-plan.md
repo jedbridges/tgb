@@ -55,7 +55,9 @@ These come from `PRODUCT.md` and bind every pass:
 
 ### Measurement setup
 
-A one-time job for the owner, since it happens inside the owner's Google accounts:
+A one-time job for the owner, since it happens inside the owner's Google accounts. Steps 1 to 3 were done on 2026-12-21
+([#73](https://github.com/jedbridges/tgb/issues/73)); the key lives only on the owner's Mac, so
+`npm run growth` runs there and not in a cloud session. Step 4 is not yet confirmed.
 
 1. In Google Cloud, create a project, enable the Google Search Console API, the Google
    Analytics Data API and the Google Analytics Admin API, and create a service account
@@ -99,6 +101,13 @@ month's Amazon and Bookshop figures for `reports/earnings.csv`.
 ## Backlog
 
 Ranked by expected revenue per hour of work, re-ranked every pass.
+
+Search Console and GA4 are connected as of 2026-12-21, so items 4 to 6 are no longer
+blocked on setup, only on a session that can run `npm run growth`. Until one does, the
+`ready` issues favour work that needs no traffic data: structured data on author pages
+([#131](https://github.com/jedbridges/tgb/issues/131)) and a build check for missing,
+clipped or duplicate titles and descriptions
+([#132](https://github.com/jedbridges/tgb/issues/132)).
 
 1. **Confirm ISBNs for the editions guides already name** (link 4). Works whose
    recommended edition has no ISBN send their buy button to a search page.
