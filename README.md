@@ -26,12 +26,12 @@ Copy `.env.example` to `.env` to set affiliate IDs, analytics and the site URL l
 
 ## Deploy
 
-Live at **https://tgb.bridges-site.workers.dev**
+Live at **https://greatbookslist.com**
 
 Deploy from this machine, where wrangler is already signed in:
 
 ```bash
-SITE_URL=https://tgb.bridges-site.workers.dev npm run build && npx wrangler deploy
+SITE_URL=https://greatbookslist.com npm run build && npx wrangler deploy
 ```
 
 `SITE_URL` must be set at build time. It is baked into canonical URLs, the sitemap and
