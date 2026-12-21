@@ -147,7 +147,7 @@ if (!site) {
       if (/Our pick|No edition recommended yet/.test(html) === false) picksMissing++;
     }
   }
-  // Author pages: the Person carries a description, and an author with a guided work has an
+  // Author pages: the Person carries a description of at least a short sentence, and an author with a guided work has an
   // ItemList whose every URL is a page that was built.
   {
     let bad = 0, checked = 0, example = '';
@@ -162,6 +162,7 @@ if (!site) {
       const list = nodes.find((n) => n['@type'] === 'ItemList');
       const guidedLinks = new Set([...html.matchAll(/href="(?:https?:\/\/[^/"]+)?(\/books\/[^/"#?]+\/)"/g)].map((m) => m[1]));
       const why = !person?.description ? 'Person without description'
+        : person.description.length < 40 ? 'Person description cut short'
         : list && !list.itemListElement.every((i: { url: string }) => existsSync(join(dist, new URL(i.url).pathname, 'index.html'))) ? 'ItemList url not built'
         : !list && [...guidedLinks].some((l) => books.some((b) => pathOf(b) === l) && !noindexed.has(l)) ? 'ItemList missing' : '';
       if (why) { bad++; example ||= `${path} (${why})`; }

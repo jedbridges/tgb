@@ -96,10 +96,19 @@ export const bioLead = (body: string | undefined, max = 300): string | undefined
   const text = (body ?? '').split(/\n\s*\n/)[0]
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
   if (!text) return undefined;
-  const m = /^.+?[.!?](?=\s+[A-Z"'(]|$)/.exec(text);
-  const first = m ? m[0] : text;
+  // A full stop after an initial ("W. E. B. Du Bois") or a title ("St.") does not end the
+  // sentence, so those candidates are skipped.
+  const notAnEnd = /(?:^|\s)(?:[A-Z]|St|Mr|Mrs|Dr|Jr|Sr|Mt|ca|c|vol|trans|ed)\.$/;
+  let first = text;
+  for (const m of text.matchAll(/[.!?](?=\s+[A-Z"'(\u00C0-\u024F])/g)) {
+    const head = text.slice(0, m.index + 1);
+    if (!notAnEnd.test(head)) { first = head; break; }
+  }
   if (first.length <= max) return first;
-  const cut = first.slice(0, max).replace(/\s+\S*$/, '');
+  // Too long: stop at the last comma, colon or semicolon before the limit, else at a word.
+  const window = first.slice(0, max);
+  const clause = window.search(/[,;:][^,;:]*$/);
+  const cut = clause > max / 2 ? window.slice(0, clause) : window.replace(/\s+\S*$/, '');
   return `${cut}...`;
 };
 
