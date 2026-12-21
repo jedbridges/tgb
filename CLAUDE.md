@@ -2,9 +2,14 @@
 
 Astro 7 static site (greatbookslist.com), content collections in `src/content`, deployed to
 Cloudflare on every push to `master` by `.github/workflows/deploy.yml`. Work on a feature
-branch and open a PR. A PR is merged once every check passes, by the reviewer agent or by
-the session that opened it, which then confirms the deploy finished and the live page shows
-the change; the owner merges by hand only when asked to. README.md has the commands.
+branch and open a PR. `.github/workflows/automerge.yml` merges it and starts the deploy as
+soon as CI passes, unless it is a draft, carries `chairman`, `pause`, `needs-review`,
+`needs-changes` or `do-not-merge`, or touches the deploy workflow, this gate, `wrangler.jsonc`
+or an `.env` file (those get `chairman`). Master requires the CI `build` check, so nothing
+merges red. Mark a PR ready (or open it ready) when it is done, then confirm the deploy
+finished and the live page shows the change. The owner never needs to approve or merge;
+the reviewer agent clears `needs-review` PRs by merging them or labelling `needs-changes`.
+README.md has the commands.
 
 ## Read first
 

@@ -38,7 +38,8 @@ These come from `PRODUCT.md` and bind every pass:
 - **A wrong buy link is worse than a search link.** An ISBN is recorded only when the
   edition is confirmed on title, publisher, translator and year; anything less waits for
   the owner.
-- Every change goes through a feature branch, the full checks, and a PR the owner merges.
+- Every change goes through a feature branch, the full checks, and a PR that merges itself
+  once CI passes (`.github/workflows/automerge.yml`); the owner never has to approve one.
 
 ## Measurement
 
@@ -75,7 +76,7 @@ chairman. GitHub issues are the queue between them, so every decision is visible
 | --- | --- | --- |
 | PM | Mondays | Measures, re-ranks the backlog, keeps at most three `growth` issues labelled `ready`, each with a definition of done and the metric to watch, and writes the chairman's brief |
 | Builder | Daily | Takes the top `ready` issue, builds it on a `growth/` branch from a fresh `origin/master`, runs the three checks, opens a PR that closes the issue, labels it `needs-review` |
-| Reviewer | Daily, after the builder | Reviews each `needs-review` PR against the rules above and the checks; merges and confirms the deploy and the live page, or labels it `needs-changes` with what to fix |
+| Reviewer | Daily, after the builder | Reviews each `needs-review` PR against the rules above and the checks; removes `needs-review` (the auto-merge workflow then merges and deploys it) and confirms the live page, or labels it `needs-changes` with what to fix. Merges green Dependabot PRs itself, and merges a `chairman` PR only when the owner has said so |
 | Chairman (the owner) | Weekly | Reads the brief, settles issues labelled `chairman`, does what only the owner can: accounts, keys, outreach, and the monthly Amazon and Bookshop figures |
 
 The rules that keep it safe:
