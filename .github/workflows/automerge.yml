@@ -1,0 +1,101 @@
+# Merge a PR as soon as its checks pass, so the owner never has to.
+#
+# It runs twice over a PR's life: when CI finishes on it, and when it is marked ready or a
+# label changes. Either way it merges only if every guard below holds, so the two paths can
+# not race into a bad merge. Both triggers run the copy of this file on master, never one
+# a PR has edited, which is why it uses workflow_run and pull_request_target and never
+# checks out the PR's code.
+#
+# A merge made with GITHUB_TOKEN does not fire the push event, so the job starts the
+# Deploy workflow itself.
+name: Auto-merge
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  pull_request_target:
+    types: [ready_for_review, labeled, unlabeled, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+  checks: read
+
+concurrency: { group: automerge, cancel-in-progress: false }
+
+jobs:
+  automerge:
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge if every guard holds
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_FROM_EVENT: ${{ github.event.pull_request.number || github.event.workflow_run.pull_requests[0].number }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          skip() { echo "Not merging: $*"; exit 0; }
+
+          pr="$PR_FROM_EVENT"
+          if [ -z "$pr" ] && [ -n "$RUN_SHA" ]; then
+            pr=$(gh api "repos/$REPO/commits/$RUN_SHA/pulls" --jq '[.[] | select(.state == "open")][0].number // empty')
+          fi
+          [ -n "$pr" ] || skip "no open PR for this run"
+
+          gh api "repos/$REPO/pulls/$pr" > pr.json
+          state=$(jq -r .state pr.json)
+          draft=$(jq -r .draft pr.json)
+          author=$(jq -r .user.login pr.json)
+          head_repo=$(jq -r .head.repo.full_name pr.json)
+          base=$(jq -r .base.ref pr.json)
+          sha=$(jq -r .head.sha pr.json)
+          labels=$(jq -r '[.labels[].name] | join(" ")' pr.json)
+
+          [ "$state" = open ] || skip "PR #$pr is $state"
+          [ "$draft" = false ] || skip "PR #$pr is a draft; marking it ready merges it once CI passes"
+          [ "$base" = master ] || skip "PR #$pr targets $base"
+          [ "$head_repo" = "$REPO" ] || skip "PR #$pr comes from a fork"
+          # The bots open PRs as the owner. Dependabot and anyone else go through the reviewer.
+          [ "$author" = jedbridges ] || skip "PR #$pr is by $author"
+          if [ -n "$RUN_SHA" ] && [ "$RUN_SHA" != "$sha" ]; then skip "CI ran on an older commit of #$pr"; fi
+
+          # Labels that mean a person or the reviewer still has to look.
+          for l in chairman pause needs-review needs-changes do-not-merge; do
+            case " $labels " in *" $l "*) skip "PR #$pr is labelled $l";; esac
+          done
+          # The stop switch: a pause label on any open issue or PR halts every agent.
+          paused=$(gh api "repos/$REPO/issues?state=open&labels=pause&per_page=1" --jq 'length')
+          [ "$paused" = 0 ] || skip "a pause label is set on an open issue"
+
+          # Files that can change how the site deploys, what holds secrets, or this gate
+          # itself. A PR touching them waits for the owner.
+          files=$(gh api "repos/$REPO/pulls/$pr/files?per_page=100" --jq '.[].filename')
+          risky=$(printf '%s\n' "$files" | grep -E '^(\.github/workflows/(automerge|deploy)\.yml|\.github/CODEOWNERS|\.env.*|wrangler\.jsonc?)$' || true)
+          if [ -n "$risky" ]; then
+            gh api "repos/$REPO/issues/$pr/labels" -f "labels[]=chairman" > /dev/null
+            gh api "repos/$REPO/issues/$pr/comments" -f body="Not merging this one automatically: it changes $(printf '%s' "$risky" | paste -sd, - | sed 's/,/, /g'), which can change how the site deploys or what guards a merge. Labelled \`chairman\` for the owner." > /dev/null
+            skip "PR #$pr touches $risky"
+          fi
+
+          # Every check on the head commit must have finished green. This job's own run is
+          # left out, since it is still in progress while it asks.
+          gh api "repos/$REPO/commits/$sha/check-runs?per_page=100" > checks.json
+          jq -r '.check_runs[] | select(.name != "automerge") | "\(.name) \(.status) \(.conclusion)"' checks.json
+          builds=$(jq '[.check_runs[] | select(.name == "build" and .conclusion == "success")] | length' checks.json)
+          [ "$builds" -gt 0 ] || skip "CI has not passed on ${sha:0:7} yet"
+          bad=$(jq '[.check_runs[] | select(.name != "automerge") | select(.status != "completed" or (.conclusion | IN("success","skipped","neutral") | not))] | length' checks.json)
+          [ "$bad" = 0 ] || skip "a check on ${sha:0:7} is pending or failed"
+
+          title=$(jq -r .title pr.json)
+          gh api -X PUT "repos/$REPO/pulls/$pr/merge" -f merge_method=merge -f sha="$sha" \
+            -f commit_title="Merge pull request #$pr: $title" > /dev/null
+          echo "Merged #$pr at ${sha:0:7}"
+          gh api -X POST "repos/$REPO/actions/workflows/deploy.yml/dispatches" -f ref=master
+          echo "Deploy started"
