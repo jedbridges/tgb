@@ -9,6 +9,7 @@ import Signup from '~/components/Signup.astro';
 import Disclosure from '~/components/Disclosure.astro';
 import { amazonUrl, bookshopUrl } from '~/lib/affiliates';
 import { describeEdition, editionKey } from '~/lib/editions';
+import { fitDescription } from '~/lib/meta';
 
 /* One contents page per work that has a text. The pages exist only for works the fetch
    script has written sections for, so a book without one has no dead link to here. */
@@ -42,7 +43,7 @@ const placed = textMap().get(work.id) ?? [];
 const sectionOf = (i: number) => placed.find((p) => p.index === i)?.section;
 const countIn = (section: string) => placed.filter((p) => p.section === section).length;
 ---
-<Base title={`Read ${d.title} online, free`} description={`The full text of ${d.title} by ${author.data.name}, ${first.edition.replace(/^The /, 'the ')}, in ${sections.length} parts, with the reading guide alongside.`} noindex={placed.length === 0 && !TEXT_INDEX_TRIAL.has(work.id)}
+<Base title={`Read ${d.title} online, free`} description={fitDescription(`The full text of ${d.title} by ${author.data.name}, ${first.edition.replace(/^The /, 'the ')}, in ${sections.length} parts, with the reading guide alongside.`, `The full text of ${d.title} by ${author.data.name}, in ${sections.length} parts, with the reading guide alongside.`)} noindex={placed.length === 0 && !TEXT_INDEX_TRIAL.has(work.id)}
   jsonld={breadcrumbs([{ name: 'Books', path: '/books/' }, { name: d.title, path: workUrl(work.id) }, { name: 'Text', path: textUrl(work.id) }])}>
   <article class="wrap text-index" data-pagefind-ignore>
     <header class="text-index__head page-open">

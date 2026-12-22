@@ -181,6 +181,54 @@ if (!site) {
     both.length ? fail(`${both.length} noindexed pages are in the sitemap, e.g. ${both[0]}`) : ok('no noindexed page is in the sitemap');
   }
 
+  /*
+   * What a results page shows is the title and the description, so an indexable page needs
+   * both, and needs them to differ from every other page's. "Indexable" is what the sitemap
+   * lists and the robots tag allows, which leaves out stubs, bare text pages and noindexed
+   * pages without restating those rules here. A page that can only be fixed by writing new
+   * prose goes in METADATA_ALLOWED by path, with the reason beside it.
+   */
+  if (existsSync(sm) && site) {
+    // Hand-written one-line descriptions that miss the limits. Changing them means writing
+    // new prose, which the builder does not do; the chairman decides (see the PR).
+    const METADATA_ALLOWED: Record<string, string> = {
+      '/books/': 'static description, 161 characters',
+      '/free/': 'static description, over 160 characters',
+      '/programs/': 'static description, over 160 characters',
+      '/disclosure/': 'static description, under 70 characters',
+      '/privacy/': 'static description, under 70 characters',
+    };
+    const listed = [...readFileSync(sm, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+    const unesc = (s: string) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+    const byTitle = new Map<string, string[]>();
+    const byDesc = new Map<string, string[]>();
+    const problems: string[] = [];
+    let checked = 0;
+    for (const path of listed) {
+      const file = join(dist, path, 'index.html');
+      if (!existsSync(file) || noindexed.has(path) || path in METADATA_ALLOWED) continue;
+      checked++;
+      const html = readFileSync(file, 'utf8');
+      const title = unesc(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+      const rawDesc = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+      if (rawDesc === undefined) { problems.push(`${path}: no meta description`); continue; }
+      const desc = unesc(rawDesc);
+      if (desc !== desc.trimStart()) problems.push(`${path}: description starts with whitespace`);
+      else if (desc.trim().length < 70) problems.push(`${path}: description is ${desc.trim().length} characters, under 70`);
+      else if (desc.trim().length > 160) problems.push(`${path}: description is ${desc.trim().length} characters, over 160`);
+      (byTitle.get(title) ?? byTitle.set(title, []).get(title)!).push(path);
+      (byDesc.get(desc.trim()) ?? byDesc.set(desc.trim(), []).get(desc.trim())!).push(path);
+    }
+    for (const [t, ps] of byTitle) if (ps.length > 1) problems.push(`${ps.length} pages share the title "${t}", e.g. ${ps.slice(0, 2).join(' and ')}`);
+    for (const [d, ps] of byDesc) if (ps.length > 1) problems.push(`${ps.length} pages share one description, e.g. ${ps.slice(0, 2).join(' and ')}`);
+    if (problems.length) {
+      fail(`${problems.length} title or description problems on indexable pages`);
+      const shown = process.env.SMOKE_ALL ? problems.length : 25;
+      for (const q of problems.slice(0, shown)) console.error(`  ${q}`);
+      if (problems.length > shown) console.error(`  ... and ${problems.length - shown} more (SMOKE_ALL=1 lists them all)`);
+    } else ok(`${checked} indexable pages have a distinct title and a 70 to 160 character description`);
+  }
+
   // Finder duplicates ("type 2.astro", "satoshi-400 2.woff2") once shipped as public pages.
   const dupes: string[] = [];
   const scan = (dir: string) => { for (const f of readdirSync(dir)) { const q = join(dir, f); if (/ \d+(\.[a-z0-9]+)?$/i.test(f)) dupes.push(q); if (statSync(q).isDirectory()) scan(q); } };

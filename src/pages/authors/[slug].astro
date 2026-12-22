@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import Base from '~/layouts/Base.astro';
+import { fitDescription } from '~/lib/meta';
 import Signup from '~/components/Signup.astro';
 import Disclosure from '~/components/Disclosure.astro';
 import BookCard from '~/components/BookCard.astro';
@@ -53,7 +54,15 @@ const fullTitle = editions.length === 0
 const pageTitle = fullTitle.length <= 70 ? fullTitle : a.name;
 const n = mine.length;
 const guided = mine.filter(hasGuide);
-const pageDescription = `${n === 1 ? `The one work by ${a.name}` : `The ${n} works by ${a.name}`}${dates ? ` (${dates})` : ''} on the great college reading lists, in the order written${editions.length ? (n === 1 ? `, with the ${edWord.toLowerCase()} we recommend and where to buy it` : `, with the ${edWord.toLowerCase()}s we recommend and where to buy them`) : ', each with a reading guide'}.`;
+const lead = n === 1 ? `The one work by ${a.name}` : `The ${n} works by ${a.name}`;
+const tail = editions.length
+  ? (n === 1 ? `, with the ${edWord.toLowerCase()} we recommend and where to buy it` : `, with the ${edWord.toLowerCase()}s we recommend and where to buy them`)
+  : ', each with a reading guide';
+const pageDescription = fitDescription(
+  `${lead}${dates ? ` (${dates})` : ''} on the great college reading lists, in the order written${tail}.`,
+  `${lead} on the great college reading lists, in the order written${tail}.`,
+  `${lead} on the great college reading lists${tail}.`,
+);
 const faq = authorFaq({ author, works: mine, assigned, programTotal: programs.length, url });
 const hasBio = author.body && author.body.trim().length > 40;
 /* An author with one work on the lists gets a page of a short bio and a single book, most
