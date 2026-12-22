@@ -174,6 +174,10 @@ against `--paper`. A new ink value is not done until it has a number.
 **Body Font:** Gambetta, same face, at prose sizes
 **Label/UI Font:** Satoshi (system-ui, -apple-system, sans-serif)
 
+While the real files load, each family first falls back to a stand-in sized to match it
+(Georgia or Noto Serif for Gambetta, Arial or Roboto for Satoshi), declared in
+`src/styles/font-fallbacks.css`, so the swap changes letters and not line breaks.
+
 **Character:** A contemporary serif with a wide lowercase doing both the headings and the
 reading, paired with a neutral grotesque that is confined to controls, labels and metadata.
 The serif is the voice of the site; the sans is the voice of the machinery.

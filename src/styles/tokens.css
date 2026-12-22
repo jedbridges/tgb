@@ -64,8 +64,8 @@
   --shadow-a: 1;                    /* shadows work harder against a dark page */
 
   /* Type */
-  --font-display: 'Gambetta', Georgia, 'Times New Roman', serif;
-  --font-ui: 'Satoshi', system-ui, -apple-system, sans-serif;
+  --font-display: 'Gambetta', 'Gambetta Georgia', 'Gambetta Noto', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Satoshi', 'Satoshi Arial', 'Satoshi Roboto', system-ui, -apple-system, sans-serif;
   /* Size ramp, two ratios rather than one. The interface range steps by about 1.15, which
      is as far apart as small sizes can go before they stop looking like one system. The
      display range steps by about 1.4, which is what makes a heading read as a heading from
