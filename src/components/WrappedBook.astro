@@ -1,0 +1,236 @@
+---
+/**
+ * A book in brown paper. A line from it is on the page, the book is not, and unwrapping it
+ * leads to the guide. See src/lib/wrapped.ts for how the lines are chosen.
+ *
+ * Without script the parcel stays shut and a plain link says which book it is. With it,
+ * one button does everything, so a keyboard never loses its place: it unwraps this one,
+ * then wraps the next. The parcel can be clicked too, but it is only a picture of what the
+ * button does and is hidden from assistive technology.
+ */
+import { wrappedBooks } from '~/lib/wrapped';
+import { MARK_PATHS } from '~/lib/mark';
+import { outlinePath, DEVICE_TRANSFORM } from '~/lib/seal-geometry';
+
+const [first] = await wrappedBooks();
+const OUTLINE = outlinePath();
+---
+{first && (
+  <section class="wrap wrapped" data-wrapped data-state="wrapped" aria-labelledby="wrapped-h">
+    <header class="wrapped__head"><h2 class="italic" id="wrapped-h">A book in brown paper</h2></header>
+    <div class="wrapped__grid">
+      <div class="wrapped__stage" aria-hidden="true">
+        <div class="parcel" data-parcel style={`--ratio:${first.ratio}`}>
+          <span class="parcel__shadow"></span>
+          <span class="parcel__cover"><img alt="" width="220" height="330" decoding="async" hidden data-cover /></span>
+          <span class="parcel__paper parcel__paper--l"></span>
+          <span class="parcel__paper parcel__paper--r"></span>
+          <span class="parcel__string parcel__string--v"></span>
+          <span class="parcel__string parcel__string--h"></span>
+          {['l', 'r'].map((half) => (
+            <svg class={`parcel__seal parcel__seal--${half}`} viewBox="0 0 400 400" focusable="false">
+              <path class="parcel__wax" d={OUTLINE} />
+              <g class="parcel__mark" transform={DEVICE_TRANSFORM}>{MARK_PATHS.map((d) => <path d={d} />)}</g>
+            </svg>
+          ))}
+        </div>
+      </div>
+      <div class="wrapped__words">
+        <blockquote class="wrapped__line"><p data-line>{first.line}</p></blockquote>
+        <div class="wrapped__answer" aria-live="polite" data-answer>
+          <p class="wrapped__ask">Which book is it from?</p>
+        </div>
+        <p class="wrapped__act">
+          <button class="btn" type="button" data-unwrap hidden>Unwrap it</button>
+          <noscript><a class="btn" href={first.href}>See which book</a></noscript>
+        </p>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  import { track } from '~/lib/analytics';
+  import type { WrappedBook } from '~/lib/wrapped';
+
+  const root = document.querySelector<HTMLElement>('[data-wrapped]');
+  if (root) {
+    const button = root.querySelector<HTMLButtonElement>('[data-unwrap]')!;
+    const parcel = root.querySelector<HTMLElement>('[data-parcel]')!;
+    const cover = root.querySelector<HTMLImageElement>('[data-cover]')!;
+    const line = root.querySelector<HTMLElement>('[data-line]')!;
+    const answer = root.querySelector<HTMLElement>('[data-answer]')!;
+    const ask = answer.firstElementChild!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let books: WrappedBook[] = [];
+    let at = 0;
+    let busy = false;
+    let loading: Promise<void> | undefined;
+
+    const place = (b: WrappedBook) => {
+      cover.hidden = false;
+      cover.src = b.cover;
+      parcel.style.setProperty('--ratio', String(b.ratio));
+      parcel.style.setProperty('--spine', b.spine);
+    };
+    /* The first parcel is the one in the HTML; the rest come in a different order each
+       visit, and none comes round twice until every one has been opened. */
+    const load = () => (loading ??= fetch('/wrapped.json').then((r) => {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json() as Promise<WrappedBook[]>;
+    }).then(([head, ...rest]) => {
+      for (let i = rest.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [rest[i], rest[j]] = [rest[j], rest[i]];
+      }
+      books = [head, ...rest];
+      place(head);
+    }).catch((e) => { loading = undefined; throw e; }));
+
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text: string) => {
+      const e = document.createElement(tag); e.className = cls; e.textContent = text; return e;
+    };
+    const unwrap = () => {
+      const b = books[at];
+      const title = el('a', 'wrapped__title', b.title);
+      title.href = b.href;
+      const by = el('p', 'wrapped__by', `${b.author}, ${b.year}`);
+      const go = el('a', 'wrapped__go ui', 'Read the guide and see which edition to get →');
+      go.href = b.href;
+      const name = document.createElement('p'); name.append(title);
+      const where = el('p', 'wrapped__where ui', b.where);
+      answer.replaceChildren(name, by, ...(b.where ? [where] : []), go);
+      root.dataset.state = 'open';
+      button.textContent = 'Wrap up another';
+      track('book_unwrapped', { work: b.slug });
+    };
+    const wrap = async () => {
+      at = (at + 1) % books.length;
+      root.dataset.state = 'wrapped';
+      // The paper has to be shut before the book under it changes.
+      if (!reduce.matches) await new Promise((r) => setTimeout(r, 420));
+      place(books[at]);
+      line.textContent = books[at].line;
+      answer.replaceChildren(ask);
+      button.textContent = 'Unwrap it';
+    };
+    const act = async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        await load();
+        if (root.dataset.state === 'open') await wrap();
+        else { await cover.decode().catch(() => {}); unwrap(); }
+      } catch {
+        answer.replaceChildren(el('p', 'wrapped__ask', 'The parcel would not open. Check your connection and try again.'));
+      } finally { busy = false; }
+    };
+
+    button.hidden = false;
+    button.addEventListener('click', act);
+    parcel.addEventListener('click', () => { if (root.dataset.state === 'wrapped') act(); else if (books[at]) location.href = books[at].href; });
+    // Fetched as the parcel comes near the screen, so it opens at once and the first
+    // paint of the page never pays for it.
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); load().catch(() => {}); } }, { rootMargin: '300px' });
+      io.observe(root);
+    }
+  }
+</script>
+
+<style>
+  .wrapped { padding-block: var(--s4) 0; }
+  .wrapped__head { border-top: var(--rule-section); padding-top: var(--s1); margin-bottom: var(--s3); }
+  .wrapped__head h2 { font-size: var(--step-3); }
+  @media (max-width: 760px) { .wrapped__head h2 { font-size: var(--step-2); } }
+  @media (max-height: 800px) and (min-width: 761px) { .wrapped__head h2 { font-size: var(--step-2); } }
+  .wrapped__grid { --pw: 220px; display: grid; grid-template-columns: calc(var(--pw) + 7rem) minmax(0, 1fr); gap: var(--s3); align-items: center; }
+  /* Room for the tallest jacket and the longest answer, so nothing under the section moves
+     when a parcel is opened or the next one is wrapped. */
+  .wrapped__stage { height: calc(var(--pw) * 1.62 + 1.5rem); display: grid; place-items: center; }
+  .wrapped__words { display: grid; align-content: center; gap: var(--s2); min-width: 0; }
+  .wrapped__line { margin: 0; display: grid; align-items: end; min-height: 4.4em; font-size: var(--step-2); line-height: 1.25; max-width: 24em; }
+  .wrapped__line p { font-style: italic; color: var(--ink-strong); text-wrap: balance; }
+  .wrapped__answer { min-height: 10rem; display: grid; align-content: start; justify-items: start; gap: var(--s-1); }
+  .wrapped__answer :global(p) { margin: 0; }
+  .wrapped__answer :global(.wrapped__ask) { color: var(--ink-soft); font-size: var(--step-1); }
+  .wrapped__answer :global(.wrapped__title) { font-size: var(--step-1); font-style: italic; color: var(--ink-strong); text-decoration-color: var(--accent); text-underline-offset: 0.18em; }
+  .wrapped__answer :global(.wrapped__title:hover) { color: var(--accent); }
+  .wrapped__answer :global(.wrapped__by) { color: var(--ink-soft); }
+  .wrapped__answer :global(.wrapped__where) { color: var(--ink-mute); font-size: var(--step--2); }
+  .wrapped__answer :global(.wrapped__go) { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: var(--step--1); }
+
+  /* .btn sets a display, which outranks the browser's own [hidden] rule. Without script
+     the button stays out of the way of the plain link. */
+  .wrapped__act .btn[hidden] { display: none; }
+
+  /* Brown paper, string and wax. The colours are materials, like the shelf's wood, so they
+     are declared here once and used nowhere else. The wax is the seal's own. */
+  .parcel {
+    --kraft: light-dark(oklch(0.74 0.06 70), oklch(0.52 0.05 65));
+    --kraft-fold: light-dark(oklch(0.64 0.06 66), oklch(0.43 0.045 62));
+    --twine: light-dark(oklch(0.93 0.025 80), oklch(0.8 0.03 78));
+    --wax: light-dark(oklch(0.42 0.17 35), oklch(0.39 0.15 33));
+    --wax-edge: light-dark(oklch(0.55 0.19 39), oklch(0.50 0.17 37));
+    position: relative; width: var(--pw); height: calc(var(--pw) * var(--ratio, 1.5));
+    perspective: 1100px; cursor: pointer; rotate: -2deg;
+    transition: rotate var(--dur) var(--ease-out);
+  }
+  .parcel > * { position: absolute; }
+  .parcel__shadow { inset: auto 2% -14px; height: 28px; background: radial-gradient(closest-side, rgb(var(--shadow-ink) / calc(0.42 * var(--shadow-a))), transparent); }
+  .parcel__cover { inset: 0; background: var(--spine, var(--kraft-fold)); border-radius: 1px 3px 3px 1px; overflow: hidden; }
+  .parcel__cover img { width: 100%; height: 100%; object-fit: cover; }
+  .parcel__cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgb(0 0 0 / 0.28), transparent 6%); }
+  .parcel__paper {
+    inset: -3px; background-color: var(--kraft); backface-visibility: visible;
+    transition: transform 420ms var(--ease-in-out), opacity 160ms linear;
+  }
+  /* Two sheets meeting under the string, each creased where it was folded round the book. */
+  .parcel__paper--l { right: 50%; transform-origin: 0 50%; border-radius: 2px 0 0 2px;
+    background-image: linear-gradient(to right, var(--kraft-fold), transparent 7%), linear-gradient(168deg, transparent 13%, rgb(255 255 255 / 0.13) 13.4%, transparent 26%), linear-gradient(to left, rgb(var(--shadow-ink) / 0.2), transparent 5%); }
+  .parcel__paper--r { left: calc(50% - 1px); transform-origin: 100% 50%; border-radius: 0 2px 2px 0;
+    background-image: linear-gradient(to left, var(--kraft-fold), transparent 7%), linear-gradient(12deg, transparent 13%, rgb(255 255 255 / 0.12) 13.4%, transparent 27%); }
+  .parcel__string { background: repeating-linear-gradient(var(--lay), var(--twine) 0 2px, color-mix(in oklch, var(--twine) 72%, var(--kraft-fold)) 2px 4px); box-shadow: 0 1px 2px rgb(var(--shadow-ink) / 0.4); transition: transform 300ms var(--ease-out) 160ms, opacity 120ms linear 160ms; }
+  .parcel__string--v { --lay: 25deg; top: -4px; bottom: -4px; left: calc(50% - 1.5px); width: 3px; }
+  .parcel__string--h { --lay: 65deg; left: -4px; right: -4px; top: calc(42% - 1.5px); height: 3px; }
+  .parcel__seal { width: 66px; height: 66px; left: calc(50% - 33px); top: calc(42% - 33px); overflow: visible; transition: transform 260ms var(--ease-out) 260ms, opacity 160ms linear 260ms; }
+  .parcel__wax { fill: var(--wax); stroke: var(--wax-edge); stroke-width: 7; }
+  .parcel__mark { fill: var(--wax-edge); }
+  /* The seal is two halves of one drawing, because it has to break. */
+  .parcel__seal--l { clip-path: polygon(-10% -10%, 54% -10%, 46% 30%, 55% 52%, 47% 74%, 52% 110%, -10% 110%); }
+  .parcel__seal--r { clip-path: polygon(54% -10%, 110% -10%, 110% 110%, 52% 110%, 47% 74%, 55% 52%, 46% 30%); }
+
+  /* Opening: the wax breaks, the string drops, the paper folds back off the jacket. */
+  [data-state='open'] .parcel { rotate: 0deg; }
+  [data-state='open'] .parcel__seal { opacity: 0; transition: transform 380ms var(--ease-out), opacity 200ms linear 160ms; }
+  [data-state='open'] .parcel__seal--l { transform: translate(-20px, 8px) rotate(-16deg); }
+  [data-state='open'] .parcel__seal--r { transform: translate(20px, 12px) rotate(19deg); }
+  [data-state='open'] .parcel__string { opacity: 0; transition: transform 340ms var(--ease-in-out) 120ms, opacity 120ms linear 340ms; }
+  [data-state='open'] .parcel__string--v { transform: translateY(34%) scaleY(0.3); }
+  [data-state='open'] .parcel__string--h { transform: translateX(-34%) scaleX(0.3); }
+  [data-state='open'] .parcel__paper { opacity: 0; transition: transform 760ms var(--ease-in-out) 260ms, opacity 240ms linear 760ms; }
+  [data-state='open'] .parcel__paper--l { transform: rotateY(-152deg); }
+  [data-state='open'] .parcel__paper--r { transform: rotateY(152deg); }
+
+  @media (hover: hover) and (pointer: fine) {
+    [data-state='wrapped'] .parcel:hover { rotate: 0.6deg; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wrapped__answer > :global(*) { animation: wrapped-in 420ms var(--ease-out) backwards; }
+    [data-state='open'] .wrapped__answer > :global(*) { animation-delay: 520ms; }
+    @keyframes wrapped-in { from { opacity: 0; transform: translateY(5px); } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .parcel, .parcel > * { transition: none !important; }
+    .parcel, [data-state='open'] .parcel, .parcel:hover { rotate: 0deg !important; }
+    [data-state='open'] .parcel > * { transform: none; }
+  }
+  @media (forced-colors: active) { .parcel__seal { display: none; } .parcel__paper { border: 1px solid CanvasText; } }
+  @media (max-width: 860px) { .wrapped__grid { --pw: 170px; grid-template-columns: calc(var(--pw) + 2rem) minmax(0, 1fr); } }
+  @media (max-width: 620px) {
+    .wrapped__grid { grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
+    .wrapped__line { font-size: var(--step-1); min-height: 5em; }
+    .wrapped__act .btn { width: 100%; min-height: 54px; }
+  }
+  @media print { .wrapped { display: none; } }
+</style>

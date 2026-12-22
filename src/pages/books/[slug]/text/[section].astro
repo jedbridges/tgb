@@ -19,10 +19,10 @@ export async function getStaticPaths() {
     const work = works.find((w) => w.id === slug);
     if (!work) return [];
     const sorted = sections.sort((a, b) => a.data.order - b.data.order);
-    return sorted.map((entry, i) => ({ params: { slug, section: entry.data.section }, props: { work, entry, prev: sorted[i - 1] ?? null, next: sorted[i + 1] ?? null, count: sorted.length } }));
+    return sorted.map((entry, i) => ({ params: { slug, section: entry.data.section }, props: { work, entry, prev: sorted[i - 1] ?? null, next: sorted[i + 1] ?? null, count: sorted.length, total: sorted.reduce((n, s) => n + s.data.words, 0) } }));
   });
 }
-const { work, entry, prev, next, count } = Astro.props;
+const { work, entry, prev, next, count, total } = Astro.props;
 const author = await authorOf(work);
 const { Content } = await render(entry);
 const d = work.data; const t = entry.data;
@@ -75,9 +75,20 @@ const description = placed.length
         {placed.length > 0 && <a href="#guide-h">{placed.length === 1 ? 'The marked passage' : `${placed.length} marked passages`} ↓</a>}
         {next ? <a href={textUrl(work.id, next.data.section)}>Next: {next.data.heading} →</a> : <a href={workUrl(work.id)}>Back to the guide →</a>}
       </span>
+      {/* The ribbon that keeps the reader's place. It hangs from the bar and runs longer
+          as the part goes by; the script below remembers where it was left. */}
+      <span class="ribbon" aria-hidden="true"><span class="ribbon__tail"></span></span>
     </nav>
 
-    <div class="prose passage__text"><Content /></div>
+    <div class="prose passage__text" data-ribbon={work.id} data-section={t.section} data-heading={t.heading} data-last={next ? undefined : ''}><Content /></div>
+
+    {/* Scribes closed a manuscript by saying which book had just ended. */}
+    {!next && (
+      <p class="passage__end" data-pagefind-ignore>
+        <span class="passage__end-line">Here ends <em>{d.title}</em>.</span>
+        <span class="passage__end-count ui">{count === 1 ? '' : `${count} parts, `}{total.toLocaleString()} words</span>
+      </p>
+    )}
 
     {placed.length > 0 && (
       <aside class="guide" aria-labelledby="guide-h" data-pagefind-ignore>
@@ -118,7 +129,86 @@ const description = placed.length
     </footer>
   </article>
 </Base>
+<script>
+  import { placeRibbon, removeRibbon, ribbonFor } from '~/lib/ribbon';
+
+  const text = document.querySelector<HTMLElement>('[data-ribbon]');
+  if (text && 'IntersectionObserver' in window) {
+    const work = text.dataset.ribbon!;
+    const section = text.dataset.section!;
+    const heading = text.dataset.heading!;
+    const paras = [...text.children] as HTMLElement[];
+    const barFoot = () => document.querySelector('.passage__bar')?.getBoundingClientRect().bottom ?? 0;
+
+    // Arriving by the ribbon: open at the paragraph, and show for a moment which one it was.
+    const kept = ribbonFor(work);
+    if (location.hash === '#ribbon' && kept?.section === section) {
+      const p = paras[kept.para];
+      if (p && kept.para > 0) {
+        p.scrollIntoView({ block: 'start', behavior: 'instant' });
+        p.classList.add('is-kept');
+      }
+    }
+
+    /* The place is the first paragraph still showing under the bar. It is written when the
+       scrolling stops, and only once the reader has scrolled, so opening a page to look at
+       it never moves a ribbon that was left somewhere else. */
+    let timer: number | undefined;
+    let finished = false;
+    const note = () => {
+      if (finished) return;
+      const top = barFoot();
+      const para = paras.findIndex((p) => p.getBoundingClientRect().bottom > top + 12);
+      if (para < 0) return;
+      placeRibbon(work, { section, heading, para });
+    };
+    // The body is the scroller here, not the window (see base.css), and a scroll event on
+    // an element does not bubble, so this listens on the way down.
+    document.addEventListener('scroll', (e) => {
+      if (e.target !== document.body && e.target !== document) return;
+      clearTimeout(timer);
+      timer = window.setTimeout(note, 400);
+    }, { passive: true, capture: true });
+
+    // The last line of the last part: the book is finished, so the ribbon comes out.
+    const end = document.querySelector('.passage__end');
+    if (end && text.dataset.last !== undefined) {
+      new IntersectionObserver(([e]) => {
+        finished = e.isIntersecting;
+        if (finished) removeRibbon(work);
+      }).observe(end);
+    }
+  }
+</script>
 <style>
+  .passage { timeline-scope: --part; }
+  .passage__text { view-timeline: --part block; }
+  .passage__text :global(> *) { scroll-margin-top: calc(var(--header-h) + 3.6rem); }
+  /* Silk, hanging in the margin outside the measure, so it never crosses a line of text. */
+  .ribbon { position: absolute; top: 100%; right: -1.6rem; width: 11px; height: min(46vh, 24rem); overflow: hidden; pointer-events: none; }
+  .ribbon__tail {
+    position: absolute; inset: 0; background: linear-gradient(to right, var(--accent-press), var(--accent) 35%, var(--accent) 70%, var(--accent-press));
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 7px), 0 100%);
+    transform: translateY(calc(-100% + 2.6rem));
+  }
+  @supports (animation-timeline: view()) and (timeline-scope: --part) {
+    @media (prefers-reduced-motion: no-preference) {
+      .ribbon__tail { animation: ribbon-run linear both; animation-timeline: --part; animation-range: contain 0% contain 100%; }
+    }
+  }
+  @keyframes ribbon-run { from { transform: translateY(calc(-100% + 2.6rem)); } to { transform: none; } }
+  @media (max-width: 760px) { .ribbon { right: calc(var(--gutter) * -0.5 - 4px); width: 8px; height: 5rem; } }
+  @media (forced-colors: active) { .ribbon { display: none; } }
+  @media print { .ribbon { display: none; } }
+  .passage__text :global(.is-kept) { position: relative; }
+  .passage__text :global(.is-kept)::before {
+    content: ''; position: absolute; inset: 0.35em auto 0.35em -0.75rem; width: 2px; background: var(--accent);
+    animation: kept 1200ms var(--ease-out) 2600ms forwards;
+  }
+  @keyframes kept { to { opacity: 0; } }
+  .passage__end { display: grid; justify-items: center; gap: var(--s0); margin-top: var(--s4); text-align: center; }
+  .passage__end-line { font-size: var(--step-2); font-style: italic; color: var(--ink-strong); text-wrap: balance; }
+  .passage__end-count { font-size: var(--step--2); color: var(--ink-mute); font-variant-numeric: tabular-nums; }
   .passage { padding-block: var(--s4) var(--s5); max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; }
   .passage__book { margin-top: var(--s1); font-family: var(--font-ui); font-size: var(--step--1); color: var(--ink-soft); }
   .passage__book a { color: inherit; text-decoration: none; }
