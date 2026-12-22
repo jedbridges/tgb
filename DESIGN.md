@@ -305,6 +305,19 @@ no JavaScript, no WebGL, a lost context, a print dialog or forced colours gets a
 seal rather than a hole. Under forced colours it removes itself entirely rather than
 becoming a solid shape in somebody else's palette.
 
+### The Parcel
+A book in brown paper on the home page, with one of its marked passages beside it and the
+book hidden until the reader unwraps it. Kraft, twine and wax are materials, declared inside
+`WrappedBook.astro` and used nowhere else. The lines are existing highlights picked by hand
+in `src/lib/wrapped.ts`; nothing is written for it. One button does everything, the room for
+the answer is reserved so the page never moves, and the contents load as it nears the screen.
+
+### The Ribbon
+Silk in the accent, hanging from the bar of a free text and running longer as the part goes
+by. It keeps the reader's place in their own browser and nowhere else (`src/lib/ribbon.ts`),
+marks the part in the contents, and comes out when the book ends. The page scrolls on
+`body`, so a listener for it has to be on `document` with `capture`.
+
 ### Focus
 2px solid `--accent`, 3px offset, 2px radius, on every interactive element. One treatment,
 no exceptions.

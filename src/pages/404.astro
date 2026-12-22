@@ -1,11 +1,82 @@
 ---
+import { getEntry } from 'astro:content';
 import Base from '~/layouts/Base.astro';
-import { url } from '~/lib/url';
+import { authorOf, coverFor, type Work } from '~/lib/catalog';
+import { legibleSpine } from '~/lib/contrast';
+import { toneFor } from '~/lib/tone';
+import { url, workUrl } from '~/lib/url';
+
+/* A shelf with a gap where the page should have been, among books about being lost: at
+   sea, in a dark wood, in the desert, on a heath. The gap comes after the fourth. */
+const LOST = ['homer-odyssey', 'bible-exodus', 'virgil-aeneid', 'dante-divine-comedy', 'shakespeare-king-lear', 'cervantes-don-quixote', 'milton-paradise-lost', 'swift-gullivers-travels'];
+const GAP = 4;
+const works = (await Promise.all(LOST.map((id) => getEntry('works', id)))).filter(Boolean) as Work[];
+const books = await Promise.all(works.map(async (w, i) => {
+  const { image, meta } = coverFor(w.id);
+  const { bg, ink } = legibleSpine(image && meta?.spine ? meta.spine : toneFor(w.id).bg);
+  const pages = w.data.pages ?? 300;
+  return {
+    title: w.data.title, author: (await authorOf(w)).data.name, href: workUrl(w.id), bg, ink,
+    thick: Math.round(Math.max(34, Math.min(58, 26 + pages / 22))), tall: [208, 190, 200, 216, 188, 212, 196, 204][i],
+  };
+}));
 ---
 <Base title="Not on the shelf" description="That page does not exist." noindex>
-  <section class="wrap page-open" style="padding-block: var(--s5); max-width: 44rem">
-    <h1 style="font-style: italic">Not on this shelf.</h1>
-    <p style="margin-top: var(--s2); font-size: var(--step-1)">The page you asked for isn't here. Try a search, or start from <a href={url('/books/')}>all books</a>.</p>
-    <p class="set-hold" style="margin-top: var(--s2)"><button class="btn btn--block" type="button" data-open-search>Search the library</button></p>
+  <section class="wrap page-open lost">
+    <h1>Not on this shelf.</h1>
+    <p class="lost__say">The page you asked for isn't here. Try a search, or start from <a href={url('/books/')}>all books</a>.</p>
+    <p class="set-hold lost__act"><button class="btn btn--block" type="button" data-open-search>Search the library</button></p>
+    <div class="lost__case">
+      <h2 class="lost__h">Or take down a book about being lost</h2>
+      <ul class="lost__row">
+        {books.map((b, i) => (
+          <li class:list={['lost__slot', i === GAP - 1 && 'lost__slot--before', i === GAP && 'lost__slot--after']}>
+            <a class="lost__book" href={b.href} style={`--t:${b.thick}px;--h:${b.tall}px;--spine:${b.bg};--ink-on:${b.ink}`}>
+              <span class="lost__title">{b.title}</span><span class="visually-hidden">, {b.author}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   </section>
 </Base>
+<style>
+  .lost { padding-block: var(--s4) var(--s5); }
+  .lost h1 { font-style: italic; }
+  .lost__say { margin-top: var(--s2); font-size: var(--step-1); max-width: 34em; }
+  .lost__act { margin-top: var(--s2); }
+  .lost__case { margin-top: var(--s4); }
+  .lost__h { font-size: var(--step-1); font-style: italic; color: var(--ink-soft); margin-bottom: var(--s2); }
+  .lost__row {
+    list-style: none; margin: 0; padding: 0.75rem 1rem 12px; display: flex; align-items: flex-end; gap: 2px;
+    background: linear-gradient(to bottom, var(--shelf-edge) 0 2px, var(--shelf-wood) 2px 8px, color-mix(in oklch, var(--shelf-wood) 72%, black) 8px) 0 100% / 100% 12px no-repeat;
+  }
+  .lost__slot { flex: none; }
+  /* Where the page was. The next book has nothing to stand against and leans across. */
+  .lost__slot--before { margin-right: 46px; }
+  .lost__book {
+    display: flex; align-items: center; justify-content: center; width: var(--t); height: var(--h);
+    color: var(--ink-on); background-color: var(--spine); text-decoration: none; border-radius: 1.5px 1.5px 0 0;
+    background-image:
+      linear-gradient(to bottom, transparent 7%, color-mix(in oklch, var(--ink-on) 26%, transparent) 7% calc(7% + 1px), transparent calc(7% + 1px) calc(93% - 1px), color-mix(in oklch, var(--ink-on) 26%, transparent) calc(93% - 1px) 93%, transparent 93%),
+      linear-gradient(to right, rgb(0 0 0 / 0.24), transparent 24%, rgb(255 255 255 / 0.06) 46%, transparent 64%, rgb(0 0 0 / 0.2));
+    transition: translate var(--dur-fast) var(--ease-out);
+  }
+  .lost__title { writing-mode: vertical-rl; font-style: italic; font-size: 1.0625rem; line-height: 1; white-space: nowrap; max-block-size: 100%; }
+  .lost__book:focus-visible { translate: 0 -6px; }
+  .lost__slot--after .lost__book { transform-origin: 0 100%; rotate: -14deg; }
+  @media (hover: hover) and (pointer: fine) { .lost__book:hover { translate: 0 -6px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .lost__slot--after .lost__book { animation: lost-lean 900ms cubic-bezier(0.4, 0, 0.7, 1) 700ms backwards; }
+    @keyframes lost-lean { from { rotate: 0deg; } 62% { rotate: -14deg; } 78% { rotate: -11.6deg; } }
+  }
+  @media (max-width: 620px) {
+    /* The case scrolls sideways on a phone, the way the program bookcases do. */
+    .lost__row { width: max-content; min-width: 100%; }
+    .lost__case { margin-inline: calc(var(--gutter) * -1); }
+    .lost__h { padding-inline: var(--gutter); }
+    .lost__slot:nth-child(n + 7) { display: none; }
+    .lost__row { padding-inline: var(--gutter); }
+    .lost__book { width: min(var(--t), 11vw); }
+  }
+</style>
