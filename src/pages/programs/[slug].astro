@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import Base from '~/layouts/Base.astro';
+import { fitDescription } from '~/lib/meta';
 import Signup from '~/components/Signup.astro';
 import Book3D from '~/components/Book3D.astro';
 import Bookcase from '~/components/Bookcase.astro';
@@ -72,7 +73,11 @@ const titleLong = `${listName}: All ${unique} Books in Order`;
 // Keep the words "reading list" when the full form is too long, and drop "in Order" before them.
 const titleMid = `${listName}: All ${unique} Books`;
 const pageTitle = titleLong.length <= 65 ? titleLong : titleMid.length <= 65 ? titleMid : `${p.name}: All ${unique} Books in Order`;
-const pageDescription = `The complete ${listName.replace(/Reading List$/, 'reading list')}: all ${unique} books in the program's own order, with a guide to each and the translation to buy.`;
+const listLabel = listName.replace(/Reading List$/, 'reading list');
+const pageDescription = fitDescription(
+  `The complete ${listLabel}: all ${unique} books in the program's own order, with a guide to each and the translation to buy.`,
+  `The complete ${listLabel}: all ${unique} books in the program's own order, with a guide to each.`,
+);
 ---
 <Base title={pageTitle} suffix={false} description={pageDescription}
   jsonld={[itemList, ...segmentLists, breadcrumbs([{ name: 'Programs', path: '/programs/' }, { name: p.name, path: programUrl(program.id) }]), faqLd(faq, programUrl(program.id))]}>

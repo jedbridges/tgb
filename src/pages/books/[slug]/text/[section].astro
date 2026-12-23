@@ -4,6 +4,7 @@ import Base from '~/layouts/Base.astro';
 import { authorOf, yearLabel } from '~/lib/catalog';
 import { url, workUrl, textUrl, authorUrl } from '~/lib/url';
 import { breadcrumbs } from '~/lib/seo';
+import { fitDescription, clip } from '~/lib/meta';
 import { passagesIn, TEXT_INDEX_TRIAL } from '~/lib/passages';
 import Signup from '~/components/Signup.astro';
 import Disclosure from '~/components/Disclosure.astro';
@@ -19,10 +20,16 @@ export async function getStaticPaths() {
     const work = works.find((w) => w.id === slug);
     if (!work) return [];
     const sorted = sections.sort((a, b) => a.data.order - b.data.order);
-    return sorted.map((entry, i) => ({ params: { slug, section: entry.data.section }, props: { work, entry, prev: sorted[i - 1] ?? null, next: sorted[i + 1] ?? null, count: sorted.length, total: sorted.reduce((n, s) => n + s.data.words, 0) } }));
+    return sorted.map((entry, i) => ({ params: { slug, section: entry.data.section }, props: {
+      work, entry, prev: sorted[i - 1] ?? null, next: sorted[i + 1] ?? null, count: sorted.length, total: sorted.reduce((n, s) => n + s.data.words, 0),
+      // A source that repeats a heading (two "Part I"s) would give two pages one title and
+      // one description, so the repeat is told apart by where it falls in the work.
+      label: sorted.filter((o) => o.data.heading === entry.data.heading).length > 1
+        ? `${entry.data.heading} (section ${i + 1} of ${sorted.length})` : entry.data.heading,
+    } }));
   });
 }
-const { work, entry, prev, next, count, total } = Astro.props;
+const { work, entry, prev, next, count, label, total } = Astro.props;
 const author = await authorOf(work);
 const { Content } = await render(entry);
 const d = work.data; const t = entry.data;
@@ -39,11 +46,23 @@ const minutes = Math.max(1, Math.round(t.words / 220));
  * and joins the sitemap (docs/search-plan.md, 2d). Bare public domain text stays out.
  */
 const placed = passagesIn(work.id, t.section);
+const edition = t.edition.replace(/^The /, 'the ');
+const marked = placed.length === 1 ? 'the passage it marks here' : `the ${placed.length} passages it marks here`;
 const description = placed.length
-  ? `${t.heading} of ${d.title} by ${author.data.name}, ${t.edition.replace(/^The /, 'the ')}, with the reading guide's note on ${placed.length === 1 ? 'the passage it marks here' : `the ${placed.length} passages it marks here`}.`
-  : `${t.heading} of ${d.title} by ${author.data.name}, ${t.edition.replace(/^The /, 'the ')}. Read online with the reading guide alongside.`;
+  ? fitDescription(
+      `${label} of ${d.title} by ${author.data.name}, ${edition}, with the reading guide's note on ${marked}.`,
+      `${label} of ${d.title} by ${author.data.name}, with the reading guide's note on ${marked}.`,
+      `${label} of ${d.title}, with the reading guide's note on ${marked}.`,
+      `${clip(label)} of ${d.title}, with the reading guide's note on ${marked}.`,
+      `${clip(label, 36)} of ${d.title}, with the guide's note on ${marked}.`,
+    )
+  : fitDescription(
+      `${label} of ${d.title} by ${author.data.name}, ${edition}. Read online with the reading guide alongside.`,
+      `${label} of ${d.title} by ${author.data.name}. Read online with the reading guide alongside.`,
+      `${clip(label)} of ${d.title}. Read online with the reading guide alongside.`,
+    );
 ---
-<Base title={`${d.title}: ${t.heading}`} description={description} noindex={placed.length === 0 && !TEXT_INDEX_TRIAL.has(work.id)}
+<Base title={`${d.title}: ${label}`} description={description} noindex={placed.length === 0 && !TEXT_INDEX_TRIAL.has(work.id)}
   jsonld={breadcrumbs([{ name: 'Books', path: '/books/' }, { name: d.title, path: workUrl(work.id) }, { name: 'Text', path: textUrl(work.id) }, { name: t.heading, path: textUrl(work.id, t.section) }])}>
   <article class="wrap passage" data-pagefind-body data-pagefind-filter="type:Passage">
     <span class="visually-hidden" data-pagefind-meta="type:Passage"></span>

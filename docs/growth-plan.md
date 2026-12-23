@@ -163,6 +163,11 @@ clipped or duplicate titles and descriptions
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-22: the build now fails on an indexable page with no meta description, one under
+  70 or over 160 characters, or a title or description shared with another indexable page.
+  Author, program and text-section descriptions are fitted to the limit from existing data,
+  and repeated section headings are told apart by position. Link: chosen (2). Watch:
+  click-through rate on author, program and text pages, four weeks after against four before.
 - 2026-12-21: author pages carry a Person with a description (the opening sentence of the
   existing bio), url and mainEntityOfPage, plus an ItemList of their guided works pointing at
   each guide, and each Book's author shares the author page's `@id` so the graph joins up.
