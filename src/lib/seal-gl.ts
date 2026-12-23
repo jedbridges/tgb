@@ -66,7 +66,7 @@ function makeColourReader() {
   };
 }
 
-export function mountWaxSeal(root: HTMLElement): void {
+export async function mountWaxSeal(root: HTMLElement): Promise<void> {
   const svg = root.querySelector<SVGSVGElement>('.seal__svg');
   if (!svg) return;
 
@@ -105,6 +105,16 @@ export function mountWaxSeal(root: HTMLElement): void {
   gl.attachShader(prog, fs);
   gl.bindAttribLocation(prog, 0, 'aPos');
   gl.linkProgram(prog);
+  /* Asking whether the link worked makes the browser finish compiling there and then, on
+     the main thread: on a phone that is the longest task the home page has. Where the
+     driver can compile in the background, wait for it a frame at a time first, so the
+     page stays responsive while the shader builds and the question costs nothing. */
+  const parallel = gl.getExtension('KHR_parallel_shader_compile');
+  if (parallel) {
+    while (!gl.isContextLost() && !gl.getProgramParameter(prog, parallel.COMPLETION_STATUS_KHR)) {
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+  }
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
     if (import.meta.env.DEV) console.warn('[seal]', gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(prog));
     return;

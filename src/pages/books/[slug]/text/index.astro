@@ -53,6 +53,11 @@ const countIn = (section: string) => placed.filter((p) => p.section === section)
       <h1 class="italic">{d.title}</h1>
       <p class="text-index__by">by <a href={authorUrl(author.id)}>{author.data.name}</a> · {yearLabel(work)}</p>
       <p class="text-index__ed">{first.edition}. {sections.length} {sections.length === 1 ? 'part' : 'parts'}, about {total.toLocaleString()} words, {time} of reading. <a href={first.sourceUrl} rel="noopener">Source edition</a>.</p>
+      {/* Filled in from the reader's own browser when they have been here before. */}
+      <p class="text-index__ribbon" data-ribbon-for={work.id} hidden>
+        <a class="btn btn--accent" href={textUrl(work.id)} data-ribbon-open>Pick up where you left off</a>
+        <button class="text-index__untie ui" type="button" data-ribbon-out>Take the ribbon out</button>
+      </p>
       <p class="text-index__guide"><a class="btn" href={workUrl(work.id)}>The reading guide →</a></p>
       {buy && (
         <p class="text-index__buy ui">
@@ -80,7 +85,7 @@ const countIn = (section: string) => placed.filter((p) => p.section === section)
         <ol class="toc">
           {sections.map((s) => (
             <li class="toc__item">
-              <a class="toc__link" href={textUrl(work.id, s.data.section)}>
+              <a class="toc__link" href={textUrl(work.id, s.data.section)} data-part={s.data.section}>
                 <span class="toc__t">{s.data.heading}</span>
                 <span class="toc__n ui">{countIn(s.data.section) > 0 && <span class="toc__mark" title="The guide marks a passage in this part">{countIn(s.data.section) === 1 ? '1 passage' : `${countIn(s.data.section)} passages`} · </span>}{s.data.words.toLocaleString()} words</span>
               </a>
@@ -116,6 +121,32 @@ const countIn = (section: string) => placed.filter((p) => p.section === section)
 </Base>
 <script>
   import { search, type Hit } from '~/lib/search';
+  import { removeRibbon, ribbonFor, ribbonUrl } from '~/lib/ribbon';
+
+  const place = document.querySelector<HTMLElement>('[data-ribbon-for]');
+  if (place) {
+    const work = place.dataset.ribbonFor!;
+    const open = place.querySelector<HTMLAnchorElement>('[data-ribbon-open]')!;
+    const parts = [...document.querySelectorAll<HTMLAnchorElement>('[data-part]')];
+    const show = () => {
+      const r = ribbonFor(work);
+      const part = r && parts.find((a) => a.dataset.part === r.section);
+      parts.forEach((a) => a.classList.toggle('has-ribbon', a === part));
+      place.hidden = !part;
+      if (!r || !part) return;
+      open.href = ribbonUrl(work, r);
+      open.textContent = `Pick up at ${r.heading}`;
+    };
+    show();
+    // Coming back with the back button restores the old page, so look again.
+    addEventListener('pageshow', (e) => { if (e.persisted) show(); });
+    place.querySelector('[data-ribbon-out]')!.addEventListener('click', () => {
+      removeRibbon(work);
+      show();
+      document.querySelector<HTMLElement>('.text-index__guide a')?.focus();
+    });
+  }
+
   const form = document.querySelector<HTMLFormElement>('[data-inside]');
   const input = document.getElementById('inside-q') as HTMLInputElement | null;
   const out = document.getElementById('inside-results');
@@ -147,6 +178,16 @@ const countIn = (section: string) => placed.filter((p) => p.section === section)
   .text-index__by a { color: inherit; }
   .text-index__ed { margin-top: var(--s1); color: var(--ink-soft); max-width: 60ch; line-height: 1.5; }
   .text-index__guide { margin-top: var(--s2); }
+  .text-index__ribbon { margin-top: var(--s2); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s0) var(--s2); }
+  .text-index__ribbon[hidden] { display: none; }
+  .text-index__untie { appearance: none; background: none; border: 0; padding: 0; min-height: 44px; font-size: var(--step--1); color: var(--ink-soft); cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+  .text-index__untie:hover { color: var(--accent); }
+  .toc__link { position: relative; }
+  .toc__link:global(.has-ribbon)::before {
+    content: ''; position: absolute; top: -1px; left: -1.1rem; width: 8px; height: calc(100% - 0.4rem); background: var(--accent);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 5px), 0 100%);
+  }
+  @media (max-width: 760px) { .toc__link:global(.has-ribbon)::before { left: -0.8rem; } }
   .text-index__buy { margin-top: var(--s1); color: var(--ink-soft); font-size: var(--step--1); max-width: 60ch; line-height: 1.5; }
   .text-index__buy a { color: var(--ink-strong); }
   .text-index__head :global(.disclosure) { margin-top: var(--s0); }

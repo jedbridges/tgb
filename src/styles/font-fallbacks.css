@@ -1,0 +1,93 @@
+/*
+ * Stand-ins for Gambetta and Satoshi while the real files load, sized to take up the same
+ * room.
+ *
+ * Both families load with font-display: swap, so a reader on a slow phone first sees the
+ * page in whatever serif and sans the device has, and then every line re-wraps when the
+ * real faces arrive. On a guide page that pushed the whole head of the page down the screen
+ * (a layout shift of 0.37 in a throttled mobile run, where under 0.1 is good). These faces
+ * are the device's own Georgia, Arial or Android's Noto Serif and Roboto, scaled so that an
+ * average line of English sets to the same width as in the real face, with the real face's
+ * ascent, descent and gap. The swap then changes the letters and not the layout.
+ *
+ * Widths are the average advance over the text of two guides, measured from the woff2 files
+ * in public/fonts and from the fallbacks' own metrics:
+ *   Gambetta 400 0.430 em, Georgia 0.439, Noto Serif 0.474
+ *   Satoshi 500 0.447 em (400 0.434), Arial 0.439; Satoshi 700 0.461, Arial Bold 0.473
+ * Gambetta: ascent 0.93, descent 0.29, gap 0.08. Satoshi: 1.01, 0.24, 0.10. Each override
+ * is the real face's metric divided by the size-adjust, because the overrides apply to the
+ * adjusted size. Safari reads size-adjust and ignores the overrides, which is fine: with
+ * the line heights the site sets, width is what moves lines.
+ *
+ * local() names both the family and the PostScript name, which is how some systems list
+ * them. Each face covers only Latin text and its punctuation, the range the real faces are
+ * set in, so an arrow, a command key or a line of Greek still comes from whatever font
+ * supplied it before. Liberation Sans is Arial's metric twin on Linux. If a device has none of these, the
+ * next name in the stack in tokens.css takes over, as before.
+ */
+
+@font-face {
+  font-family: 'Gambetta Georgia';
+  src: local('Georgia'), local('Georgia-Regular');
+  font-style: normal;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A;
+  size-adjust: 98%;
+  ascent-override: 94.9%; descent-override: 29.6%; line-gap-override: 8.2%;
+}
+@font-face {
+  font-family: 'Gambetta Georgia';
+  src: local('Georgia Italic'), local('Georgia-Italic');
+  font-style: italic;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A;
+  size-adjust: 96%;
+  ascent-override: 96.9%; descent-override: 30.2%; line-gap-override: 8.3%;
+}
+@font-face {
+  font-family: 'Gambetta Noto';
+  src: local('Noto Serif'), local('NotoSerif-Regular');
+  font-style: normal;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A;
+  size-adjust: 90.7%;
+  ascent-override: 102.5%; descent-override: 32%; line-gap-override: 8.8%;
+}
+@font-face {
+  font-family: 'Gambetta Noto';
+  src: local('Noto Serif Italic'), local('NotoSerif-Italic');
+  font-style: italic;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A;
+  size-adjust: 89%;
+  ascent-override: 104.5%; descent-override: 32.6%; line-gap-override: 9%;
+}
+
+@font-face {
+  font-family: 'Satoshi Arial';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans');
+  font-weight: 100 599;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A;
+  size-adjust: 100%;
+  ascent-override: 101%; descent-override: 24%; line-gap-override: 10%;
+}
+@font-face {
+  font-family: 'Satoshi Arial';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold');
+  font-weight: 600 900;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A;
+  size-adjust: 97.4%;
+  ascent-override: 103.7%; descent-override: 24.6%; line-gap-override: 10.3%;
+}
+@font-face {
+  font-family: 'Satoshi Roboto';
+  src: local('Roboto'), local('Roboto-Regular');
+  font-weight: 100 599;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A;
+  size-adjust: 100%;
+  ascent-override: 101%; descent-override: 24%; line-gap-override: 10%;
+}
+@font-face {
+  font-family: 'Satoshi Roboto';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 900;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A;
+  size-adjust: 97.4%;
+  ascent-override: 103.7%; descent-override: 24.6%; line-gap-override: 10.3%;
+}

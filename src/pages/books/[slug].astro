@@ -249,7 +249,7 @@ const langCode: Record<string, string> = { greek: 'grc', latin: 'la', hebrew: 'h
         {hasText && (
           <section>
             <h3 class="side__h">Read the text</h3>
-            <p class="side__text"><a class="btn" href={textUrl(work.id)} data-free={work.id} data-source="here">Read {d.title} online, free →</a></p>
+            <p class="side__text"><a class="btn" href={textUrl(work.id)} data-free={work.id} data-source="here" data-ribbon-link={work.id}>Read {d.title} online, free →</a></p>
             <p class="side__note ui">{textSections[0].data.edition}, in {textSections.length} parts. Not the assigned edition; a way to find a passage.</p>
           </section>
         )}
@@ -469,6 +469,16 @@ const langCode: Record<string, string> = { greek: 'grc', latin: 'la', hebrew: 'h
   }
 </style>
 <script>
+  import { ribbonFor, ribbonUrl } from '~/lib/ribbon';
+
+  // A reader with a ribbon in the free text goes back to it from here, not to the contents.
+  const free = document.querySelector<HTMLAnchorElement>('[data-ribbon-link]');
+  const kept = free && ribbonFor(free.dataset.ribbonLink!);
+  if (free && kept) {
+    free.href = ribbonUrl(free.dataset.ribbonLink!, kept);
+    free.textContent = `Pick up at ${kept.heading} →`;
+  }
+
   // On a wide screen, a quiet buy block under the pinned book whenever the hero buttons are
   // off screen: below the fold on arrival (the synopsis pushes them past a laptop's first
   // screen) and above it once the reader is into the guide. Never both at once.
