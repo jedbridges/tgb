@@ -156,13 +156,23 @@ clipped or duplicate titles and descriptions
 9. **Bing Webmaster Tools** (link 1). IndexNow already tells Bing about changes; verifying
    the site there (an owner task) shows whether pages are actually indexed.
 10. **Newsletter signups** (return visits). Once traffic exists, measure signups per guide
-   view and test placement.
+   view and test placement. `npm run growth` lists them by page, with the size of the list
+   where the Buttondown key is present. The email itself is assembled from the guides by
+   `src/lib/issue.ts`, runs from the queue in `content/newsletter.yaml`, and is checked every
+   Sunday by the Newsletter workflow, which opens an issue if a send was missed or the queue
+   falls under eight weeks. The builder refills it: entries choose and pair existing books and
+   trim a subject line from the guide, and write no new prose.
 
 ## Log
 
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-26: the weekly email carries three books instead of one, each with Amazon and
+  Bookshop links and a disclosure in the email, from a queue hand-picked through March. The
+  signup form on book guides moved from below "Read next" to the end of the guide text, and
+  /newsletter/ shows a whole issue. Link: return visits. Watch: `newsletter_signup` by page,
+  and sessions with source `newsletter`.
 - 2026-12-22: the build now fails on an indexable page with no meta description, one under
   70 or over 160 characters, or a title or description shared with another indexable page.
   Author, program and text-section descriptions are fitted to the limit from existing data,

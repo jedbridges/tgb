@@ -1,9 +1,9 @@
 /**
  * Build the weekly email and hand it to Buttondown as a scheduled send.
  *
- * The email is assembled, not written. Every work file already carries the three things
- * the signup form promises (why it matters, how to read it, which translation to get),
- * and that prose has been through validate-content. Generating fresh copy each week
+ * The email is assembled, not written (src/lib/issue.ts does it). Every work file already
+ * carries the three things the signup form promises (why it matters, how to read it, which
+ * translation to get), and that prose has been through validate-content. Generating fresh copy each week
  * would drift from the house voice and bypass every check, in the one channel where a
  * mistake cannot be edited after the fact.
  *
@@ -14,25 +14,27 @@
  *   npx tsx scripts/newsletter.ts --configure           point Buttondown's redirects here
  *   npx tsx scripts/newsletter.ts --diagnose            what the list looks like from here
  *   npx tsx scripts/newsletter.ts --verify              prove the send path, send nothing
+ *   npx tsx scripts/newsletter.ts --check               did Saturday's email go out
  *   npx tsx scripts/newsletter.ts --nudge               resend confirmation to the unconfirmed
  *   npx tsx scripts/newsletter.ts --preview             mail the next email to the owner
  *
  * A dry run makes no network call of any kind. --schedule needs BUTTONDOWN_API_KEY and
  * refuses to act if the work it picked has already gone out.
  */
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { parse } from 'yaml';
+import { appendFileSync, readFileSync, statSync } from 'node:fs';
+import { buildIssue, readSchedule, readWorks, type Edition, type Work } from '../src/lib/issue';
 
 const API = 'https://api.buttondown.com/v1';
 const SITE = (process.env.SITE_URL || 'https://greatbookslist.com').replace(/\/$/, '');
 const AMAZON_TAG = (process.env.AMAZON_ASSOCIATE_TAG || '').trim();
+const BOOKSHOP_ID = (process.env.BOOKSHOP_AFFILIATE_ID || '').trim();
 const KEY = (process.env.BUTTONDOWN_API_KEY || '').trim();
 
 const argv = process.argv.slice(2);
 const flag = (n: string) => argv.includes(`--${n}`);
 const opt = (n: string) => { const i = argv.indexOf(`--${n}`); return i === -1 ? undefined : argv[i + 1]; };
 const DRY = flag('dry-run') || !(flag('schedule') || flag('configure') || flag('diagnose')
-  || flag('verify') || flag('nudge') || flag('preview'));
+  || flag('verify') || flag('check') || flag('nudge') || flag('preview'));
 
 /* Every email carries this marker so the next run can see what has already gone out.
    Buttondown is the source of truth for that, not a file in the repo, because a file
@@ -40,25 +42,10 @@ const DRY = flag('dry-run') || !(flag('schedule') || flag('configure') || flag('
 const MARK = (slug: string) => `<!-- gbl:work=${slug} -->`;
 const MARK_RE = /<!--\s*gbl:work=([a-z0-9-]+)\s*-->/g;
 
-interface Work { slug: string; data: Record<string, any>; body: string }
-
-const fm = (file: string) => {
-  const src = readFileSync(file, 'utf8');
-  const m = src.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-  if (!m) throw new Error(`no front matter in ${file}`);
-  return { data: parse(m[1]) as Record<string, any>, body: m[2].trim() };
-};
-
-const works = new Map<string, Work>(
-  readdirSync('src/content/works')
-    .filter((f) => f.endsWith('.md'))
-    .map((f) => { const slug = f.replace(/\.md$/, ''); return [slug, { slug, ...fm(`src/content/works/${f}`) }]; }),
-);
-const authors = new Map(
-  readdirSync('src/content/authors').filter((f) => f.endsWith('.md'))
-    .map((f) => [f.replace(/\.md$/, ''), fm(`src/content/authors/${f}`).data]),
-);
-const schedule = parse(readFileSync('content/newsletter.yaml', 'utf8')) as any;
+const works = readWorks();
+const schedule = readSchedule();
+const entryFor = (slug: string) => schedule.curated.find((e) => e.work === slug);
+const missing = new Set(JSON.parse(readFileSync('src/assets/bookshop-missing.json', 'utf8')) as string[]);
 
 /* Amazon's product id for a printed book is the ISBN-10, so a 978 ISBN-13 becomes a
    direct product link rather than a search page listing the translations the email just
@@ -75,14 +62,20 @@ const isbn13ToAsin = (isbn13?: string): string | undefined => {
   return core + (rem === 11 ? '0' : rem === 10 ? 'X' : String(rem));
 };
 
-const amazonUrl = (isbn13: string | undefined, title: string, author: string) => {
-  const asin = isbn13ToAsin(isbn13);
+const amazonUrl = ({ isbn13, asin: given, title, author }: Edition) => {
+  const asin = given ?? isbn13ToAsin(isbn13);
   const base = asin ? `https://www.amazon.com/dp/${asin}`
     : isbn13 ? `https://www.amazon.com/s?k=${isbn13}&i=stripbooks`
     : `https://www.amazon.com/s?k=${encodeURIComponent(`${title} ${author}`)}&i=stripbooks`;
   const u = new URL(base);
   if (AMAZON_TAG) { u.searchParams.set('tag', AMAZON_TAG); u.searchParams.set('linkCode', 'll1'); }
   return u.toString();
+};
+
+/* The same rules as bookshopUrl in src/lib/affiliates.ts, for the same reason. */
+const bookshopUrl = ({ isbn13, title, author }: Edition) => {
+  if (isbn13 && !missing.has(isbn13)) return BOOKSHOP_ID ? `https://bookshop.org/a/${BOOKSHOP_ID}/${isbn13}` : `https://bookshop.org/book/${isbn13}`;
+  return `https://bookshop.org/search?${BOOKSHOP_ID ? `affiliate=${BOOKSHOP_ID}&` : ''}keywords=${encodeURIComponent(`${title} ${author}`)}`;
 };
 
 /* The instant whose local time in the given zone is the wanted wall clock. Mountain time
@@ -141,7 +134,7 @@ const pick = (sent: string[], count: number): Work[] => {
   const recent = (n: number) => history.slice(-n).map((s) => works.get(s)).filter(Boolean) as Work[];
 
   while (out.length < count) {
-    const curated = (schedule.curated as string[]).find((s) => !taken.has(s));
+    const curated = schedule.curated.find((e) => !taken.has(e.work))?.work;
     let chosen: Work | undefined;
 
     if (curated) {
@@ -173,110 +166,47 @@ const pick = (sent: string[], count: number): Work[] => {
 
 /* ---- rendering ---- */
 
-const paras = (s: string) => s.trim().split(/\n{2,}/).map((p) => p.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
-
-/* A guide's body is a flat run of "## " sections, so slicing on the headings is both
-   simpler and safer than a lookahead: the last section of the file has no heading after
-   it to look ahead to. */
-const section = (body: string, heading: string): string => {
-  const parts = body.split(/^## /m).slice(1);
-  const hit = parts.find((p) => p.split('\n')[0].trim().toLowerCase() === heading.toLowerCase());
-  return hit ? hit.split('\n').slice(1).join('\n').trim() : '';
-};
-
-/** The "How to read it" section of the guide, which validate-content requires of every work. */
-const howToRead = (w: Work, keep: number) => paras(section(w.body, 'How to read it')).slice(0, keep);
+/* Named on links back to the site so analytics can say a visit came from the email. It
+   names the email and nobody in it. */
+const here = (path: string) => `${SITE}${path}?utm_source=newsletter&utm_medium=email`;
 
 const render = (w: Work) => {
-  const a = authors.get(String(w.data.author));
-  const author = a?.name ?? String(w.data.author);
-  const url = `${SITE}/books/${w.slug}/`;
-  const ed = w.data.recommendedEdition;
-  const quote = (w.data.highlights ?? [])[0];
-  const question = section(w.body, 'Questions it raises')
-    .split('\n')
-    .filter((l) => /^\s*[-*]\s+/.test(l))
-    .map((l) => l.replace(/^\s*[-*]\s+/, '').trim())
-    .filter(Boolean)[0];
+  const i = buildIssue(w, entryFor(w.slug), SITE, works);
+  const guide = here(`/books/${i.slug}/`);
+  const lines: string[] = [MARK(i.slug), '', `## ${i.title}`, `*${i.author}, ${i.year}*`, '', i.why];
 
-  const subject = subjectFor(w);
+  if (i.tip) lines.push('', '### How to read it', '', i.tip);
 
-  /* The subject is cut from the opening of whyItMatters, and Buttondown prints the subject
-     as the email's headline. Where the whole first sentence was taken, the reader meets it
-     as the headline and then immediately reads it again as the first line of the body.
-     Only an exact match is dropped: where the subject is the title plus a clause, the
-     sentence still carries words the clause left behind and removing it would lose them. */
-  const why = paras(String(w.data.whyItMatters ?? ''));
-  if (why[0]) {
-    const sentences = why[0].split(/(?<=[.?!])\s/);
-    /* The subject may be the bare claim or the title with the claim after a colon, and
-       both forms print as the same headline over the same opening line. */
-    const claim = subject.startsWith(`${w.data.title}: `) ? subject.slice(String(w.data.title).length + 2) : subject;
-    if (claim === sentences[0].replace(/\s*\.$/, '')) {
-      const rest = sentences.slice(1).join(' ').trim();
-      if (rest) why[0] = rest; else why.shift();
+  if (i.edition) {
+    const free = i.free && (i.free.startsWith(SITE) ? here(i.free.slice(SITE.length)) : i.free);
+    lines.push('', '### The edition to get', '', `*${i.edition.title}*${i.edition.label ? `, ${i.edition.label}` : ''}.${i.edition.why ? ` ${i.edition.why}` : ''}`);
+    lines.push('', [
+      `**[Buy on Amazon](${amazonUrl(i.edition)})**`,
+      `**[Buy on Bookshop.org](${bookshopUrl(i.edition)})**`,
+      free && `[Read it free](${free})`,
+    ].filter(Boolean).join(' · '));
+  }
+
+  if (i.also.length) {
+    lines.push('', '### Two more for the same mood');
+    for (const o of i.also) {
+      lines.push('', `**[${o.title}](${here(`/books/${o.slug}/`)})**, ${o.author}${o.edition.label ? `, ${o.edition.label}` : ''}. ${o.edition.why ?? ''} [Amazon](${amazonUrl(o.edition)}) · [Bookshop.org](${bookshopUrl(o.edition)})`);
     }
   }
-  const by = ed?.translator ? `translated by ${ed.translator}` : ed?.editor ? `edited by ${ed.editor}` : '';
-  const buy = amazonUrl(ed?.isbn13, String(ed?.title ?? w.data.title), author);
 
-  const lines: string[] = [
-    MARK(w.slug),
-    '',
-    `## ${w.data.title}`,
-    `*${author}, ${w.data.yearDisplay ?? w.data.year}*`,
-    '',
-    ...why,
-    '',
-    '### How to read it',
-    '',
-    ...howToRead(w, 3),
-  ];
-
-  if (ed) {
-    lines.push('', '### The edition to get', '');
-    lines.push([ed.title ?? w.data.title, by, ed.publisher].filter(Boolean).join(', ') + '.');
-    if (ed.why) lines.push('', ed.why);
-    lines.push('', `[Find this edition](${buy})`);
+  if (i.passage) {
+    lines.push('', '### One passage', '', `> ${i.passage.text}`);
+    if (i.passage.credit) lines.push('', `*${i.passage.credit}*`);
   }
 
-  if (quote?.text) {
-    lines.push('', '### One passage', '', `> ${quote.text.replace(/\s*\n\s*/g, ' ').trim()}`);
-    const credit = [quote.location, quote.translator && `tr. ${quote.translator}`].filter(Boolean).join(', ');
-    if (credit) lines.push('', `*${credit}*`);
-  }
+  if (i.question) lines.push('', '### A question to sit with', '', i.question);
 
-  if (question) lines.push('', '### A question to sit with', '', question);
+  /* Amazon's required sentence, word for word but for the pronoun, in the email itself:
+     a disclosure on the site does not cover a link that never passes through it. */
+  lines.push('', '---', '', `The full guide is at [${i.title}](${guide}).`, '',
+    '*As an Amazon Associate we earn from qualifying purchases. Bookshop.org links also support this site. You pay the same either way.*');
 
-  const translated = !!ed?.translator || (w.data.otherEditions ?? []).some((o: any) => o.translator);
-  const others = translated ? 'the other translations' : 'the other editions';
-  lines.push('', '---', '', `The full guide, with ${others}, the themes and where to read it free, is at [${w.data.title}](${url}).`);
-
-  return { subject, body: lines.join('\n'), slug: w.slug };
-};
-
-/**
- * A hand-written emailSubject if the work carries one, else the first sentence of
- * whyItMatters, which is written to be the strongest claim the guide makes and is the one
- * line in the file that already works as a subject. Nothing is invented and nothing is
- * rephrased. If it runs long, or somehow does not name the book, the title carries it.
- */
-const subjectFor = (w: Work) => {
-  const title = String(w.data.title);
-  if (w.data.emailSubject) return String(w.data.emailSubject);
-  const sentences = (paras(String(w.data.whyItMatters ?? ''))[0] ?? '')
-    .split(/(?<=[.?!])\s/).map((x) => x.replace(/\s*\.$/, '').trim()).filter(Boolean);
-  const named = (t: string) => t.toLowerCase().includes(title.toLowerCase());
-  /* The opening claim first, then the same claim cut at its colon, then the sentence
-     after it. A guide whose every candidate runs long falls back to the title, which is
-     dull but never truncated: a subject line cut mid-clause looks like a broken send. */
-  const candidates = sentences.slice(0, 2).flatMap((x) => [x, x.split(/[:;]/)[0].trim()]);
-  for (const c of candidates) {
-    if (!c) continue;
-    const full = named(c) ? c : `${title}: ${c}`;
-    if (full.length <= 95) return full;
-  }
-  return `${title}, and why it still gets assigned`;
+  return { subject: i.subject, body: lines.join('\n'), slug: i.slug };
 };
 
 /* ---- Buttondown ---- */
@@ -449,7 +379,8 @@ const diagnose = async () => {
  * removes it again, so the state of the account afterwards is the state before it.
  */
 const verify = async () => {
-  const work = pick(await alreadySent(), 1)[0];
+  const before = await alreadySent();
+  const work = pick(before, 1)[0];
   const email = render(work);
   const publish = nextSend(new Date());
   console.log(`verifying with ${work.slug}; everything created here is deleted again`);
@@ -487,8 +418,33 @@ const verify = async () => {
   const still = await alreadySent();
   const next = pick(still, 1)[0];
   console.log(`  queue unaffected: ${still.length} works counted as sent, next is still ${next.slug}`);
-  if (still.length || next.slug !== work.slug) throw new Error('something survived the cleanup; check Buttondown for a stray email');
+  if (still.length !== before.length || next.slug !== work.slug) throw new Error('something survived the cleanup; check Buttondown for a stray email');
   console.log(`\nThursday will post a scheduled email for ${publish.toISOString()} and it will be accepted.`);
+};
+
+/*
+ * Sunday's question: did yesterday's email leave, and how many hand-picked weeks remain.
+ *
+ * The Thursday job going green only proves Buttondown accepted a scheduled email. This is
+ * the half nobody was watching. It answers through GITHUB_OUTPUT and the workflow opens the
+ * issue, so the script needs no GitHub access.
+ */
+const check = async () => {
+  const now = Date.now();
+  let went: string | undefined;
+  for (let page = 1; page <= 20 && !went; page++) {
+    const r = await api(`/emails?page=${page}`);
+    went = (r.results ?? []).find((e: any) => {
+      const age = now - Date.parse(e.publish_date ?? '');
+      return ['sent', 'partially_sent'].includes(String(e.status)) && age > 0 && age < 6 * 864e5 && new RegExp(MARK_RE.source).test(String(e.body ?? ''));
+    })?.publish_date;
+    if (!r.next) break;
+  }
+  const sent = new Set(await alreadySent());
+  const left = schedule.curated.filter((e) => !sent.has(e.work)).length;
+  console.log(went ? `The weekly email went out at ${went}.` : 'No weekly email has gone out in the last six days.');
+  console.log(`${left} hand-picked weeks left in content/newsletter.yaml.`);
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `missed=${went ? 'no' : 'yes'}\nleft=${left}\n`);
 };
 
 /*
@@ -554,6 +510,7 @@ const main = async () => {
   if (flag('configure')) return configure();
   if (flag('diagnose')) return diagnose();
   if (flag('verify')) return verify();
+  if (flag('check')) return check();
   if (flag('nudge')) return nudge();
   if (flag('preview')) return preview(only);
 

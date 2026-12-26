@@ -215,6 +215,9 @@ const langCode: Record<string, string> = { greek: 'grc', latin: 'la', hebrew: 'h
             <section class="prose work__body">
               <Content />
             </section>
+            {/* Where the guide ends and the reference matter begins. It used to sit under
+                "Read next", past the point where most readers have already left. */}
+            <Signup from="book" heading="A guide like this, every Saturday" />
             {d.highlights.length > 0 && (
               <section class="highlights" id="passages">
                 <h2 class="work__h">Highlights</h2>
@@ -305,7 +308,6 @@ const langCode: Record<string, string> = { greek: 'grc', latin: 'la', hebrew: 'h
         </div>
       </section>
     )}
-    {hasGuideHere && <div class="wrap"><Signup from="book" /></div>}
   </article>
 </Base>
 <style>

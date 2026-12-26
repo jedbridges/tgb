@@ -195,16 +195,30 @@ async function ga4Property(token: string): Promise<string> {
 
 interface GaReport { rows?: { dimensionValues: { value: string }[]; metricValues: { value: string }[] }[] }
 
-async function clicksBy(token: string, property: string, dimension: string, from: Date, to: Date) {
+async function clicksBy(token: string, property: string, dimension: string, from: Date, to: Date, event = 'affiliate_click') {
   const r = await call<GaReport>(token, `${GA_DATA}/properties/${property}:runReport`, {
     dateRanges: [{ startDate: ymd(from), endDate: ymd(to) }],
     dimensions: [{ name: dimension }],
     metrics: [{ name: 'eventCount' }],
-    dimensionFilter: { filter: { fieldName: 'eventName', stringFilter: { value: 'affiliate_click' } } },
+    dimensionFilter: { filter: { fieldName: 'eventName', stringFilter: { value: event } } },
     orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }],
     limit: 50,
   });
   return (r.rows ?? []).map((row) => ({ key: row.dimensionValues[0].value, clicks: Number(row.metricValues[0].value) }));
+}
+
+/** How many readers are on the list, if this machine holds the Buttondown key. A count and nothing else. */
+async function subscribers(): Promise<string[]> {
+  const key = process.env.BUTTONDOWN_API_KEY ??
+    (existsSync('.env') ? readFileSync('.env', 'utf8').match(/^BUTTONDOWN_API_KEY=(.+)$/m)?.[1].trim() : undefined);
+  if (!key) return ['  on the list:  set BUTTONDOWN_API_KEY in .env to see this'];
+  try {
+    const res = await fetch('https://api.buttondown.com/v1/subscribers?type=regular', { headers: { Authorization: `Token ${key}` } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return [`  on the list:  ${((await res.json()) as { count: number }).count}`];
+  } catch (err) {
+    return [`  on the list:  not read (${(err as Error).message})`];
+  }
 }
 
 /** Placement and retailer are event parameters; GA4 only reports them once they are
@@ -305,10 +319,11 @@ try {
 let clickTotal: number | null = null;
 try {
   const property = await ga4Property(token);
-  const [byPage, placement, retailer] = await Promise.all([
+  const [byPage, placement, retailer, signups] = await Promise.all([
     clicksBy(token, property, 'pagePath', start, end),
     clicksByParam(token, property, 'placement', start, end),
     clicksByParam(token, property, 'retailer', start, end),
+    clicksBy(token, property, 'pagePath', start, end, 'newsletter_signup'),
   ]);
   clickTotal = byPage.reduce((n, r) => n + r.clicks, 0);
   out.push(
@@ -324,8 +339,13 @@ try {
     retailer
       ? '  by retailer:  ' + (retailer.map((r) => `${r.key} ${r.clicks}`).join(', ') || 'none yet')
       : '  by retailer:  register "retailer" as a custom dimension in GA4 to see this',
+    '',
+    'Newsletter signups (GA4 newsletter_signup, forms sent, before confirmation)',
+    `  total         ${signups.reduce((n, r) => n + r.clicks, 0)}`,
+    ...signups.slice(0, 10).map((r) => `    ${String(r.clicks).padStart(4)}  ${r.key}`),
+    ...(await subscribers()),
   );
-  Object.assign(detail, { ga4Property: property, clicks: { total: clickTotal, byPage, placement, retailer } });
+  Object.assign(detail, { ga4Property: property, clicks: { total: clickTotal, byPage, placement, retailer }, signups });
 } catch (err) {
   out.push('', `GA4: ${(err as Error).message}`);
 }

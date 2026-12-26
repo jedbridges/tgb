@@ -1,0 +1,63 @@
+---
+/*
+ * What subscribing gets you: the form, then a whole issue. The issue is built by the same
+ * code as the Thursday email (src/lib/issue.ts), so this page cannot promise something the
+ * inbox does not deliver. The sample is fixed rather than "this week's", because the site
+ * only rebuilds when something ships and a stale "this week" is worse than none.
+ */
+import Base from '~/layouts/Base.astro';
+import Signup from '~/components/Signup.astro';
+import Disclosure from '~/components/Disclosure.astro';
+import { amazonUrl, bookshopUrl } from '~/lib/affiliates';
+import { buildIssue, readSchedule, readWork } from '~/lib/issue';
+import { url } from '~/lib/url';
+
+const SAMPLE = 'epictetus-enchiridion';
+const site = (Astro.site?.toString() ?? '').replace(/\/$/, '');
+const issue = buildIssue(readWork(SAMPLE), readSchedule().curated.find((e) => e.work === SAMPLE), site);
+const e = issue.edition;
+const book = (slug: string) => url(`/books/${slug}/`);
+---
+<Base title="The Weekly Email" description="One great book every Saturday: why it matters, how to start it, which edition to get, and two more for the same mood. Read a whole issue before you subscribe.">
+  <article class="wrap page page-open" data-pagefind-body data-pagefind-filter="type:Page">
+    <h1 class="italic" data-pagefind-meta="title">One great book, every Saturday</h1>
+    <span class="visually-hidden" data-pagefind-meta="type:Page"></span>
+    <Signup from="newsletter" heading="Get the next one" sample={false} />
+    <section class="issue" aria-labelledby="issue-h" data-pagefind-ignore>
+     <div class="prose">
+      <p class="issue__label ui">A whole issue, as it arrives</p>
+      <h2 id="issue-h">{issue.subject}</h2>
+      <p><strong><a href={book(issue.slug)}>{issue.title}</a></strong>, {issue.author}, {issue.year}</p>
+      <p>{issue.why}</p>
+      {issue.tip && <><h3>How to read it</h3><p>{issue.tip}</p></>}
+      {e && <>
+        <h3>The edition to get</h3>
+        <p><em>{e.title}</em>{e.label && `, ${e.label}`}. {e.why}</p>
+      </>}
+     </div>
+      {/* Outside the prose, whose link rules would underline the buttons. */}
+      {e && <p class="issue__buy ui">
+          <a class="btn btn--accent" href={amazonUrl(e)} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={issue.slug} data-placement="newsletter-sample">Buy on Amazon<span class="visually-hidden">: {issue.title}, opens in a new tab</span></a>
+          <a class="btn" href={bookshopUrl(e)} target="_blank" rel="sponsored noopener" data-affiliate="bookshop" data-work={issue.slug} data-placement="newsletter-sample">Bookshop.org<span class="visually-hidden">: {issue.title}, opens in a new tab</span></a>
+          {issue.free && <a href={issue.free}>Read it free</a>}
+      </p>}
+     <div class="prose">
+      <h3>Two more for the same mood</h3>
+      <ul>
+        {issue.also.map((o) => <li><a href={book(o.slug)}>{o.title}</a>, {o.author}{o.edition.label && `, ${o.edition.label}`}. {o.edition.why} <a href={amazonUrl(o.edition)} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={o.slug} data-placement="newsletter-sample">Amazon<span class="visually-hidden">: {o.title}, opens in a new tab</span></a> · <a href={bookshopUrl(o.edition)} target="_blank" rel="sponsored noopener" data-affiliate="bookshop" data-work={o.slug} data-placement="newsletter-sample">Bookshop.org<span class="visually-hidden">: {o.title}, opens in a new tab</span></a></li>)}
+      </ul>
+      {issue.passage && <><h3>One passage</h3><blockquote><p>{issue.passage.text}</p><footer class="ui">{issue.passage.credit}</footer></blockquote></>}
+      {issue.question && <><h3>A question to sit with</h3><p class="issue__q">{issue.question}</p></>}
+     </div>
+      <Disclosure />
+    </section>
+  </article>
+</Base>
+<style>
+  .page { padding-block: var(--s4) var(--s3); }
+  .page h1 { font-size: var(--step-4); margin-bottom: var(--s3); }
+  .issue { margin-top: var(--s4); padding-top: var(--s3); border-top: var(--rule-section); }
+  .issue .issue__label { color: var(--ink-mute); font-size: var(--step--1); }
+  .issue p.issue__q { font-size: inherit; line-height: inherit; }
+  .issue .issue__buy { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s0) var(--s1); margin-block: var(--s1) var(--s3); }
+</style>

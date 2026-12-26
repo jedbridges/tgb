@@ -1,12 +1,18 @@
 # The running order for the weekly email.
 #
-# The first twelve weeks are chosen by hand, because they decide whether the list
-# survives: they open on the most approachable famous book rather than the most
-# important one, keep a short easy read at week four as a breather, and hold Moby-Dick
-# and the Republic back until the habit is formed. After the curated run ends the
-# rotation takes over and picks from the rest of the catalogue on its own.
+# Each entry is one Saturday, in order. The job sends the first one that has not gone out,
+# so a missed week delays the queue by a week and loses nothing. When the queue runs dry a
+# rotation picks from the rest of the catalogue, with plainer subject lines and companions
+# chosen by shared themes, so keep it at least eight weeks deep: the Sunday check opens an
+# issue when it drops below that.
 #
-# Every slug here is checked by validate-content, so a typo fails the build rather than
+#   work:     the book of the week
+#   subject:  at most 95 characters, the guide's own claim, trimmed rather than rewritten
+#   also:     two more books for the same mood, each with a recommended ISBN
+#   why:      how many sentences of "why it matters" to run, when the usual cut reads badly
+#   tip, passage, question: which one to use from the guide, counted from 1 (default 1)
+#
+# Everything here is checked by validate-content, so a typo fails the build rather than
 # the Thursday job.
 
 send:
@@ -20,18 +26,73 @@ send:
   draftLeadDays: 2
 
 curated:
-  - mary-shelley-frankenstein
-  - marcus-aurelius-meditations
-  - homer-iliad
-  - fitzgerald-great-gatsby
-  - machiavelli-prince
-  - dostoevsky-crime-and-punishment
-  - sophocles-antigone
-  - augustine-confessions
-  - shakespeare-hamlet
-  - melville-moby-dick
-  - plato-republic
-  - descartes-meditations
+  # October to December 2026, all sent.
+  - work: mary-shelley-frankenstein
+  - work: marcus-aurelius-meditations
+  - work: homer-iliad
+  - work: fitzgerald-great-gatsby
+  - work: machiavelli-prince
+  - work: dostoevsky-crime-and-punishment
+  - work: sophocles-antigone
+  - work: augustine-confessions
+  - work: shakespeare-hamlet
+  - work: melville-moby-dick
+  - work: plato-republic
+  - work: descartes-meditations
+  # 2027. The dates are where each lands if no week is missed.
+  # Jan 2
+  - work: epictetus-enchiridion
+    subject: "Thirty pages have outlasted almost everything written around them"
+    also: [marcus-aurelius-meditations, thoreau-walden]
+  # Jan 9
+  - work: thoreau-walden
+    subject: "Most people work far more than they need to"
+    also: [emerson-essays, montaigne-essays]
+  # Jan 16
+  - work: homer-odyssey
+    subject: "Getting home, and finding that home has moved on without you"
+    also: [homer-iliad, virgil-aeneid]
+  # Jan 23
+  - work: epic-of-gilgamesh
+    subject: "The oldest surviving work of literature is about knowing you will die"
+    also: [beowulf, ovid-metamorphoses]
+    why: 4
+  # Jan 30
+  - work: voltaire-candide
+    subject: "Candide is the most effective satire ever written"
+    also: [swift-gullivers-travels, cervantes-don-quixote]
+  # Feb 6, Black History Month
+  - work: du-bois-souls-of-black-folk
+    subject: "What it does to a person to be looked at as a problem"
+    also: [ellison-invisible-man, hansberry-a-raisin-in-the-sun]
+  # Feb 13, the day before Valentine's
+  - work: shakespeare-sonnets
+    subject: "The finest short poems in English, and the strangest famous book in the language"
+    also: [sappho-poems, austen-pride-and-prejudice]
+  # Feb 20
+  - work: plato-apology
+    subject: "A democracy tried a man for asking questions, and killed him by a vote"
+    also: [plato-republic, mill-on-liberty]
+  # Feb 27
+  - work: cervantes-don-quixote
+    subject: "Most arguments about what the novel can do start here"
+    also: [swift-gullivers-travels, voltaire-candide]
+  # Mar 6, Women's History Month
+  - work: woolf-a-room-of-ones-own
+    subject: "Five hundred a year and a lock on the door"
+    also: [woolf-to-the-lighthouse, austen-pride-and-prejudice]
+  # Mar 13, two days before the Ides
+  - work: shakespeare-julius-caesar
+    subject: "How a public killing done for principle becomes a civil war"
+    also: [plutarch-lives, machiavelli-prince]
+  # Mar 20
+  - work: sophocles-oedipus-the-king
+    subject: "The most efficient plot ever constructed"
+    also: [aristotle-poetics, shakespeare-king-lear]
+  # Mar 27, Easter weekend, when the poem is set
+  - work: dante-inferno
+    subject: "Every punishment is the sin itself, seen clearly"
+    also: [virgil-aeneid, augustine-confessions]
 
 rotation:
   # A list that runs three Greeks together reads like a syllabus. Holding era and region

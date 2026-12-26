@@ -49,16 +49,16 @@ highlights:
   - text: "The long opening chapter, Economy, itemises the cost of the house and of his food and argues that most people work far more than they need to, spending their lives on what he calls the necessaries and then on luxuries that only hinder them."
     location: "Economy"
     note: "Paraphrase of the book's opening argument, the experiment justified in the language of accounts."
-  - text: "Thoreau went to the woods because he wished to live deliberately, to front only the essential facts of life, and see if he could not learn what it had to teach, and not, when he came to die, discover that he had not lived."
+  - text: "I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach, and not, when I came to die, discover that I had not lived."
     location: "Where I Lived, and What I Lived For"
-    note: "Close paraphrase of the book's most quoted statement of purpose."
+    note: "The book's most quoted statement of purpose."
   - text: "The chapters describe reading, sounds, solitude, visitors, the bean-field, the village, the ponds, winter animals and the thaw of spring, the two years compressed into the cycle of a single year that ends in the ice breaking up."
     location: "The book's structure from summer through winter to spring"
     note: "Paraphrase of the book's shape, a natural cycle rather than a diary."
 related: [thoreau-civil-disobedience, thoreau-walking, emerson-essays, defoe-robinson-crusoe, rousseau-discourse-on-inequality, whitman-leaves-of-grass]
 keywords: [Walden Pond, Concord, Economy, simplicity, living deliberately, Emerson, Transcendentalism, bean-field]
 status: draft
-updated: 2026-09-25
+updated: 2026-12-26
 ---
 ## Overview
 
