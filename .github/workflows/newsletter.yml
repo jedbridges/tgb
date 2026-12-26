@@ -10,17 +10,23 @@ on:
     # 15:00 UTC Thursday. GitHub's cron is UTC and can run late, which costs nothing here:
     # the send time lives in the scheduled publish_date, not in when this job happens to run.
     - cron: '0 15 * * 4'
+    # Sunday, the day after the send: did it go out, and is the queue still deep enough.
+    - cron: '0 16 * * 0'
   workflow_dispatch:
     inputs:
       mode:
         description: 'What to do'
         type: choice
         default: dry-run
-        options: [dry-run, diagnose, verify, preview, configure, nudge, schedule]
+        options: [dry-run, check, diagnose, verify, preview, configure, nudge, schedule]
       work:
         description: 'A specific work slug, instead of the next in the queue'
         type: string
         required: false
+
+permissions:
+  contents: read
+  issues: write  # the Sunday check opens one when something needs doing
 
 jobs:
   newsletter:
@@ -30,12 +36,33 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22', cache: npm }
       - run: npm ci
-      - name: Build and schedule the email
+      - name: Build and schedule the email, or check on the last one
+        id: run
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           AMAZON_ASSOCIATE_TAG: ${{ secrets.AMAZON_ASSOCIATE_TAG }}
+          BOOKSHOP_AFFILIATE_ID: ${{ secrets.BOOKSHOP_AFFILIATE_ID }}
           SITE_URL: ${{ secrets.SITE_URL }}
-          # The cron passes no inputs, so the scheduled run is always a real send.
-          MODE: ${{ inputs.mode || 'schedule' }}
+          # A cron passes no inputs: Sunday's is the check, Thursday's is always a real send.
+          MODE: ${{ inputs.mode || (github.event.schedule == '0 16 * * 0' && 'check' || 'schedule') }}
           WORK: ${{ inputs.work }}
         run: npx tsx scripts/newsletter.ts "--$MODE" ${WORK:+--work "$WORK"}
+      - name: Open an issue if the email did not go out or the queue is short
+        if: steps.run.outputs.left != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MISSED: ${{ steps.run.outputs.missed }}
+          LEFT: ${{ steps.run.outputs.left }}
+        run: |
+          open() {
+            if gh issue list --state open --limit 200 --json title --jq '.[].title' | grep -qxF "$1"; then echo "already open: $1"; return; fi
+            gh issue create --title "$1" --label "$2" --body "$3"
+          }
+          if [ "$LEFT" -lt 8 ]; then
+            open "Queue more books for the weekly email" "growth,ready" "content/newsletter.yaml is under eight hand-picked weeks. Add at least eight more under curated: well-known books that suit the season, each with a subject taken from the guide and two companions that have a recommended ISBN. Read each one with npm run newsletter -- --dry-run --work SLUG before opening the PR. Done when the queue holds twelve or more weeks and validate:content passes."
+          fi
+          if [ "$MISSED" = yes ]; then
+            open "The weekly email did not go out" "bug" "The Sunday check found no weekly email sent in the last six days. Look at the last Thursday run of the Newsletter workflow. The queue is not lost: the next Thursday run sends the same book."
+            exit 1
+          fi

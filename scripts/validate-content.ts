@@ -136,9 +136,15 @@ for (const [slug, { body }] of works) {
    would fail the Thursday job with nobody watching, so it is checked with everything else. */
 if (existsSync('content/newsletter.yaml')) {
   const n = parse(readFileSync('content/newsletter.yaml', 'utf8')) as any;
-  const curated: string[] = n?.curated ?? [];
+  const curated: { work: string; subject?: string; also?: string[] }[] = n?.curated ?? [];
   const seen = new Set<string>();
-  for (const slug of curated) {
+  for (const { work: slug, subject, also } of curated) {
+    if (subject && subject.length > 95) err(`newsletter: subject for ${slug} is ${subject.length} characters, over 95`);
+    if (also && (also.length !== 2 || new Set([slug, ...also]).size !== 3)) err(`newsletter: ${slug} needs two different companions, neither of them itself`);
+    for (const o of also ?? []) {
+      if (!works.has(o)) err(`newsletter: ${slug} is paired with ${o}, which has no work file`);
+      else if (!works.get(o)!.data.recommendedEdition?.isbn13) err(`newsletter: ${slug} is paired with ${o}, which has no recommended ISBN to link`);
+    }
     if (!works.has(slug)) err(`newsletter: curated slug ${slug} has no work file`);
     else if (n?.rotation?.requireRecommendedIsbn !== false && !works.get(slug)!.data.recommendedEdition?.isbn13)
       warn(`newsletter: curated ${slug} has no recommended ISBN, so its email carries no direct buy link`);

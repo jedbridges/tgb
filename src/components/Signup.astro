@@ -11,14 +11,15 @@
  * used to land on was Buttondown's, which looks like the signup failed.
  */
 import { NEWSLETTER_USER } from '~/lib/newsletter';
-interface Props { from: string }
-const { from } = Astro.props;
+import { url } from '~/lib/url';
+interface Props { from: string; heading?: string; /** Off on the page that is itself the sample. */ sample?: boolean }
+const { from, heading = 'One great book a week', sample = true } = Astro.props;
 ---
 {NEWSLETTER_USER && (
   <aside class="signup" aria-labelledby={`signup-h-${from}`} data-pagefind-ignore>
     <div class="signup__text">
-      <h2 class="signup__h" id={`signup-h-${from}`}>One great book a week</h2>
-      <p class="signup__p">Why it matters, how to read it, and which translation to get. One email, every Saturday. Unsubscribe in one click.</p>
+      <h2 class="signup__h" id={`signup-h-${from}`}>{heading}</h2>
+      <p class="signup__p">Why it matters, how to read it, and which translation to get. One email, every Saturday. Unsubscribe in one click.{sample && <> <a href={url('/newsletter/')}>See a sample</a>.</>}</p>
     </div>
     <form class="signup__form" action={`https://buttondown.com/api/emails/embed-subscribe/${NEWSLETTER_USER}`} method="post" target="_blank" data-signup={from}>
       <label class="visually-hidden" for={`signup-email-${from}`}>Email address</label>

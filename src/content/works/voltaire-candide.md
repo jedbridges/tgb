@@ -58,9 +58,10 @@ highlights:
   - text: "In this country it is thought well to kill an admiral from time to time, to encourage the others."
     location: "Chapter 23"
     note: "Paraphrase of the explanation Candide is given in Portsmouth after watching an admiral shot on his own quarterdeck, a reference to the execution of Admiral Byng in 1757."
-  - text: "That is well said, replied Candide, but we must cultivate our garden."
+  - text: "All that is very well, answered Candide, but let us cultivate our garden."
     location: "Chapter 30, closing lines"
-    note: "Paraphrase of the last exchange, in which Pangloss demonstrates that all their misfortunes were necessary to this happy outcome and Candide declines to argue."
+    translator: "Modern Library, 1918"
+    note: "The last exchange, in which Pangloss demonstrates that all their misfortunes were necessary to this happy outcome and Candide declines to argue."
 related: [leibniz-monadology, rousseau-emile, erasmus-praise-of-folly, more-utopia]
 keywords: [Pangloss, Cunégonde, Martin, Cacambo, Eldorado, Lisbon earthquake, Leibniz, best of all possible worlds, cultivate our garden]
 status: draft
