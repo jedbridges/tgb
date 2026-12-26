@@ -1,0 +1,469 @@
+name: Saint Mary's Integral Program
+shortName: Saint Mary's Integral
+aliases: ["Integral Program", "Saint Mary's College Integral", "Saint Mary's College of California Integral Program", "St. Mary's Integral"]
+kind: college
+institution: Saint Mary's College of California
+url: https://www.stmarys-ca.edu/academics/liberal-arts/integral-program/integral-program-curriculum
+partial: true
+description: >-
+  The Integral Program is the Great Books program of Saint Mary's College of California. Its published
+  Seminar Reading List sets out a seminar for each of four years, first-year through senior, with a fall
+  and a spring semester in each. The readings run in order from the Greco-Roman, ancient Mediterranean and
+  Christian traditions toward modern authors.
+
+  The list below follows the program's published Seminar Reading List for 2022-23, the version linked from
+  the program's curriculum page, with the fall readings first and the spring readings second in each year.
+  Selections from a work are given in the note. A few works on the program's list are not yet on this site
+  and are left out, so this page is not the full list; they are named in the source note.
+sourceNote: "Integral Program Seminar Reading List 2022-23, https://www.stmarys-ca.edu/sites/default/files/2023-01/2022-23%20Seminar%20Reading%20List%20%281%29.pdf, linked from the curriculum page https://www.stmarys-ca.edu/academics/liberal-arts/integral-program/integral-program-curriculum; checked 2026-12-26. Not listed because not yet on this site: Hesiod, Theogony (first-year); I Kings and the Letter of James, and Averroes, On Faith and Reason (sophomore); Leibniz, Vindication of God's Justice, and Blake, Songs of Innocence and Experience (junior); Melville, Benito Cereno, Freud, The Wolfman, Woolf, Mrs. Dalloway, Wallace Stevens, Harmonium, Camus, The Stranger, Heidegger, The Question Concerning Technology, Baldwin, The Fire Next Time, Waley, Noh Plays of Japan, and Soyinka, Death and the King's Horseman (senior)."
+segmentLabel: Year
+order: 10
+segments:
+  - id: freshman
+    label: Freshman
+    sublabel: First-year Seminar
+    order: 1
+    items:
+      - work: homer-iliad
+        title: "The Iliad"
+        author: "Homer"
+        note: "Fall: Books I-XXIV"
+      - work: sappho-poems
+        title: "Poems"
+        author: "Sappho"
+        note: "Fall: selected poems"
+      - work: homer-odyssey
+        title: "The Odyssey"
+        author: "Homer"
+        note: "Fall: Books I-XXIV"
+      - work: aeschylus-agamemnon
+        title: "Agamemnon"
+        author: "Aeschylus"
+        note: "Fall"
+      - work: aeschylus-libation-bearers
+        title: "Libation Bearers"
+        author: "Aeschylus"
+        note: "Fall"
+      - work: aeschylus-eumenides
+        title: "Eumenides"
+        author: "Aeschylus"
+        note: "Fall"
+      - work: plato-meno
+        title: "Meno"
+        author: "Plato"
+        note: "Fall"
+      - work: herodotus-histories
+        title: "Histories"
+        author: "Herodotus"
+        note: "Fall: Books I, VII, VIII-IX in part"
+      - work: aristophanes-clouds
+        title: "Clouds"
+        author: "Aristophanes"
+        note: "Fall"
+      - work: plato-apology
+        title: "Apology"
+        author: "Plato"
+        note: "Fall"
+      - work: plato-crito
+        title: "Crito"
+        author: "Plato"
+        note: "Fall"
+      - work: plato-phaedo
+        title: "Phaedo"
+        author: "Plato"
+        note: "Fall"
+      - work: plato-republic
+        title: "Republic"
+        author: "Plato"
+        note: "Fall: Books I-X"
+      - work: aristophanes-lysistrata
+        title: "Lysistrata"
+        author: "Aristophanes"
+        note: "Fall, final seminar"
+      - work: plato-symposium
+        title: "Symposium"
+        author: "Plato"
+        note: "Spring"
+      - work: plato-gorgias
+        title: "Gorgias"
+        author: "Plato"
+        note: "Spring"
+      - work: thucydides-peloponnesian-war
+        title: "Peloponnesian War"
+        author: "Thucydides"
+        note: "Spring: selections from Books I-VII"
+      - work: aristotle-nicomachean-ethics
+        title: "Nicomachean Ethics"
+        author: "Aristotle"
+        note: "Spring: selections from Books I-X"
+      - work: aristotle-politics
+        title: "Politics"
+        author: "Aristotle"
+        note: "Spring: selections from Books I, III, IV, VII"
+      - work: sophocles-oedipus-the-king
+        title: "Oedipus the King"
+        author: "Sophocles"
+        note: "Spring"
+      - work: sophocles-oedipus-at-colonus
+        title: "Oedipus at Colonus"
+        author: "Sophocles"
+        note: "Spring"
+      - work: sophocles-antigone
+        title: "Antigone"
+        author: "Sophocles"
+        note: "Spring"
+      - work: aristotle-poetics
+        title: "Poetics"
+        author: "Aristotle"
+        note: "Spring"
+      - work: euripides-hippolytus
+        title: "Hippolytus"
+        author: "Euripides"
+        note: "Spring"
+      - work: euripides-medea
+        title: "Medea"
+        author: "Euripides"
+        note: "Spring"
+      - work: aristotle-metaphysics
+        title: "Metaphysics"
+        author: "Aristotle"
+        note: "Spring: selections from Books I, II, IV, VII, IX, XII"
+      - work: euripides-bacchae
+        title: "Bacchae"
+        author: "Euripides"
+        note: "Spring"
+      - work: plato-phaedrus
+        title: "Phaedrus"
+        author: "Plato"
+        note: "Spring: 227a to 257a"
+      - work: epic-of-gilgamesh
+        title: "Epic of Gilgamesh"
+        author: "Anonymous"
+        note: "Fall: intramural seminar"
+      - work: aristophanes-birds
+        title: "Birds"
+        author: "Aristophanes"
+        note: "Spring: intramural seminar"
+  - id: sophomore
+    label: Sophomore
+    sublabel: Second-year Seminar
+    order: 2
+    items:
+      - work: plutarch-lives
+        title: "Lives"
+        author: "Plutarch"
+        note: "Fall: Alexander, Caesar, Antony"
+      - work: bible-genesis
+        title: "Genesis"
+        author: "Bible"
+        note: "Fall"
+      - work: bible-exodus
+        title: "Exodus"
+        author: "Bible"
+        note: "Fall: Chapters 1-25, 32-34"
+      - work: bible-leviticus
+        title: "Leviticus"
+        author: "Bible"
+        note: "Fall: Chapters 1, 16-17"
+      - work: bible-deuteronomy
+        title: "Deuteronomy"
+        author: "Bible"
+        note: "Fall: Chapters 4-6, 14-15, 29-34"
+      - work: bible-samuel
+        title: "I-II Samuel"
+        author: "Bible"
+        note: "Fall"
+      - work: bible-job
+        title: "Job"
+        author: "Bible"
+        note: "Fall"
+      - work: bible-jonah
+        title: "Jonah"
+        author: "Bible"
+        note: "Fall"
+      - work: bible-isaiah
+        title: "Isaiah"
+        author: "Bible"
+        note: "Fall: selections"
+      - work: lucretius-on-the-nature-of-things
+        title: "On the Nature of Things"
+        author: "Lucretius"
+        note: "Fall: Books I-VI"
+      - work: virgil-aeneid
+        title: "Aeneid"
+        author: "Virgil"
+        note: "Fall: Books I-XII"
+      - work: tacitus-annals
+        title: "Annals"
+        author: "Tacitus"
+        note: "Fall: Books I-VI"
+      - work: epictetus-discourses
+        title: "Discourses"
+        author: "Epictetus"
+        note: "Fall: selections"
+      - work: epictetus-enchiridion
+        title: "Handbook"
+        author: "Epictetus"
+        note: "Fall: sections 1-27"
+      - work: bible-gospel-of-luke
+        title: "Luke"
+        author: "Bible"
+        note: "Fall"
+      - work: bible-psalms
+        title: "Psalms"
+        author: "Bible"
+        note: "Fall: read with Luke"
+      - work: bible-gospel-of-john
+        title: "John"
+        author: "Bible"
+        note: "Fall"
+      - work: bible-romans
+        title: "Romans"
+        author: "Bible"
+        note: "Fall"
+      - work: bible-1-corinthians
+        title: "I Corinthians"
+        author: "Bible"
+        note: "Fall"
+      - work: plotinus-enneads
+        title: "Enneads"
+        author: "Plotinus"
+        note: "Fall: selections"
+      - work: augustine-confessions
+        title: "Confessions"
+        author: "Augustine"
+        note: "Fall: Books I-XIII"
+      - work: anselm-proslogion
+        title: "Proslogium"
+        author: "Anselm"
+        note: "Fall: with Gaunilon's objection and Anselm's reply"
+      - work: quran
+        title: "Qur'an"
+        author: "Anonymous"
+        note: "Fall: selected Suras"
+      - work: aquinas-on-being-and-essence
+        title: "De ente et essentia"
+        author: "Thomas Aquinas"
+        note: "Spring"
+      - work: aquinas-summa-theologica
+        title: "Summa theologiae"
+        author: "Thomas Aquinas"
+        note: "Spring: selections from the First Part"
+      - work: dante-divine-comedy
+        title: "Divine Comedy"
+        author: "Dante"
+        note: "Spring: Inferno, Purgatorio, Paradiso"
+      - work: chaucer-canterbury-tales
+        title: "Canterbury Tales"
+        author: "Chaucer"
+        note: "Spring: General Prologue and selected tales"
+      - work: machiavelli-prince
+        title: "The Prince"
+        author: "Machiavelli"
+        note: "Spring"
+      - work: rabelais-gargantua-and-pantagruel
+        title: "Gargantua"
+        author: "Rabelais"
+        note: "Spring"
+      - work: calvin-institutes-of-the-christian-religion
+        title: "Institutes"
+        author: "Calvin"
+        note: "Spring: selections"
+      - work: shakespeare-henry-iv-part-1
+        title: "Henry IV, Part 1"
+        author: "Shakespeare"
+        note: "Spring"
+      - work: shakespeare-as-you-like-it
+        title: "As You Like It"
+        author: "Shakespeare"
+        note: "Spring"
+      - work: shakespeare-hamlet
+        title: "Hamlet"
+        author: "Shakespeare"
+        note: "Spring"
+      - work: shakespeare-king-lear
+        title: "King Lear"
+        author: "Shakespeare"
+        note: "Spring"
+      - work: shakespeare-antony-and-cleopatra
+        title: "Antony and Cleopatra"
+        author: "Shakespeare"
+        note: "Spring"
+      - work: shakespeare-tempest
+        title: "The Tempest"
+        author: "Shakespeare"
+        note: "Spring, final seminar"
+  - id: junior
+    label: Junior
+    sublabel: Third-year Seminar
+    order: 3
+    items:
+      - work: cervantes-don-quixote
+        title: "Don Quixote"
+        author: "Cervantes"
+        note: "Fall: Books I-II"
+      - work: montaigne-essays
+        title: "Apology for Raymond Sebond"
+        author: "Montaigne"
+        note: "Fall"
+      - work: calderon-life-is-a-dream
+        title: "Life Is a Dream"
+        author: "Calderon de la Barca"
+        note: "Fall"
+      - work: descartes-meditations
+        title: "Meditations"
+        author: "Descartes"
+        note: "Fall"
+      - work: hobbes-leviathan
+        title: "Leviathan"
+        author: "Hobbes"
+        note: "Fall: Parts 1 and 2 in part"
+      - work: pascal-pensees
+        title: "Pensees"
+        author: "Pascal"
+        note: "Fall: selections, Penguin edition"
+      - work: milton-paradise-lost
+        title: "Paradise Lost"
+        author: "Milton"
+        note: "Fall: Books I-XII"
+      - work: racine-phaedra
+        title: "Phedre"
+        author: "Racine"
+        note: "Fall"
+      - work: locke-second-treatise-of-government
+        title: "Second Treatise of Civil Government"
+        author: "Locke"
+        note: "Fall: Chapters I-XIX"
+      - work: leibniz-monadology
+        title: "Monadology"
+        author: "Leibniz"
+        note: "Fall"
+      - work: locke-essay-concerning-human-understanding
+        title: "Essay Concerning Human Understanding"
+        author: "Locke"
+        note: "Fall: selections"
+      - work: berkeley-three-dialogues
+        title: "Three Dialogues"
+        author: "Berkeley"
+        note: "Fall"
+      - work: swift-gullivers-travels
+        title: "Gulliver's Travels"
+        author: "Swift"
+        note: "Fall: Books I-IV"
+      - work: fielding-tom-jones
+        title: "Tom Jones"
+        author: "Fielding"
+        note: "Spring: Books 1-18"
+      - work: hume-enquiry-concerning-human-understanding
+        title: "Enquiry Concerning Human Understanding"
+        author: "Hume"
+        note: "Spring: Sections I-XII"
+      - work: rousseau-discourse-on-inequality
+        title: "Discourse on Inequality"
+        author: "Rousseau"
+        note: "Spring"
+      - work: kant-critique-of-pure-reason
+        title: "Critique of Pure Reason"
+        author: "Kant"
+        note: "Spring: selections"
+      - work: diderot-rameaus-nephew
+        title: "Rameau's Nephew"
+        author: "Diderot"
+        note: "Spring"
+      - work: austen-emma
+        title: "Emma"
+        author: "Austen"
+        note: "Spring"
+      - work: smith-wealth-of-nations
+        title: "Wealth of Nations"
+        author: "Smith"
+        note: "Spring: selections from Books One to Three"
+      - work: federalist-papers
+        title: "The Federalist"
+        author: "Hamilton, Madison, Jay"
+        note: "Spring: selected papers"
+      - work: declaration-of-independence
+        title: "Declaration of Independence"
+        author: "Jefferson"
+        note: "Spring: read with The Federalist"
+      - work: us-constitution
+        title: "U.S. Constitution"
+        author: "Anonymous"
+        note: "Spring: read with The Federalist"
+      - work: tocqueville-democracy-in-america
+        title: "Democracy in America"
+        author: "Tocqueville"
+        note: "Spring: selections"
+  - id: senior
+    label: Senior
+    sublabel: Fourth-year Seminar
+    order: 4
+    items:
+      - work: tolstoy-war-and-peace
+        title: "War and Peace"
+        author: "Tolstoy"
+        note: "Fall: Books 1-15 and Epilogues"
+      - work: goethe-faust
+        title: "Faust"
+        author: "Goethe"
+        note: "Fall: Parts I and II"
+      - work: hegel-phenomenology-of-spirit
+        title: "Phenomenology of Spirit"
+        author: "Hegel"
+        note: "Fall: selections"
+      - work: kierkegaard-fear-and-trembling
+        title: "Fear and Trembling"
+        author: "Kierkegaard"
+        note: "Fall"
+      - work: flaubert-madame-bovary
+        title: "Madame Bovary"
+        author: "Flaubert"
+        note: "Fall"
+      - work: marx-capital
+        title: "Capital"
+        author: "Marx"
+        note: "Fall: selected chapters"
+      - work: twain-huckleberry-finn
+        title: "Adventures of Huckleberry Finn"
+        author: "Twain"
+        note: "Fall"
+      - work: dostoevsky-brothers-karamazov
+        title: "The Brothers Karamazov"
+        author: "Dostoevsky"
+        note: "Spring"
+      - work: nietzsche-genealogy-of-morals
+        title: "On the Genealogy of Morals"
+        author: "Nietzsche"
+        note: "Spring: Essays I-III"
+      - work: william-james-principles-of-psychology
+        title: "Psychology"
+        author: "William James"
+        note: "Spring: selected chapters"
+      - work: freud-the-unconscious
+        title: "The Unconscious"
+        author: "Freud"
+        note: "Spring"
+      - work: freud-mourning-and-melancholia
+        title: "Mourning and Melancholia"
+        author: "Freud"
+        note: "Spring"
+      - work: freud-beyond-the-pleasure-principle
+        title: "Beyond the Pleasure Principle"
+        author: "Freud"
+        note: "Spring"
+      - work: joyce-dubliners
+        title: "Dubliners"
+        author: "Joyce"
+        note: "Spring: \"The Dead\""
+      - work: woolf-a-room-of-ones-own
+        title: "A Room of One's Own"
+        author: "Woolf"
+        note: "Spring"
+      - work: arendt-crises-of-the-republic
+        title: "On Violence"
+        author: "Hannah Arendt"
+        note: "Spring: in Crises of the Republic"
+      - work: plato-phaedrus
+        title: "Phaedrus"
+        author: "Plato"
+        note: "Spring, final seminar"
