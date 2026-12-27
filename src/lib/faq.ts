@@ -177,21 +177,21 @@ export function authorFaq(o: { author: Author; works: Work[]; assigned: Assigned
 export function programFaq(o: {
   program: Program; unique: number; freeCount: number;
   segments: { label: string; sublabel?: string; items: { work?: Work }[] }[];
-  first?: Work; firstAuthor?: string; freeHref: string;
+  first?: Work; firstAuthor?: string; freeHref: string; partial?: boolean;
 }): Faq[] {
   const p = o.program.data;
   const unit = p.segmentLabel.toLowerCase();
   const out: Faq[] = [
     {
       q: `How many books are on the ${p.name} reading list?`,
-      a: `${o.unique} works, in ${o.segments.length} ${unit}${o.segments.length === 1 ? '' : 's'}: ${andList(o.segments.map((s) => `${s.label}${unit === 'year' ? ' year' : ''} (${s.items.length})`))}.`,
+      a: `${o.partial ? `${o.unique} of the works on it have a guide here` : `${o.unique} works`}, in ${o.segments.length} ${unit}${o.segments.length === 1 ? '' : 's'}: ${andList(o.segments.map((s) => `${s.label}${unit === 'year' ? ' year' : ''} (${s.items.length})`))}${o.partial ? '. A few more are named in the source note on the page' : ''}.`,
     },
   ];
   if (o.first) out.push({ q: `What book does the ${p.name} list start with?`, a: `In the program's own order it opens with ${o.first.data.title}${o.firstAuthor ? ` by ${o.firstAuthor}` : ''}.` });
   if (o.freeCount) {
     out.push({
       q: `Can I read the ${p.name} books free?`,
-      a: `${o.freeCount} of the ${o.unique} are out of copyright and can be read free online, on this site or at public domain libraries such as Standard Ebooks and Project Gutenberg.`,
+      a: `${o.freeCount} of the ${o.unique}${o.partial ? ' works here' : ''} are out of copyright and can be read free online, on this site or at public domain libraries such as Standard Ebooks and Project Gutenberg.`,
       more: { href: o.freeHref, label: 'The free ones, with links' },
     });
   }

@@ -64,7 +64,7 @@ const itemList = {
  */
 const firstWork = resolved[0]?.items[0]?.work;
 const faq = programFaq({
-  program, unique, freeCount, segments: resolved, first: firstWork,
+  program, unique, freeCount, segments: resolved, first: firstWork, partial: p.partial,
   firstAuthor: firstWork ? (authors.get(firstWork.data.author.id) ?? placeholderAuthor(firstWork.data.author.id)).data.name : undefined,
   freeHref: url('/free/') + `?program=${program.id}`,
 });
