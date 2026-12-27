@@ -168,6 +168,11 @@ clipped or duplicate titles and descriptions
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-26: Saint Mary's Integral Program page (issue 138, first of the program pages),
+  built from the program's published 2022-23 seminar list, with a `partial` flag so a list
+  with works missing from the site is not titled "All N Books". Link: search and
+  AI-assistant landings. Watch: the program rows of `npm run growth` and GA4 landings on
+  `/programs/*`.
 - 2026-12-26: the weekly email carries three books instead of one, each with Amazon and
   Bookshop links and a disclosure in the email, from a queue hand-picked through March. The
   signup form on book guides moved from below "Read next" to the end of the guide text, and

@@ -155,6 +155,9 @@ const programs = defineCollection({
     institution: z.string().optional(),
     url: z.string().url().optional(),
     description: z.string(),
+    /** True where the list as the program publishes it has works this site does not yet carry,
+        so the page title must not claim it holds every book. */
+    partial: z.boolean().default(false),
     sourceNote: z.string(),
     segmentLabel: z.string(),
     order: z.number().int(),
