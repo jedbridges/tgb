@@ -103,11 +103,18 @@ month's Amazon and Bookshop figures for `reports/earnings.csv`.
 Ranked by expected revenue per hour of work, re-ranked every pass.
 
 Search Console and GA4 are connected as of 2026-12-21, so items 4 to 6 are no longer
-blocked on setup, only on a session that can run `npm run growth`. Until one does, the
-`ready` issues favour work that needs no traffic data: structured data on author pages
-([#131](https://github.com/jedbridges/tgb/issues/131)) and a build check for missing,
-clipped or duplicate titles and descriptions
-([#132](https://github.com/jedbridges/tgb/issues/132)).
+blocked on setup, only on a session that can run `npm run growth`. The `ready` issues as of
+2026-12-28, in the order to take them:
+
+- [#144](https://github.com/jedbridges/tgb/issues/144): search Amazon for the
+  recommended edition, not just the title, when a guide has no ISBN, and give program rows
+  without a product page a search link. First because it is small and touches every guide
+  and program row that has no product link.
+- [#138](https://github.com/jedbridges/tgb/issues/138): more program pages, the strongest
+  page type in search. One program per PR; Saint Mary's shipped on 2026-12-27.
+- [#74](https://github.com/jedbridges/tgb/issues/74): check every Amazon buy link against
+  the Creators API (item 2). Last because Amazon may still answer that the account is not
+  eligible.
 
 1. **Confirm ISBNs for the editions guides already name** (link 4). Works whose
    recommended edition has no ISBN send their buy button to a search page.
@@ -127,9 +134,10 @@ clipped or duplicate titles and descriptions
    ISBNs Open Library called ebooks, seven opened Amazon's "Page Not Found" and one (the
    Qur'an) was a print edition mislabelled. So Open Library's format field cannot be
    trusted either way, and other dead buy buttons may sit among the ISBNs it confirms.
-   Visiting hundreds of product pages one by one is not the way; Amazon's Product
-   Advertising API answers which ASINs exist in one request per ten. It needs the
-   owner's Associates API credentials.
+   Visiting hundreds of product pages one by one is not the way; Amazon's
+   Creators API (which replaced the Product Advertising API) answers which ASINs exist in
+   one request per ten. The owner saved the credentials on the Mac on 2026-12-15; the
+   script is [#74](https://github.com/jedbridges/tgb/issues/74).
 3. **Review suspect existing ISBNs** (link 4). Done for the eleven the verifier flagged
    (see the log), and No Exit now links the Vintage International trade paperback in
    place of a library rebind. `validate:content` now refuses any ISBN-13 whose check
