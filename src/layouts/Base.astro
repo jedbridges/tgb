@@ -7,7 +7,7 @@ import SearchPalette from '~/components/SearchPalette.astro';
 import { GA4_ID } from '~/lib/analytics';
 interface Props {
   title: string; description: string; image?: string;
-  type?: 'website' | 'article' | 'book'; noindex?: boolean; suffix?: boolean;
+  type?: 'website' | 'article' | 'book'; noindex?: boolean; googleNoindex?: boolean; suffix?: boolean;
   jsonld?: Record<string, unknown> | Record<string, unknown>[];
   bodyClass?: string;
 }

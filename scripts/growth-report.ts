@@ -139,11 +139,17 @@ function indexSample(): string[] {
       .map((f) => f.replace(ext, ''));
   const stub = (f: string) => /^status:\s*stub\s*$/m.test(readFileSync(`src/content/works/${f}`, 'utf8'));
   const every = <T,>(xs: T[], n: number) => xs.filter((_, i) => i % n === 0);
+  const worksBy = new Map<string, number>();
+  for (const w of slugs('works', /\.md$/)) {
+    const id = readFileSync(`src/content/works/${w}.md`, 'utf8').match(/^author:\s*["']?([^\s"']+)/m)?.[1];
+    if (id) worksBy.set(id, (worksBy.get(id) ?? 0) + 1);
+  }
   return [
     '/', '/books/', '/programs/', '/free/', '/translations/', '/gifts/',
     ...slugs('programs', /\.ya?ml$/).map((s) => `/programs/${s}/`),
     ...every(slugs('works', /\.md$/, stub), 12).map((s) => `/books/${s}/`),
-    ...every(slugs('authors', /\.md$/), 16).map((s) => `/authors/${s}/`),
+    // Only authors Google is asked to index: one with a single work is noindexed by design.
+    ...every(slugs('authors', /\.md$/).filter((a) => (worksBy.get(a) ?? 0) > 1), 16).map((s) => `/authors/${s}/`),
   ].map((p) => `https://${HOST}${p}`);
 }
 

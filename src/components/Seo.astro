@@ -6,11 +6,13 @@ interface Props {
   image?: string;          // absolute or site-relative
   type?: 'website' | 'article' | 'book';
   noindex?: boolean;
+  /** Ask Google alone not to index the page; other engines and AI search still may. */
+  googleNoindex?: boolean;
   /** Append " · The Great Books". Off where the page title is already as long as a results page shows. */
   suffix?: boolean;
   jsonld?: Record<string, unknown> | Record<string, unknown>[];
 }
-const { title, description, image, type = 'website', noindex = false, suffix = true, jsonld } = Astro.props;
+const { title, description, image, type = 'website', noindex = false, googleNoindex = false, suffix = true, jsonld } = Astro.props;
 const siteName = 'The Great Books';
 const fullTitle = title === siteName || !suffix ? title : `${title} · ${siteName}`;
 const canonical = abs(Astro.url.pathname);
@@ -21,6 +23,7 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 {noindex && <meta name="robots" content="noindex,follow" />}
+{!noindex && googleNoindex && <meta name="googlebot" content="noindex,follow" />}
 <meta property="og:site_name" content={siteName} />
 <meta property="og:type" content={type === 'book' ? 'book' : type} />
 <meta property="og:title" content={title} />

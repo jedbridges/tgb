@@ -44,6 +44,12 @@ const minutes = Math.max(1, Math.round(t.words / 220));
  * the line. For the web, a section is a page of ours only when the guide marks a passage
  * in it: the passage and the guide's note sit under the text, the page loses its noindex
  * and joins the sitemap (docs/search-plan.md, 2d). Bare public domain text stays out.
+ *
+ * Even an indexable section is mostly text Google already holds from Project Gutenberg and
+ * Standard Ebooks. Google sends next to no readers to them, and since October it has been
+ * declining to index most of the site, so these pages are kept out of Google alone with a
+ * googlebot noindex. Bing, and the AI answers built on it, still index them, and that is
+ * where readers of the texts come from.
  */
 const placed = passagesIn(work.id, t.section);
 const edition = t.edition.replace(/^The /, 'the ');
@@ -62,7 +68,7 @@ const description = placed.length
       `${clip(label)} of ${d.title}. Read online with the reading guide alongside.`,
     );
 ---
-<Base title={`${d.title}: ${label}`} description={description} noindex={placed.length === 0 && !TEXT_INDEX_TRIAL.has(work.id)}
+<Base title={`${d.title}: ${label}`} description={description} noindex={placed.length === 0 && !TEXT_INDEX_TRIAL.has(work.id)} googleNoindex
   jsonld={breadcrumbs([{ name: 'Books', path: '/books/' }, { name: d.title, path: workUrl(work.id) }, { name: 'Text', path: textUrl(work.id) }, { name: t.heading, path: textUrl(work.id, t.section) }])}>
   <article class="wrap passage" data-pagefind-body data-pagefind-filter="type:Passage">
     <span class="visually-hidden" data-pagefind-meta="type:Passage"></span>
