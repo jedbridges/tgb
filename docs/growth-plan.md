@@ -168,6 +168,11 @@ clipped or duplicate titles and descriptions
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-28: `npm run verify:amazon` (issue 74) asks the Creators API whether every buy
+  ASIN resolves, is a print edition and carries the guide's title, and writes
+  `reports/amazon-check.md`. It edits nothing; a missing ASIN is dropped only after a second
+  source agrees. Link: Handed off (4). Watch: `affiliate_click` on the guides whose links
+  are corrected from its report.
 - 2026-12-26: Saint Mary's Integral Program page (issue 138, first of the program pages),
   built from the program's published 2022-23 seminar list, with a `partial` flag so a list
   with works missing from the site is not titled "All N Books". Link: search and
