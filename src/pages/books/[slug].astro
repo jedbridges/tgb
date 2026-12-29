@@ -293,7 +293,7 @@ const langCode: Record<string, string> = { greek: 'grc', latin: 'la', hebrew: 'h
         <span class="buybar__title">{d.title}</span>
         <span class="buybar__ed">{d.recommendedEdition?.translator ? `${d.recommendedEdition.translator} translation` : 'No edition recommended yet'}</span>
       </span>
-      <a class="btn btn--accent buybar__cta" href={amazonUrl({ title: d.recommendedEdition?.title ?? d.title, author: author.data.name, isbn13: d.recommendedEdition?.isbn13, asin: d.recommendedEdition?.asin })}
+      <a class="btn btn--accent buybar__cta" href={amazonUrl(pick.target)}
          target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={work.id} data-placement="buybar" data-edition={editionKey(d.recommendedEdition)}>Buy the book<span class="visually-hidden">&#32;{d.title} on Amazon, opens in a new tab</span></a>
       <button class="buybar__close" type="button" data-buybar-close aria-label="Hide the buy bar">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke-linecap="round"/></svg>

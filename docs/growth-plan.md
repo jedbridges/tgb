@@ -176,6 +176,10 @@ blocked on setup, only on a session that can run `npm run growth`. The `ready` i
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2026-12-29: Amazon searches for guides with no ISBN now include the translator, editor or
+  publisher name, and program rows that name an edition but have no product page get a
+  "Search Amazon" link (placement `program-search`) (issue 144; handed off). Watch:
+  `hero` and `buybar` clicks on guides with no ISBN, and `program-search` clicks.
 - 2026-12-28: `npm run verify:amazon` (issue 74) asks the Creators API whether every buy
   ASIN resolves, is a print edition and carries the guide's title, and writes
   `reports/amazon-check.md`. It edits nothing; a missing ASIN is dropped only after a second

@@ -64,9 +64,14 @@ export function describeEdition(work: Work, authorName: string, ed: Edition | un
   const buttonLabel = precise && specific && specific.length <= BUTTON_MAX
     ? specific
     : precise && named ? 'Buy this edition' : named ? 'Find this edition' : 'Search Amazon';
+  // Only a search needs this, and only when it adds a word the search does not already have.
+  const marker = translator ? surname(translator) : editor ? surname(editor) : ed?.publisher?.replace(/\s*\(.*?\)/g, '').trim();
+  const searchTitle = ed?.title ?? work.data.title;
+  const haystack = `${searchTitle} ${authorName}`.toLowerCase();
+  const edition = marker && !haystack.includes(marker.toLowerCase()) ? marker : undefined;
   return {
     buttonLabel,
-    target: { title: ed?.title ?? work.data.title, author: authorName, isbn13: ed?.isbn13, asin: ed?.asin },
+    target: { title: searchTitle, author: authorName, isbn13: ed?.isbn13, asin: ed?.asin, edition },
     named,
     precise,
     translator,
