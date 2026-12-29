@@ -137,6 +137,7 @@ const pageDescription = p.partial
             const buy = Boolean(ed?.isbn13) && pick.precise;
             // Bookshop pays a larger share and some readers would rather buy there, but only
             // where it stocks the ISBN; otherwise its link would be a search.
+            const search = !buy && !pick.precise && pick.named;
             const bookshop = buy && !missing.has(ed!.isbn13!);
             return (
               <li class="row" data-slug={w.id}>
@@ -148,6 +149,7 @@ const pageDescription = p.partial
                   {pick.editionName && (
                     <span class="row__ed ui">
                       <span class="row__ed-name">{pick.editionName}</span>
+                      {search && <span class="row__links"><a class="row__buy" href={amazonUrl(pick.target)} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={w.id} data-edition={editionKey(ed)} data-placement="program-search">Search Amazon<span class="visually-hidden">: {w.data.title}, {pick.editionName}, opens in a new tab</span></a></span>}
                       {buy && <span class="row__links"><a class="row__buy" href={amazonUrl(pick.target)} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={w.id} data-edition={editionKey(ed)} data-placement="program">Amazon<span class="visually-hidden">: {w.data.title}, {pick.editionName}, opens in a new tab</span></a>
                       {bookshop && <a class="row__buy" href={bookshopUrl(pick.target)} target="_blank" rel="sponsored noopener" data-affiliate="bookshop" data-work={w.id} data-edition={editionKey(ed)} data-placement="program">Bookshop.org<span class="visually-hidden">: {w.data.title}, {pick.editionName}, opens in a new tab</span></a>}</span>}
                     </span>

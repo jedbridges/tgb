@@ -6,7 +6,14 @@ const BOOKSHOP_ID = (import.meta.env.BOOKSHOP_AFFILIATE_ID as string | undefined
 
 export const affiliatesEnabled = { amazon: !!AMAZON_TAG, bookshop: !!BOOKSHOP_ID };
 
-export interface BuyTarget { title: string; author: string; isbn13?: string; asin?: string }
+export interface BuyTarget {
+  title: string;
+  author: string;
+  isbn13?: string;
+  asin?: string;
+  /** Whoever tells the edition apart (translator, editor or publisher surname). Only used to narrow a title search. */
+  edition?: string;
+}
 
 /**
  * For a printed book Amazon's product id (ASIN) is the ISBN-10, so a 978-prefixed
@@ -32,7 +39,7 @@ export function amazonUrl(w: BuyTarget): string {
     ? `https://www.amazon.com/dp/${asin}`
     : w.isbn13
       ? `https://www.amazon.com/s?k=${w.isbn13}&i=stripbooks`
-      : `https://www.amazon.com/s?k=${encodeURIComponent(`${w.title} ${w.author}`)}&i=stripbooks`;
+      : `https://www.amazon.com/s?k=${encodeURIComponent([w.title, w.author, w.edition].filter(Boolean).join(' '))}&i=stripbooks`;
   const u = new URL(base);
   if (AMAZON_TAG) { u.searchParams.set('tag', AMAZON_TAG); u.searchParams.set('linkCode', 'll1'); }
   return u.toString();
