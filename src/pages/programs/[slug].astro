@@ -115,7 +115,7 @@ const pageDescription = p.partial
           <div><dt>{p.segmentLabel}s</dt><dd>{segments.length}</dd></div>
           {p.url && <div><dt>Official list</dt><dd><a href={p.url} rel="noopener" target="_blank">{new URL(p.url).hostname.replace(/^www\./, '')}</a></dd></div>}
           {p.listFor && <div><dt>List for</dt><dd>{p.listFor}</dd></div>}
-          {checkedLong && <div><dt>Last checked</dt><dd><time datetime={p.checked}>{checkedLong}</time></dd></div>}
+          {checkedLong && <div><dt>Checked</dt><dd><time datetime={p.checked}>{checkedLong}</time></dd></div>}
           <div><dt>Source</dt><dd><details class="facts__src"><summary>How this list was checked</summary><p>{p.sourceNote.replace(/https?:\/\/\S+/g, '').replace(/\s+,/g, ',').replace(/,\s*,/g, ',').trim()}</p></details></dd></div>
         </dl>
       </div>
