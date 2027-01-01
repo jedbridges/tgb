@@ -1,0 +1,70 @@
+---
+/*
+ * The first books on a reading list, together, in the editions the guides recommend.
+ *
+ * A list of ninety works answers "what does this program read" and leaves "what do I get
+ * first" to the reader. The choice here is the program's own: its first works in its own
+ * order, skipping only those without a product page to send a buyer to, so nothing is
+ * ranked or written for this. It shows on programs that set `starters` to a count.
+ */
+import Book3D from '~/components/Book3D.astro';
+import notStocked from '~/assets/bookshop-missing.json';
+import { amazonUrl, bookshopUrl } from '~/lib/affiliates';
+import { describeEdition, editionKey } from '~/lib/editions';
+import { placeholderAuthor, type Work, type loadCatalog } from '~/lib/catalog';
+import { workUrl } from '~/lib/url';
+
+interface Props { works: Work[]; authors: Awaited<ReturnType<typeof loadCatalog>>['authors']; count: number; list: string }
+const { works, authors, count, list } = Astro.props;
+const missing = new Set(notStocked as string[]);
+const picks = [...new Map(works.map((w) => [w.id, w])).values()].flatMap((work) => {
+  const ed = work.data.recommendedEdition;
+  const author = (authors.get(work.data.author.id) ?? placeholderAuthor(work.data.author.id)).data.name;
+  const info = describeEdition(work, author, ed);
+  return ed?.isbn13 && info.precise && info.named ? [{ work, author, info, key: editionKey(ed), bookshop: !missing.has(ed.isbn13) }] : [];
+}).slice(0, count);
+---
+{picks.length > 0 && (
+  <section class="starters" id="starters" aria-labelledby="starters-h" data-pagefind-ignore>
+    <h2 class="starters__h" id="starters-h">Start with these books</h2>
+    <p class="starters__sub">The first works on the {list} list, in the order they are read and the edition each guide recommends.</p>
+    <ol class="starters__list">
+      {picks.map(({ work, author, info, key, bookshop }) => (
+        <li class="starter">
+          <a class="starter__book" href={workUrl(work.id)} aria-hidden="true" tabindex="-1"><Book3D work={work} authorName={author} width={84} pull={false} decorative /></a>
+          <div class="starter__text">
+            <a class="starter__title" href={workUrl(work.id)}>{work.data.title}</a>
+            <span class="starter__meta ui">{author}</span>
+            <span class="starter__meta ui">{info.editionName}</span>
+          </div>
+          <div class="starter__buy ui">
+            <a class="btn" href={amazonUrl(info.target)} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={work.id} data-edition={key} data-placement="starters">Amazon<span class="visually-hidden">: {work.data.title}, {info.editionName}, opens in a new tab</span></a>
+            {bookshop && <a class="starter__alt" href={bookshopUrl(info.target)} target="_blank" rel="sponsored noopener" data-affiliate="bookshop" data-work={work.id} data-edition={key} data-placement="starters">Bookshop.org<span class="visually-hidden">: {work.data.title}, {info.editionName}, opens in a new tab</span></a>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
+<style>
+  .starters { margin-top: var(--s3); padding-top: var(--s2); border-top: var(--rule-section); scroll-margin-top: var(--stick); }
+  .starters__h { font-style: italic; font-size: var(--step-2); }
+  .starters__sub { margin: var(--s-1) 0 0; color: var(--ink-soft); max-width: var(--measure); text-wrap: pretty; }
+  .starters__list { list-style: none; margin: var(--s2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s2); }
+  /* Each part sits on a row shared across the shelf, so the buttons line up under titles of any length. */
+  .starter { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: var(--s0); align-content: start; }
+  .starter__book { display: grid; place-items: end start; }
+  .starter__text { display: grid; gap: var(--s-1); align-content: start; min-width: 0; }
+  .starter__title { font-size: var(--step-0); line-height: 1.2; color: var(--ink-strong); text-decoration: none; text-wrap: balance; }
+  .starter__title:hover { color: var(--accent); }
+  .starter__meta { color: var(--ink-soft); font-size: var(--step--2); line-height: 1.35; }
+  .starter__buy { display: grid; justify-items: start; align-content: start; }
+  .starter__alt { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: var(--step--2); text-underline-offset: 0.25em; }
+  @media (max-width: 1100px) { .starters__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 720px) {
+    .starters__list { grid-template-columns: 1fr; gap: 0; }
+    .starter { grid-template: auto auto / 5.5rem minmax(0, 1fr); grid-row: auto; gap: var(--s0) var(--s1); padding-block: var(--s1); border-bottom: var(--rule); }
+    .starter__book { grid-row: 1 / 3; place-items: start; }
+    .starter__buy { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s1); }
+  }
+</style>

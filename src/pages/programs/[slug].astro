@@ -15,6 +15,7 @@ import notStocked from '~/assets/bookshop-missing.json';
 import { describeEdition, editionKey } from '~/lib/editions';
 import Disclosure from '~/components/Disclosure.astro';
 import { textPageIndexable } from '~/lib/passages';
+import Starters from '~/components/Starters.astro';
 import GiftNudge from '~/components/GiftNudge.astro';
 import Faq from '~/components/Faq.astro';
 import { programFaq, faqLd } from '~/lib/faq';
@@ -98,6 +99,7 @@ const pageDescription = p.partial
         <div class="prose head__desc">{paragraphs.map((t) => <p>{t}</p>)}</div>
         <dl class="facts ui" data-pagefind-ignore>
           <div><dt>Works</dt><dd>{unique}</dd></div>
+          {p.starters && <div><dt>Start with</dt><dd><a href="#starters">The first books to get →</a></dd></div>}
           {/* A reader who lands on a series' page is often looking for the set itself, as a
               gift or a shelf. Out of print, so a search for secondhand sets, said plainly. */}
           {p.set && <div><dt>The whole set</dt><dd><a href={amazonSearchUrl(p.set.query)} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={`set:${program.id}`} data-placement="set">Secondhand sets on Amazon →<span class="visually-hidden">, opens in a new tab</span></a></dd></div>}
@@ -109,6 +111,7 @@ const pageDescription = p.partial
         </dl>
       </div>
       <GiftNudge />
+      {p.starters && <Starters works={allWorks} authors={authors} count={p.starters} list={segments[0].label} />}
       <Bookcase segments={caseSegments} label={`${p.name} reading list`} />
       {segments.length > 1 && (
         <nav class="segnav ui" aria-label={`${p.segmentLabel}s`}>
