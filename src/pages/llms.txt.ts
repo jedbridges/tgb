@@ -1,7 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { loadCatalog, hasGuide } from '~/lib/catalog';
-import { numberWord } from '~/lib/words';
 import { abs } from '~/lib/url';
 import { readdirSync } from 'node:fs';
 import { textPageIndexable } from '~/lib/passages';
@@ -23,9 +22,9 @@ export const GET: APIRoute = async () => {
   const lines = [
     '# The Great Books',
     '',
-    `> Every work on ${numberWord(programs.length)} Great Books reading lists, from college programs to published series, in one place, with a reading guide for each, its themes, where it sits on each list, and the edition each program uses. ${works.length} works, ${authors.size} authors, ${numberWord(programs.length)} lists. ${u('/')}`,
+    `> Every work assigned by ${programs.length} college Great Books and core-curriculum programs, in one place, with a reading guide for each, its themes, where it sits on each list, and the edition each program uses. ${works.length} works, ${authors.size} authors, ${programs.length} programs. ${u('/')}`,
     '',
-    'The lists are transcribed from each program\'s own published reading list, and every program page records the source and the date it was checked. The guides, bios and shelf notes are written for this site. Content is free to read and cite; a link back is appreciated. Program reading lists are facts and belong to nobody.',
+    `The ${programs.length} lists are transcribed from each program's own published reading list, and every program page records the source and the date it was checked. The guides, bios and shelf notes are written for this site. Content is free to read and cite; a link back is appreciated. Program reading lists are facts and belong to nobody.`,
     '',
     '## Books',
     '',
