@@ -1,0 +1,185 @@
+name: Boston University Core Curriculum
+shortName: BU Core
+aliases: ["Boston University", "BU Core Curriculum", "Boston University Core", "BU"]
+kind: college
+institution: Boston University
+url: https://www.bu.edu/core/books
+partial: true
+description: >-
+  The Core Curriculum of Boston University's College of Arts and Sciences is a set of numbered courses
+  in the humanities, the social sciences and the natural sciences. The four humanities courses run from
+  Ancient Worlds to Enlightenment, Romanticism, and Modernity, and the two social science courses are
+  titled Making the Modern World and "Unmaking" the Modern World.
+
+  The list below follows the Core's own reading list for spring and fall 2026, which the Core refreshes
+  each semester, in the order given there. The natural science courses are not shown: one uses an online
+  textbook and the other lists a single book not yet on this site. Other works not yet here are also left
+  out; all of them are named in the source note.
+sourceNote: "Core Reading List for spring and fall 2026, https://www.bu.edu/core/books, with course titles from https://www.bu.edu/core/academics/courses/; checked 2027-01-01. The Core requires the exact editions on its page. Not listed because not yet on this site: Odysseus at Troy, translated by Esposito (CC 101); Hrosvitha, selections (CC 102); Petrarch, Canzoniere, Elizabeth I, selected writings, and Cavendish, The Convent of Pleasure (CC 201); Chekhov, The Cherry Orchard (CC 202); Oreskes and Conway, Merchants of Doubt (CC 212); The Marx-Engels Reader, a packet of declarations of liberty and equality, and Durkheim, The Division of Labor in Society (CC 221); Douglas, Purity and Danger, Fanon, Black Skin, White Masks, Brown, In the Ruins of Neoliberalism, and Butler, Gender Trouble (CC 222)."
+segmentLabel: Course
+order: 13
+segments:
+  - id: cc-101
+    label: "Ancient Worlds"
+    sublabel: "CC 101, Core Humanities I"
+    order: 1
+    items:
+      - work: epic-of-gilgamesh
+        title: "Gilgamesh"
+        author: "Anonymous"
+      - work: homer-odyssey
+        title: "The Odyssey"
+        author: "Homer"
+      - work: plato-republic
+        title: "The Republic"
+        author: "Plato"
+      - work: bible-genesis
+        title: "Genesis"
+        author: "Bible"
+  - id: cc-102
+    label: "The Way: Antiquity and the Medieval World"
+    sublabel: "CC 102, Core Humanities II"
+    order: 2
+    items:
+      - work: laozi-tao-te-ching
+        title: "The Daodejing of Laozi"
+        author: "Laozi"
+      - work: bhagavad-gita
+        title: "The Bhagavad-Gita"
+        author: "Anonymous"
+      - work: bible-gospel-of-matthew
+        title: "The Gospel of Matthew"
+        author: "Bible"
+      - work: bible-gospel-of-john
+        title: "The Gospel of John"
+        author: "Bible"
+      - work: confucius-analects
+        title: "The Analects"
+        author: "Confucius"
+      - work: dante-inferno
+        title: "Inferno"
+        author: "Dante"
+      - work: dante-purgatorio
+        title: "Purgatorio"
+        author: "Dante"
+      - work: dante-paradiso
+        title: "Paradiso"
+        author: "Dante"
+      - work: virgil-aeneid
+        title: "The Aeneid"
+        author: "Virgil"
+      - work: aristotle-nicomachean-ethics
+        title: "Nicomachean Ethics"
+        author: "Aristotle"
+  - id: cc-201
+    label: "Renaissance, Rediscovery, and Reformation"
+    sublabel: "CC 201, Core Humanities III"
+    order: 3
+    items:
+      - work: machiavelli-prince
+        title: "The Prince"
+        author: "Machiavelli"
+      - work: montaigne-essays
+        title: "The Essays: A Selection"
+        author: "Montaigne"
+      - work: cervantes-don-quixote
+        title: "Don Quixote"
+        author: "Cervantes"
+      - work: shakespeare-sonnets
+        title: "The Sonnets"
+        author: "Shakespeare"
+      - work: shakespeare-hamlet
+        title: "Hamlet"
+        author: "Shakespeare"
+      - work: descartes-meditations
+        title: "Meditations on First Philosophy"
+        author: "René Descartes"
+      - work: milton-paradise-lost
+        title: "Paradise Lost"
+        author: "John Milton"
+  - id: cc-202
+    label: "Enlightenment, Romanticism, and Modernity"
+    sublabel: "CC 202, Core Humanities IV"
+    order: 4
+    items:
+      - work: voltaire-candide
+        title: "Candide"
+        author: "Voltaire"
+      - work: douglass-narrative
+        title: "Narrative of the Life of Frederick Douglass"
+        author: "Frederick Douglass"
+      - work: goethe-faust
+        title: "Faust"
+        author: "Goethe"
+      - work: austen-pride-and-prejudice
+        title: "Pride and Prejudice"
+        author: "Jane Austen"
+      - work: whitman-leaves-of-grass
+        title: "Leaves of Grass"
+        author: "Walt Whitman"
+      - work: kant-groundwork-of-the-metaphysics-of-morals
+        title: "Groundwork of the Metaphysics of Morals"
+        author: "Immanuel Kant"
+      - work: romantic-poetry-reader
+        title: "English Romantic Poetry: An Anthology"
+        author: "Various"
+      - work: nietzsche-genealogy-of-morals
+        title: "On the Genealogy of Morality"
+        author: "Nietzsche"
+      - work: du-bois-souls-of-black-folk
+        title: "The Souls of Black Folk"
+        author: "W. E. B. Du Bois"
+      - work: mary-shelley-frankenstein
+        title: "Frankenstein"
+        author: "Mary Shelley"
+  - id: cc-221
+    label: "Making the Modern World"
+    sublabel: "CC 221, Core Social Science I"
+    order: 5
+    items:
+      - work: machiavelli-prince
+        title: "The Prince"
+        author: "Machiavelli"
+      - work: hobbes-leviathan
+        title: "Leviathan"
+        author: "Thomas Hobbes"
+      - work: locke-second-treatise-of-government
+        title: "Second Treatise of Government"
+        author: "John Locke"
+      - work: rousseau-social-contract
+        title: "Basic Political Writings"
+        author: "Jean-Jacques Rousseau"
+        note: "Includes The Social Contract"
+      - work: hume-essays-moral-and-political
+        title: "Of the Original Contract"
+        author: "David Hume"
+        note: "Excerpt, course packet"
+      - work: wollstonecraft-vindication-of-the-rights-of-woman
+        title: "A Vindication of the Rights of Woman"
+        author: "Mary Wollstonecraft"
+        note: "Course packet"
+      - work: rousseau-emile
+        title: "Emile"
+        author: "Jean-Jacques Rousseau"
+        note: "Excerpts, course packet"
+      - work: tocqueville-democracy-in-america
+        title: "Democracy in America"
+        author: "Alexis de Tocqueville"
+      - work: smith-wealth-of-nations
+        title: "The Wealth of Nations"
+        author: "Adam Smith"
+        note: "Course packet"
+      - work: weber-protestant-ethic
+        title: "The Protestant Ethic and the Spirit of Capitalism"
+        author: "Max Weber"
+  - id: cc-222
+    label: "\"Unmaking\" the Modern World"
+    sublabel: "CC 222, Core Social Science II"
+    order: 6
+    items:
+      - work: freud-civilization-and-its-discontents
+        title: "Civilization and Its Discontents"
+        author: "Freud"
+      - work: foucault-discipline-and-punish
+        title: "Discipline and Punish"
+        author: "Michel Foucault"
