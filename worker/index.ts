@@ -17,6 +17,8 @@ interface RateLimit { limit(o: { key: string }): Promise<{ success: boolean }> }
 export interface Env { ASSETS: Fetcher; AI: Ai; ASK_PER_VISITOR?: RateLimit; ASK_SITEWIDE?: RateLimit; SUBSCRIBE_PER_VISITOR?: RateLimit; BUTTONDOWN_API_KEY?: string }
 
 const MAX_QUERY = 500;
+/* Far more than a question or an address needs, in any script and however it is escaped. */
+const MAX_BODY = 16 * 1024;
 
 /* The default prompt answered with "According to the provided documents", named source
    files by their path, and hedged where the texts take a side. This one writes for a
@@ -62,14 +64,14 @@ export default {
 
 async function ask(request: Request, env: Env): Promise<Response> {
   if (request.method !== 'POST') return json({ error: 'POST only' }, 405);
-  let body: unknown;
-  try { body = await request.json(); } catch { return json({ error: 'invalid JSON body' }, 400); }
+  const body = await readBody(request);
+  if (body instanceof Response) return body;
   const raw = (body as { query?: unknown } | null)?.query;
   const query = typeof raw === 'string' ? raw.trim().slice(0, MAX_QUERY) : '';
   if (!query) return json({ error: 'a query is required' }, 400);
   // Checked after the cheap validation, before the paid call. A missing binding (local dev)
   // means no limit rather than no answers.
-  const visitor = request.headers.get('cf-connecting-ip') ?? 'unknown';
+  const visitor = visitorKey(request);
   const [mine, all] = await Promise.all([
     env.ASK_PER_VISITOR?.limit({ key: visitor }) ?? { success: true },
     env.ASK_SITEWIDE?.limit({ key: 'all' }) ?? { success: true },
@@ -110,8 +112,8 @@ async function subscribe(request: Request, env: Env): Promise<Response> {
   if (request.method !== 'POST') return json({ error: 'POST only' }, 405);
   if (!env.BUTTONDOWN_API_KEY) return json({ error: 'the signup service is not configured' }, 503);
 
-  let body: unknown;
-  try { body = await request.json(); } catch { return json({ error: 'invalid JSON body' }, 400); }
+  const body = await readBody(request);
+  if (body instanceof Response) return body;
   const b = body as { email?: unknown; from?: unknown; website?: unknown } | null;
 
   /* A hidden field no person can fill in. Bots fill in everything. */
@@ -124,7 +126,7 @@ async function subscribe(request: Request, env: Env): Promise<Response> {
   /* Anyone can post here, and a subscribe sends mail to an address the sender chose, so
      the limit is what stops this being a way to pester a stranger's inbox. Buttondown's
      double opt-in is the other half: an unconfirmed address never receives an issue. */
-  const visitor = request.headers.get('cf-connecting-ip') ?? 'unknown';
+  const visitor = visitorKey(request);
   const ok = await (env.SUBSCRIBE_PER_VISITOR?.limit({ key: visitor }) ?? Promise.resolve({ success: true }));
   if (!ok.success) return json({ error: 'too many attempts; try again in a minute' }, 429, { 'retry-after': '60' });
 
@@ -149,6 +151,47 @@ async function subscribe(request: Request, env: Env): Promise<Response> {
     console.error('subscribe threw', e);
     return json({ error: 'the signup service is unavailable' }, 502);
   }
+}
+
+/* Both routes serve this site's own pages, which post a few words of JSON from the same
+   origin. Anything else is answered here, before a limit is counted or a call is paid for.
+   A request with no Origin did not come from a page, so it is left to the rate limits. */
+async function readBody(request: Request): Promise<unknown | Response> {
+  const origin = request.headers.get('origin');
+  if (origin !== null && origin !== new URL(request.url).origin) return json({ error: 'not available from other sites' }, 403);
+  const type = (request.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
+  if (type !== 'application/json') return json({ error: 'JSON only' }, 415);
+
+  // Counted as it arrives, since the declared length can be missing.
+  const tooLong = () => json({ error: 'that is too long' }, 413);
+  if (Number(request.headers.get('content-length')) > MAX_BODY) return tooLong();
+  const reader = request.body?.getReader();
+  const decoder = new TextDecoder();
+  let text = '', size = 0;
+  try {
+    while (reader) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > MAX_BODY) { await reader.cancel(); return tooLong(); }
+      text += decoder.decode(value, { stream: true });
+    }
+    return JSON.parse(text + decoder.decode());
+  } catch { return json({ error: 'invalid JSON body' }, 400); }
+}
+
+/* One household is one visitor. An IPv4 address already is; an IPv6 connection is handed a
+   whole /64, so its first four groups are what identify it. */
+function visitorKey(request: Request): string {
+  const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
+  if (!ip.includes(':')) return ip;
+  const [head, tail] = ip.toLowerCase().split('::');
+  const groups = head ? head.split(':') : [];
+  if (tail !== undefined) {
+    const after = tail ? tail.split(':') : [];
+    groups.push(...Array(Math.max(0, 8 - groups.length - after.length)).fill('0'), ...after);
+  }
+  return groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, '')).join(':');
 }
 
 function json(data: unknown, status = 200, extra: Record<string, string> = {}): Response {
