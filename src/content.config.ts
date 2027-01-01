@@ -159,6 +159,12 @@ const programs = defineCollection({
         so the page title must not claim it holds every book. */
     partial: z.boolean().default(false),
     sourceNote: z.string(),
+    /** The year or terms the published list is for, as the program dates it: "2026-27". Left
+        out where the program does not date its list, and for the historical lists. */
+    listFor: z.string().optional(),
+    /** The day someone last read the program's own page against this file. Moved only by a
+        real check, never by an edit: the page shows it to readers. */
+    checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
     segmentLabel: z.string(),
     /** How many of the list's first works to offer together at the top of the page, with buy links. */
     starters: z.number().int().min(3).max(12).optional(),

@@ -16,7 +16,8 @@ description: >-
   language (two years of Latin), and music (one year). The list below gives the Seminar readings for each year
   first, followed by the theology, philosophy, and principal mathematics and natural science readings, each
   marked in the note. Laboratory manuals, grammar primers, and collections of scientific papers are omitted.
-sourceNote: "Thomas Aquinas College Syllabus (list of works read in whole or in part), https://www.thomasaquinas.edu/a-liberating-education/syllabus, current curriculum, checked 2026-09-21"
+sourceNote: "Thomas Aquinas College Syllabus (list of works read in whole or in part), https://www.thomasaquinas.edu/a-liberating-education/syllabus, current curriculum, checked 2027-01-01"
+checked: "2027-01-01"
 segmentLabel: Year
 order: 7
 segments:
@@ -283,7 +284,7 @@ segments:
   - id: junior
     label: Junior
     sublabel: Renaissance and Early Modern
-    description: "Renaissance and early modern: Dante, Chaucer, Shakespeare, Cervantes and Milton in seminar; Descartes, Pascal, Hobbes, Locke and Rousseau in the philosophy and politics tutorials; Newton in the laboratory."
+    description: "Renaissance and early modern: Cervantes, Shakespeare, Milton, Descartes, Pascal, Hobbes, Locke and Rousseau in seminar; Aristotle's Ethics and Politics in the philosophy tutorial; Galileo and Newton in natural science."
     order: 3
     items:
       - work: cervantes-don-quixote

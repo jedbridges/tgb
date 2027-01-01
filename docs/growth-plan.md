@@ -178,6 +178,13 @@ blocked on setup, only on a session that can run `npm run growth`. The `ready` i
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2027-01-01: every school list checked against the school's own page. Notre Dame gained Kafka
+  and its published order, Chicago's spring Shakespeare became Macbeth, and fifteen year and
+  course descriptions stopped naming authors those lists do not assign (the validator now
+  refuses that). Program pages show which year a list is for and when it was last checked,
+  in the facts, the questions and the search description. The rules for the recurring check
+  are in `docs/curriculum-watch.md`. Link: found and chosen. Watch: impressions and click
+  through on `/programs/*`, and searches that carry a year.
 - 2027-01-01: the Columbia Core page opens with "Start with these books": the list's first
   six works in program order, in their recommended editions, with both buy links. A program
   opts in with `starters` in its front matter. Columbia is first because readers reach the

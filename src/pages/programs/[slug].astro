@@ -68,6 +68,7 @@ const faq = programFaq({
   program, unique, freeCount, segments: resolved, first: firstWork, partial: p.partial,
   firstAuthor: firstWork ? (authors.get(firstWork.data.author.id) ?? placeholderAuthor(firstWork.data.author.id)).data.name : undefined,
   freeHref: url('/free/') + `?program=${program.id}`,
+  checkedLong: p.checked ? new Date(`${p.checked}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' }) : undefined,
 });
 const listName = /\blist$/i.test(p.name) ? p.name : `${p.name} Reading List`;
 const all = p.partial ? '' : 'All ';
@@ -75,10 +76,18 @@ const titleLong = `${listName}: ${all}${unique} Books in Order`;
 // Keep the words "reading list" when the full form is too long, and drop "in Order" before them.
 const titleMid = `${listName}: ${all}${unique} Books`;
 const pageTitle = titleLong.length <= 65 ? titleLong : titleMid.length <= 65 ? titleMid : `${p.name}: ${all}${unique} Books in Order`;
+// The day the program's own page was last read against this one, in words and short for a snippet.
+const checkedOn = p.checked ? new Date(`${p.checked}T12:00:00Z`) : undefined;
+const checkedLong = checkedOn?.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
+const checkedMonth = checkedOn?.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' });
 const listLabel = listName.replace(/Reading List$/, 'reading list');
 const pageDescription = p.partial
-  ? `The ${listLabel}: ${unique} books in the program's own order, with a guide to each and the translation to buy.`
+  ? fitDescription(
+    ...(checkedMonth ? [`The ${listLabel}, checked ${checkedMonth}: ${unique} books in the program's own order, with a guide to each and the translation to buy.`, `The ${listLabel}, checked ${checkedMonth}: ${unique} books in order, with a guide to each.`] : []),
+    `The ${listLabel}: ${unique} books in the program's own order, with a guide to each and the translation to buy.`,
+  )
   : fitDescription(
+    ...(checkedMonth ? [`The complete ${listLabel}, checked ${checkedMonth}: all ${unique} books in order, with a guide to each and the translation to buy.`, `The complete ${listLabel}, checked ${checkedMonth}: all ${unique} books in order, with a guide to each.`] : []),
     `The complete ${listLabel}: all ${unique} books in the program's own order, with a guide to each and the translation to buy.`,
     `The complete ${listLabel}: all ${unique} books in the program's own order, with a guide to each.`,
   );
@@ -107,6 +116,8 @@ const pageDescription = p.partial
           <div><dt>Translations</dt><dd><a href={url('/translations/')}>Our pick for every book →</a></dd></div>
           <div><dt>{p.segmentLabel}s</dt><dd>{segments.length}</dd></div>
           {p.url && <div><dt>Official list</dt><dd><a href={p.url} rel="noopener" target="_blank">{new URL(p.url).hostname.replace(/^www\./, '')}</a></dd></div>}
+          {p.listFor && <div><dt>List for</dt><dd>{p.listFor}</dd></div>}
+          {checkedLong && <div><dt>Checked</dt><dd><time datetime={p.checked}>{checkedLong}</time></dd></div>}
           <div><dt>Source</dt><dd><details class="facts__src"><summary>How this list was checked</summary><p>{p.sourceNote.replace(/https?:\/\/\S+/g, '').replace(/\s+,/g, ',').replace(/,\s*,/g, ',').trim()}</p></details></dd></div>
         </dl>
       </div>

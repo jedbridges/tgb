@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 
 export interface ProgramItem { work: string; title?: string; author?: string; note?: string; optional?: boolean }
-export interface ProgramFile { id: string; name: string; shortName: string; segments: { id: string; label: string; sublabel?: string; order: number; items: ProgramItem[] }[] }
+export interface ProgramFile { id: string; name: string; shortName: string; institution?: string; segments: { id: string; label: string; sublabel?: string; description?: string; order: number; items: ProgramItem[] }[] }
 
 export function readPrograms(dir = 'src/content/programs'): ProgramFile[] {
   return readdirSync(dir).filter((f) => f.endsWith('.yaml')).map((f) => ({ id: f.replace(/\.yaml$/, ''), ...parse(readFileSync(`${dir}/${f}`, 'utf8')) }));

@@ -1,6 +1,6 @@
-name: Program of Liberal Studies Great Books Seminars
+name: Notre Dame Program of Liberal Studies
 shortName: Notre Dame PLS
-aliases: ["Notre Dame", "PLS", "Program of Liberal Studies"]
+aliases: ["Notre Dame", "PLS", "Program of Liberal Studies Great Books Seminars"]
 kind: course
 institution: University of Notre Dame, Program of Liberal Studies
 url: https://pls.nd.edu/the-major/courses/great-books-seminars/
@@ -14,14 +14,17 @@ description: >-
   senior years, in small classes of ten to sixteen students. They begin in Greek, Roman, and Eastern antiquity
   and end with works that address contemporary challenges, and are complemented by a required sequence of
   tutorials in literature, philosophy, theology, political theory, music, history, and the sciences.
-sourceNote: "Great Books Seminars reading lists, https://pls.nd.edu/the-major/courses/great-books-seminars/ (Seminar I list dated July 2024, Seminar IV 2024-25, Seminar VI December 2025), checked 2026-09-21"
+sourceNote: "Great Books Seminars reading lists, https://pls.nd.edu/the-major/courses/great-books-seminars/ (Seminar I list dated July 2024, Seminar IV 2024-25, Seminar VI December 2025); checked 2027-01-01. Not listed because not yet on this site: Apuleius, The Golden Ass (Seminar II)."
+partial: true
+listFor: "2024 to 2025"
+checked: "2027-01-01"
 segmentLabel: Seminar
 order: 8
 segments:
   - id: seminar-1
     label: Seminar I
     sublabel: Ancient Greece
-    description: "Ancient Greece: Homer, the tragedians, Herodotus, Thucydides, and a long stretch of Plato and Aristotle. The first of six seminars in the Program of Liberal Studies, Notre Dame's great books major."
+    description: "Ancient Greece: Homer, the tragedians, Herodotus, Thucydides, Plato, and Aristotle's Poetics to close. The first of six seminars in the Program of Liberal Studies, Notre Dame's great books major."
     order: 1
     items:
       - work: homer-iliad
@@ -36,6 +39,9 @@ segments:
       - work: herodotus-histories
         title: The Histories
         author: Herodotus
+      - work: thucydides-peloponnesian-war
+        title: The History of the Peloponnesian War
+        author: Thucydides
       - work: aeschylus-oresteia
         title: The Oresteia
         author: Aeschylus
@@ -57,36 +63,33 @@ segments:
       - work: euripides-bacchae
         title: The Bacchae
         author: Euripides
-      - work: thucydides-peloponnesian-war
-        title: The History of the Peloponnesian War
-        author: Thucydides
       - work: aristophanes-lysistrata
         title: Lysistrata
         author: Aristophanes
-      - work: plato-symposium
-        title: Symposium
-        author: Plato
-      - work: plato-phaedrus
-        title: Phaedrus
-        author: Plato
       - work: plato-apology
         title: Apology
         author: Plato
       - work: plato-crito
         title: Crito
         author: Plato
+      - work: plato-symposium
+        title: Symposium
+        author: Plato
+      - work: plato-phaedrus
+        title: Phaedrus
+        author: Plato
+      - work: aristotle-poetics
+        title: Poetics
+        author: Aristotle
   - id: seminar-2
     label: Seminar II
     sublabel: Greece, Rome, Asia, and the Early Middle Ages
-    description: "From late Greece through Rome and the early Middle Ages, with the Bible, Augustine, and the Confucian and Buddhist classics read alongside the Western ones: the seminar's one deliberate step outside Europe."
+    description: "From late Greece through Rome and the early Middle Ages, with Augustine at length and the Confucian and Buddhist classics read alongside the Western ones: the seminar's one deliberate step outside Europe."
     order: 2
     items:
       - work: plato-republic
         title: The Republic
         author: Plato
-      - work: aristotle-poetics
-        title: Poetics
-        author: Aristotle
       - work: lucretius-on-the-nature-of-things
         title: On the Nature of Things
         author: Lucretius
@@ -129,7 +132,7 @@ segments:
   - id: seminar-3
     label: Seminar III
     sublabel: High Middle Ages and Renaissance
-    description: "The high Middle Ages and the Renaissance: Aquinas, Dante, Chaucer, Petrarch, Machiavelli, Luther, Montaigne, Shakespeare and Cervantes. The seminar in which the medieval synthesis is built and then begins to come apart."
+    description: "The high Middle Ages and the Renaissance: Aquinas, Dante, Chaucer, Petrarch, Machiavelli, Luther, Montaigne and Cervantes. The seminar in which the medieval synthesis is built and then begins to come apart."
     order: 3
     items:
       - work: ibn-tufail-hayy-ibn-yaqzan
@@ -186,7 +189,7 @@ segments:
   - id: seminar-4
     label: Seminar IV
     sublabel: Renaissance to Enlightenment
-    description: "Renaissance to Enlightenment: Descartes, Pascal, Hobbes, Locke, Milton, Swift, Hume, Rousseau, Kant and Austen. The seminar on the new science, the new politics and the novel."
+    description: "Renaissance to Enlightenment: Shakespeare, Descartes, Hobbes, Milton, Pascal, Swift, Hume, Rousseau, Kant and Austen. The seminar on the new science, the new politics and the novel."
     order: 4
     items:
       - work: shakespeare-tempest
@@ -241,7 +244,7 @@ segments:
   - id: seminar-5
     label: Seminar V
     sublabel: Nineteenth Century
-    description: "The nineteenth century: Hegel, Tocqueville, Marx, Darwin, Kierkegaard, Dostoevsky, Tolstoy and Nietzsche, and the American writers of the same decades."
+    description: "The nineteenth century: Hegel, Tocqueville, Kierkegaard, Marx, Mill, Flaubert, George Eliot and Tolstoy, and the American writers of the same decades."
     order: 5
     items:
       - work: tocqueville-democracy-in-america
@@ -284,15 +287,15 @@ segments:
   - id: seminar-6
     label: Seminar VI
     sublabel: Nineteenth and Twentieth Centuries
-    description: "Nineteenth and twentieth centuries: Freud, Weber, Woolf, Eliot, Heidegger, Arendt and the writers who came after the wars. The last seminar, ending with books whose arguments are still open."
+    description: "Nineteenth and twentieth centuries: Dostoevsky, Darwin, Nietzsche, Weber, Kafka, Freud, Woolf, Wittgenstein and the writers who came after the wars. The last seminar, ending with books whose arguments are still open."
     order: 6
     items:
-      - work: darwin-descent-of-man
-        title: The Descent of Man
-        author: Charles Darwin
       - work: dostoevsky-brothers-karamazov
         title: The Brothers Karamazov
         author: Fyodor Dostoevsky
+      - work: darwin-descent-of-man
+        title: The Descent of Man
+        author: Charles Darwin
       - work: nietzsche-beyond-good-and-evil
         title: Beyond Good and Evil
         author: Friedrich Nietzsche
@@ -305,13 +308,13 @@ segments:
       - work: william-james-pragmatism
         title: Pragmatism
         author: William James
+      - work: kafka-metamorphosis
+        title: The Metamorphosis
+        author: Franz Kafka
+        note: "read with Before the Law and In the Penal Colony"
       - work: freud-civilization-and-its-discontents
         title: Civilization and Its Discontents
         author: Sigmund Freud
-      - work: levi-if-this-is-a-man
-        title: If This Is a Man
-        author: Primo Levi
-        note: "Survival in Auschwitz"
       - work: woolf-a-room-of-ones-own
         title: A Room of One's Own
         author: Virginia Woolf
@@ -321,13 +324,17 @@ segments:
       - work: wittgenstein-blue-book
         title: The Blue Book
         author: Ludwig Wittgenstein
+      - work: levi-if-this-is-a-man
+        title: If This Is a Man
+        author: Primo Levi
+        note: "Survival in Auschwitz"
+      - work: beauvoir-second-sex
+        title: The Second Sex
+        author: Simone de Beauvoir
+        note: "selections"
       - work: ellison-invisible-man
         title: Invisible Man
         author: Ralph Ellison
       - work: day-long-loneliness
         title: The Long Loneliness
         author: Dorothy Day
-      - work: beauvoir-second-sex
-        title: The Second Sex
-        author: Simone de Beauvoir
-        note: "selections"
