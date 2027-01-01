@@ -111,7 +111,8 @@ blocked on setup, only on a session that can run `npm run growth`. The `ready` i
   without a product page a search link. First because it is small and touches every guide
   and program row that has no product link.
 - [#138](https://github.com/jedbridges/tgb/issues/138): more program pages, the strongest
-  page type in search. One program per PR; Saint Mary's shipped on 2026-12-27.
+  page type in search. Saint Mary's shipped on 2026-12-27 and Boston College on
+  2027-01-01; the rest of its list is skipped, for reasons given on the issue.
 - [#74](https://github.com/jedbridges/tgb/issues/74): check every Amazon buy link against
   the Creators API (item 2). Last because Amazon may still answer that the account is not
   eligible.
@@ -176,6 +177,11 @@ blocked on setup, only on a session that can run `npm run growth`. The `ready` i
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2027-01-01: Boston College Perspectives on Western Culture page (issue 138), built from the
+  course's published Common and Recommended Texts. Biola, Shimer, Hillsdale, Dallas and Fadiman
+  were checked and skipped, with the reason for each on the issue. Link: search and
+  AI-assistant landings. Watch: the program rows of `npm run growth` and GA4 landings on
+  `/programs/*`.
 - 2026-12-29: Amazon searches for guides with no ISBN now include the translator, editor or
   publisher name, and program rows that name an edition but have no product page get a
   "Search Amazon" link (placement `program-search`) (issue 144; handed off). Watch:

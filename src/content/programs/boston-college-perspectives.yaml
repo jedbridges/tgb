@@ -1,0 +1,139 @@
+name: Boston College Perspectives
+shortName: BC Perspectives
+aliases: ["Boston College", "Boston College Perspectives on Western Culture", "Perspectives Program", "Perspectives on Western Culture", "Perspectives I", "BC Perspectives Program"]
+kind: course
+institution: Boston College
+url: https://www.bc.edu/content/bc-web/schools/morrissey/departments/philosophy/undergraduate/perspectives-program/perspectives1.html
+partial: true
+description: >-
+  Perspectives on Western Culture is the first of the four courses in Boston College's Perspectives
+  Program. It runs for a full year, fall and spring, and carries twelve credits, six in philosophy and
+  six in theology, which meet the college's core requirement in both subjects. The other three courses
+  cover modernism and the arts, the social sciences, and the natural sciences.
+
+  The list below follows the Common and Recommended Texts on the course's page, in the page's order.
+  Each section of the course takes many of its texts from a common reading list, and the rest depend on
+  the instructor, so the books differ from section to section. Ten works on the course's page are not
+  yet on this site and are left out; they are named in the source note.
+sourceNote: "Common and Recommended Texts, Perspectives on Western Culture, https://www.bc.edu/content/bc-web/schools/morrissey/departments/philosophy/undergraduate/perspectives-program/perspectives1.html, and the Perspectives Program page, https://www.bc.edu/content/bc-web/schools/mcas/departments/philosophy/undergraduate/perspectives-program; checked 2027-01-01. Not listed because not yet on this site: Hesiod, Theogony, Gregory of Nyssa, Life of Macrina, and Gertrude of Helfta, Herald of Divine Love (fall); Ignatius of Loyola, Autobiography, Las Casas, History of the Indies, Teresa of Avila, Autobiography, Frankl, Man's Search for Meaning, Pope Francis, Laudato Si', Cone, The Cross and the Lynching Tree, and Mills, The Racial Contract (spring)."
+segmentLabel: Semester
+order: 11
+segments:
+  - id: fall
+    label: Fall
+    order: 1
+    items:
+      - work: homer-iliad
+        title: "Iliad"
+        author: "Homer"
+      - work: bible
+        title: "The Hebrew Bible"
+        author: "Bible"
+        note: "Selections"
+      - work: confucius-analects
+        title: "Analects"
+        author: "Confucius"
+      - work: sophocles-antigone
+        title: "Antigone"
+        author: "Sophocles"
+        note: "Antigone or Oedipus the King"
+      - work: sophocles-oedipus-the-king
+        title: "Oedipus the King"
+        author: "Sophocles"
+        note: "Antigone or Oedipus the King"
+      - work: plato-apology
+        title: "Apology"
+        author: "Plato"
+        note: "Listed with the Republic and other dialogues"
+      - work: plato-republic
+        title: "Republic"
+        author: "Plato"
+        note: "Listed with the Apology and other dialogues"
+      - work: aristotle-nicomachean-ethics
+        title: "Nicomachean Ethics"
+        author: "Aristotle"
+      - work: epictetus-enchiridion
+        title: "Handbook"
+        author: "Epictetus"
+      - work: bible
+        title: "The New Testament"
+        author: "Bible"
+        note: "Selections"
+      - work: augustine-confessions
+        title: "Confessions"
+        author: "Augustine of Hippo"
+      - work: boethius-consolation-of-philosophy
+        title: "Consolation of Philosophy"
+        author: "Boethius"
+      - work: anselm-proslogion
+        title: "Proslogion"
+        author: "Anselm"
+      - work: aquinas-summa-theologica
+        title: "Summa Theologiae"
+        author: "Thomas Aquinas"
+        note: "Selections"
+      - work: dante-divine-comedy
+        title: "The Divine Comedy"
+        author: "Dante"
+        note: "Selections"
+      - work: julian-of-norwich-showings
+        title: "Showings"
+        author: "Julian of Norwich"
+  - id: spring
+    label: Spring
+    order: 2
+    items:
+      - work: machiavelli-prince
+        title: "The Prince"
+        author: "Machiavelli"
+      - work: luther-on-the-freedom-of-a-christian
+        title: "A Treatise on Christian Liberty"
+        author: "Martin Luther"
+      - work: calvin-institutes-of-the-christian-religion
+        title: "Institutes of the Christian Religion"
+        author: "John Calvin"
+      - work: hobbes-leviathan
+        title: "Leviathan"
+        author: "Thomas Hobbes"
+      - work: descartes-meditations
+        title: "Meditations"
+        author: "René Descartes"
+      - work: pascal-pensees
+        title: "Pensées"
+        author: "Blaise Pascal"
+      - work: locke-letter-concerning-toleration
+        title: "Letter Concerning Toleration"
+        author: "John Locke"
+      - work: kant-groundwork-of-the-metaphysics-of-morals
+        title: "Grounding for a Metaphysics of Morals"
+        author: "Immanuel Kant"
+      - work: wollstonecraft-vindication-of-the-rights-of-woman
+        title: "Vindication of the Rights of Woman"
+        author: "Mary Wollstonecraft"
+      - work: hegel-philosophy-of-history
+        title: "The Philosophy of History"
+        author: "Hegel"
+      - work: kierkegaard-fear-and-trembling
+        title: "Fear and Trembling"
+        author: "Kierkegaard"
+      - work: marx-communist-manifesto
+        title: "The Communist Manifesto"
+        author: "Marx and Engels"
+      - work: douglass-selected-speeches
+        title: "Selected speeches and writings"
+        author: "Frederick Douglass"
+      - work: nietzsche-genealogy-of-morals
+        title: "On the Genealogy of Morality"
+        author: "Nietzsche"
+      - work: thoreau-walden
+        title: "Walden"
+        author: "Henry David Thoreau"
+      - work: freud-civilization-and-its-discontents
+        title: "Civilization and Its Discontents"
+        author: "Freud"
+      - work: beauvoir-second-sex
+        title: "The Second Sex"
+        author: "Simone de Beauvoir"
+      - work: king-letter-from-birmingham-jail
+        title: "Letter from a Birmingham Jail"
+        author: "Martin Luther King Jr."
