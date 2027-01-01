@@ -17,13 +17,15 @@ description: >-
   with the assigned selections given in the note. Anthologies and readers on the book list (Early Greek
   Philosophy, The Stoics Reader, Classical Arabic Philosophy, the Romantic poetry reader) are entered
   by the works actually assigned from them where the syllabus names them.
-sourceNote: "Directed Studies 2024-25 syllabi (the most recent published): Literature Fall 2024 and Spring 2025, Philosophy Fall 2024 and Spring 2025, Historical and Political Thought Fall 2024 and Spring 2025, PDFs linked from https://directedstudies.yale.edu/syllabi/syllabi/literature-syllabus, https://directedstudies.yale.edu/syllabi/syllabi/philosophy-syllabus, and https://directedstudies.yale.edu/syllabi/syllabi/historical-and-political-thought-syllabus; checked 2026-09-21"
+sourceNote: "Directed Studies 2024-25 syllabi (the most recent published): Literature Fall 2024 and Spring 2025, Philosophy Fall 2024 and Spring 2025, Historical and Political Thought Fall 2024 and Spring 2025, PDFs linked from https://directedstudies.yale.edu/syllabi/syllabi/literature-syllabus, https://directedstudies.yale.edu/syllabi/syllabi/philosophy-syllabus, and https://directedstudies.yale.edu/syllabi/syllabi/historical-and-political-thought-syllabus; checked 2027-01-01, when no later syllabus had been published"
+listFor: "2024-25"
+checked: "2027-01-01"
 segmentLabel: Course
 order: 5
 segments:
   - id: literature
     label: Literature
-    description: "The Literature course of Directed Studies, Yale's first-year great books program: epic, tragedy, comedy, lyric and the novel from Gilgamesh and Homer through Dante, Shakespeare, Milton, Goethe, Dostoevsky and Woolf, read at roughly a book a week."
+    description: "The Literature course of Directed Studies, Yale's first-year great books program: epic, tragedy, comedy, lyric and the novel from Gilgamesh and Homer through Dante, Shakespeare, Milton, Goethe, Tolstoy and Woolf, read at roughly a book a week."
     order: 1
     items:
       - work: epic-of-gilgamesh
@@ -122,7 +124,7 @@ segments:
         note: "Books 1-3, 6, 7"
   - id: philosophy
     label: Philosophy
-    description: "The Philosophy course: Plato and Aristotle in the fall, then Augustine, Aquinas, Descartes, Hume and Kant in the spring, with Nietzsche and Wittgenstein at the end. The sequence Yale uses to teach how philosophical argument works."
+    description: "The Philosophy course: Plato, Aristotle, Augustine and Aquinas in the fall, then Descartes, Hume and Kant in the spring, with Hegel, Kierkegaard and Beauvoir at the end. The sequence Yale uses to teach how philosophical argument works."
     order: 2
     items:
       - work: plato-euthyphro
@@ -267,7 +269,7 @@ segments:
         note: "Introduction; Myths, ch. 1 (selections); ch. 10 (selections)"
   - id: historical-and-political-thought
     label: Historical and Political Thought
-    description: "Historical and Political Thought: Herodotus, Thucydides, Plato's Republic, Aristotle's Politics, Machiavelli, Hobbes, Locke, Rousseau, Tocqueville, Marx and Weber. How the West has argued about who should rule."
+    description: "Historical and Political Thought: Herodotus, Thucydides, Plato's Republic, Aristotle's Politics, Machiavelli, Hobbes, Locke, Rousseau, Tocqueville, Marx, Du Bois and Arendt. How the West has argued about who should rule."
     order: 3
     items:
       - work: bible-genesis

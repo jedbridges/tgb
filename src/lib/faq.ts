@@ -177,7 +177,7 @@ export function authorFaq(o: { author: Author; works: Work[]; assigned: Assigned
 export function programFaq(o: {
   program: Program; unique: number; freeCount: number;
   segments: { label: string; sublabel?: string; items: { work?: Work }[] }[];
-  first?: Work; firstAuthor?: string; freeHref: string; partial?: boolean;
+  first?: Work; firstAuthor?: string; freeHref: string; partial?: boolean; checkedLong?: string;
 }): Faq[] {
   const p = o.program.data;
   const unit = p.segmentLabel.toLowerCase();
@@ -187,6 +187,14 @@ export function programFaq(o: {
       a: `${o.partial ? `${o.unique} of the works on it have a guide here` : `${o.unique} works`}, in ${o.segments.length} ${unit}${o.segments.length === 1 ? '' : 's'}: ${andList(o.segments.map((s) => `${s.label}${unit === 'year' ? ' year' : ''} (${s.items.length})`))}${o.partial ? '. A few more are named in the source note on the page' : ''}.`,
     },
   ];
+  /* "Columbia core reading list 2026" is a question about whether the list is still the one in
+     use, so say which year's list this is and when it was last read against the source. */
+  if (o.checkedLong) {
+    out.push({
+      q: `Is this the current ${p.name} reading list?`,
+      a: `${p.listFor ? `It follows the list the program published for ${p.listFor.replace(/^in effect since /, 'use since ')}` : 'It follows the list on the program\'s own site'}. We last checked it against the official page on ${o.checkedLong}.`,
+    });
+  }
   if (o.first) out.push({ q: `What book does the ${p.name} list start with?`, a: `In the program's own order it opens with ${o.first.data.title}${o.firstAuthor ? ` by ${o.firstAuthor}` : ''}.` });
   if (o.freeCount) {
     out.push({

@@ -1,6 +1,6 @@
-name: Basic Program of Liberal Education for Adults
+name: University of Chicago Basic Program
 shortName: Chicago Basic Program
-aliases: ["Chicago", "University of Chicago", "Basic Program", "UChicago"]
+aliases: ["Chicago", "University of Chicago", "Basic Program", "Basic Program of Liberal Education for Adults", "UChicago"]
 kind: course
 institution: University of Chicago Graham School
 url: https://graham.uchicago.edu/program/basic-program-of-liberal-education/
@@ -15,13 +15,14 @@ description: >-
   devoted to the close reading of one or two texts, taught by different instructors and conducted by Socratic
   discussion. The core sequence below follows the four-year curriculum overview published by the Graham School;
   seminar and tutorial readings are marked in the notes.
-sourceNote: "Four-Year Core Sequence overview and per-quarter course pages, https://graham.uchicago.edu/program/basic-program-of-liberal-education/ and https://graham.uchicago.edu/course/basic-program-year-1-autumn/ (and sibling year/quarter pages), 2025-26 curriculum, checked 2026-09-21"
+sourceNote: "Four-Year Core Sequence overview and per-quarter course pages, https://graham.uchicago.edu/program/basic-program-of-liberal-education/ and https://graham.uchicago.edu/course/basic-program-year-1-autumn/ (and sibling year/quarter pages), sample four-year program, which names Macbeth for 2027; checked 2027-01-01"
+checked: "2027-01-01"
 segmentLabel: Year
 order: 6
 segments:
   - id: year-1
     label: Year 1
-    description: "The first year begins with the Greeks and the questions that never go away: Plato's Socrates on the examined life, Aristotle on the good, Thucydides on power, Sophocles on fate. Read in weekly evening seminars for adults, two hours a week."
+    description: "The first year begins with the Greeks and the questions that never go away: Plato's Socrates on the examined life, Aristotle on the good, Herodotus on power, Sophocles on law. Read in weekly evening seminars for adults, two hours a week."
     order: 1
     items:
       - work: sophocles-antigone
@@ -72,13 +73,13 @@ segments:
         title: The Tempest
         author: William Shakespeare
         note: "Spring seminar"
-      - work: shakespeare-king-lear
-        title: King Lear
+      - work: shakespeare-macbeth
+        title: Macbeth
         author: William Shakespeare
-        note: "Spring tutorial: a Shakespeare tragedy (King Lear in 2025; Hamlet, Othello and Macbeth also in the required volume)"
+        note: "Spring tutorial: a Shakespeare tragedy, which changes by year (Macbeth in 2027, King Lear in 2025)"
   - id: year-2
     label: Year 2
-    description: "Rome, the Bible and the Middle Ages through the early Renaissance: Virgil, the Gospels, Augustine, Aquinas, Dante, and Machiavelli. The second year asks what happened to the Greek questions when faith and empire took them over."
+    description: "Tragedy and epic, then the self: Sophocles, Euripides, Homer and Plato's Republic, followed by Montaigne, Pascal, Nietzsche, Freud, Joyce and Woolf, and the Bible read closely in the spring tutorial."
     order: 2
     items:
       - work: sophocles-oedipus-the-king
@@ -147,7 +148,7 @@ segments:
         note: "Spring tutorial (Bible selections)"
   - id: year-3
     label: Year 3
-    description: "The seventeenth and eighteenth centuries: the scientific revolution, the social contract, and the novel. Descartes, Hobbes, Locke, Rousseau, Hume, Kant, and Shakespeare and Cervantes read alongside them."
+    description: "Knowledge, nature and law: Euclid and Descartes in the autumn, Aristotle, Lucretius, Newton and Darwin in the winter, Aquinas, Locke and Kant in the spring, with Virgil, Augustine and Dante in the tutorials."
     order: 3
     items:
       - work: euclid-elements
@@ -204,7 +205,7 @@ segments:
         note: "Spring tutorial"
   - id: year-4
     label: Year 4
-    description: "The nineteenth and twentieth centuries, and the books that made the modern arguments: Tocqueville, Marx, Darwin, Nietzsche, Dostoevsky, Freud, Weber, and the writers who answered them. The program ends where the present begins."
+    description: "Politics, ancient and American: Plutarch, Thucydides and Aristotle, then Smith and Marx, then the Declaration, the Constitution, Tocqueville and Lincoln. The program ends with Toni Morrison's Beloved and Plato's Phaedo."
     order: 4
     items:
       - work: plutarch-lives

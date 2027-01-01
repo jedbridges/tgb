@@ -35,6 +35,22 @@ for (const p of programs) {
     }
   }
 }
+
+/* A segment's description names authors, and the list under it changes when the school changes
+   its syllabus. Fifteen of them once named someone the school no longer assigned, or never
+   had, directly above a list that said otherwise. So any author the site knows who is named
+   in a description must be on that segment's own list. */
+const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const surname = (a: string) => plain(a).split(/\s+/).pop() ?? '';
+const surnames = new Set(programs.flatMap((p) => p.segments.flatMap((s) => s.items.map((i) => surname(i.author ?? '')))).filter((n) => /^[A-Z][a-z]{3,}$/.test(n)));
+for (const w of ['Bible', 'Philosophers', 'Assembly', 'Peasants', 'Court', 'Congress', 'Anonymous', 'Various']) surnames.delete(w);
+for (const p of programs) for (const s of p.segments) {
+  const listed = plain(s.items.map((i) => `${i.author ?? ''} ${i.title ?? ''} ${i.note ?? ''}`).join(' '));
+  const own = `${p.name} ${p.institution ?? ''}`;
+  for (const n of new Set(plain(s.description ?? '').match(/[A-Z][a-z]{3,}/g) ?? [])) {
+    if (surnames.has(n) && !listed.includes(n) && !own.includes(n)) err(`${p.id}/${s.id}: description names ${n}, who is not on that list`);
+  }
+}
 for (const slug of works.keys()) if (!referenced.has(slug)) warn(`work ${slug} is in no program`);
 
 // ISBNs

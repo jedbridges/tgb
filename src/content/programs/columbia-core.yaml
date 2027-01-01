@@ -18,13 +18,15 @@ description: >-
   listed with a note. The "Instructor's Choice" slots are not works and are omitted. Readings marked
   with an asterisk on Columbia's pages are supplied to students as excerpts in the course readers.
 sourceNote: "Literature Humanities syllabus (in effect since 2024-25), https://www.college.columbia.edu/core-curriculum/classes/literature-humanities, and Contemporary Civilization syllabus (current), https://www.college.columbia.edu/core-curriculum/classes/contemporary-civilization; syllabus start year confirmed against Literature Humanities Texts 1937-present, https://www.college.columbia.edu/core-curriculum/lit-hum-texts-1937-2020; checked 2026-09-21"
+listFor: "in effect since 2024-25"
+checked: "2026-09-21"
 segmentLabel: Course
 order: 2
 segments:
   - id: lit-hum
     label: Literature Humanities
     sublabel: First year (HUMA CC1001-1002)
-    description: "Literature Humanities, taken by every Columbia first-year since 1937: a year of the West's central literary works read in order, from the Iliad through Genesis, Greek tragedy, Virgil, Augustine, Dante, Montaigne, Shakespeare, Austen and Dostoevsky, in seminars of about twenty."
+    description: "Literature Humanities, taken by every Columbia first-year since 1937: a year of the West's central literary works read in order, from the Iliad through Genesis, Greek tragedy, Virgil, Augustine, Dante, Montaigne, Shakespeare, Austen, Woolf and Morrison, in seminars of about twenty."
     order: 1
     items:
       - work: enheduanna-exaltation-of-inanna

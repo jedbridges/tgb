@@ -178,6 +178,13 @@ blocked on setup, only on a session that can run `npm run growth`. The `ready` i
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2027-01-01: every school list checked against the school's own page. Notre Dame gained Kafka
+  and its published order, Chicago's spring Shakespeare became Macbeth, and fifteen year and
+  course descriptions stopped naming authors those lists do not assign (the validator now
+  refuses that). Program pages show which year a list is for and when it was last checked,
+  in the facts, the questions and the search description. The rules for the recurring check
+  are in `docs/curriculum-watch.md`. Link: found and chosen. Watch: impressions and click
+  through on `/programs/*`, and searches that carry a year.
 - 2027-01-01: Boston University Core Curriculum page (issue 138), built from the Core's own
   reading list for spring and fall 2026. The Core refreshes that list each semester, so
   recheck it in the autumn. Link: search and AI-assistant landings. Watch: the program rows
