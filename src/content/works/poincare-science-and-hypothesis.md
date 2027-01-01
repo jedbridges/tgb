@@ -17,9 +17,9 @@ recommendedEdition:
   title: Science and Hypothesis
   translator: Mélanie Frappier, Andrea Smith and David J. Stump
   publisher: Bloomsbury
-  year: 2018
+  year: 2022
   why: A fresh complete translation; the 1905 Dover text is the one in Great Books and is free online.
-  isbn13: "9781350026759"
+  isbn13: "9781350355576"
 cover:
   source: generated
 synopsis: >-

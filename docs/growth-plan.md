@@ -112,8 +112,8 @@ blocked on setup, only on a session that can run `npm run growth`. The `ready` i
   and program row that has no product link.
 - [#138](https://github.com/jedbridges/tgb/issues/138): more program pages, the strongest
   page type in search. Saint Mary's shipped on 2026-12-27, and Boston College,
-  Mercer and Boston University on 2027-01-01. Biola waits on a copy of its list; the rest
-  are skipped, for reasons given on the issue.
+  Mercer, Boston University and Biola on 2027-01-01. The rest are skipped, for reasons
+  given on the issue, which is done.
 - [#74](https://github.com/jedbridges/tgb/issues/74): check every Amazon buy link against
   the Creators API (item 2). Last because Amazon may still answer that the account is not
   eligible.
@@ -185,6 +185,9 @@ watch. Outcomes with figures go in `reports/growth-log.md`, not here.
   in the facts, the questions and the search description. The rules for the recurring check
   are in `docs/curriculum-watch.md`. Link: found and chosen. Watch: impressions and click
   through on `/programs/*`, and searches that carry a year.
+- 2027-01-01: Biola Torrey Honors College page (issue 138, the last of the set), built from
+  the college's Reading List dated 9 July 2025. Link: search and AI-assistant landings.
+  Watch: the program rows of `npm run growth` and GA4 landings on `/programs/*`.
 - 2027-01-01: Boston University Core Curriculum page (issue 138), built from the Core's own
   reading list for spring and fall 2026. The Core refreshes that list each semester, so
   recheck it in the autumn. Link: search and AI-assistant landings. Watch: the program rows
@@ -198,6 +201,13 @@ watch. Outcomes with figures go in `reports/growth-log.md`, not here.
   were checked and skipped, with the reason for each on the issue. Link: search and
   AI-assistant landings. Watch: the program rows of `npm run growth` and GA4 landings on
   `/programs/*`.
+- 2027-01-01: 43 buy links the Creators API check (issue 74) found dead or wrong now carry
+  the print ISBN of the same edition, each confirmed in a second record (Open Library, the
+  publisher or a shop) and looked up on Bookshop. Most had been ebook ISBNs, which have no
+  Amazon product page; three pointed at another book altogether. The two other rows it
+  flagged are the right book under a shorter title. Link: Handed off (4). Watch:
+  `affiliate_click` on the corrected guides. Rerun `npm run verify:amazon` whenever
+  recommended editions change.
 - 2026-12-29: Amazon searches for guides with no ISBN now include the translator, editor or
   publisher name, and program rows that name an edition but have no product page get a
   "Search Amazon" link (placement `program-search`) (issue 144; handed off). Watch:

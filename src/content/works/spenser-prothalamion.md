@@ -18,7 +18,7 @@ recommendedEdition:
   publisher: Penguin Classics
   year: 1999
   why: Richard McCabe's edition of everything but The Faerie Queene, with full glosses.
-  isbn13: "9780141939513"
+  isbn13: "9780140434453"
 cover:
   source: generated
 synopsis: >-

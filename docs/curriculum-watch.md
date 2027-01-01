@@ -19,6 +19,7 @@ how to update ours. A scheduled check reads it twice a month. The YAML files in
 | Boston College Perspectives | [Common texts](https://www.bc.edu/content/bc-web/schools/morrissey/departments/philosophy/undergraduate/perspectives-program/perspectives1.html) | Autumn |
 | Boston University Core | [Books](https://www.bu.edu/core/books) | Each semester. Spring 2027 not shown on 2027-01-01 |
 | Mercer | [The books](https://greatbooks.mercer.edu/the-books/) | Changes expected for 2026-27 and 2027-28 |
+| Biola Torrey | [Reading list](https://www.biola.edu/torrey/academics/reading-list) | The PDF is dated, 9 July 2025 on 2027-01-01. The site bars automated fetching of it, so never work around that: compare the date or link the page shows, and ask the owner for the file when it moves |
 
 The Harvard Classics, Great Books of the Western World and Adler's list are finished
 publications and are not watched.

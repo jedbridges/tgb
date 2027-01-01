@@ -18,9 +18,9 @@ recommendedEdition:
   title: The Betrothed
   translator: Michael F. Moore
   publisher: Modern Library
-  year: 2022
+  year: 2024
   why: The first new translation in fifty years, readable and complete; Bruce Penman's Penguin version is the older standard.
-  isbn13: "9780593241486"
+  isbn13: "9780812978810"
 cover:
   source: generated
 synopsis: >-

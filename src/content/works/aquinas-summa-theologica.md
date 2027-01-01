@@ -27,14 +27,14 @@ otherEditions:
     translator: Brian Davies and Brian Leftow
     publisher: Cambridge University Press
     year: 2006
-    isbn13: "9780521529921"
+    isbn13: "9780521528924"
     why: >-
       Modern English for the questions on God alone, which is all many courses assign.
   - title: Treatise on Law
     translator: Fathers of the English Dominican Province
     publisher: Hackett
     year: 2000
-    isbn13: "9780872206366"
+    isbn13: "9780872205482"
     why: >-
       The law questions in a thin paperback, which is the cheapest way to read the most assigned section.
 cover: { source: openlibrary, isbn13: "9780870610639" }
