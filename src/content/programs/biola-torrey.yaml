@@ -1,0 +1,236 @@
+name: Biola Torrey Honors College
+shortName: Biola Torrey
+aliases: ["Torrey Honors", "Torrey Honors College", "Torrey Honors Institute", "Biola University", "Biola"]
+kind: college
+institution: Biola University
+url: https://www.biola.edu/torrey/academics/reading-list
+partial: true
+description: >-
+  The Torrey Honors College is a general education program in the liberal arts for undergraduates at
+  Biola University. It works through the major books of Western civilization in discussion groups, with
+  special emphasis on the Bible and Christian authors. Its suggested sequence of courses runs across all
+  four years.
+
+  The list below follows The Reading List, the two-page document the college publishes for the program. It
+  is arranged by author and not by course, so the order here is mostly alphabetical and is not the order
+  students read in. Some works on the college's list are not yet on this site and are left out; they are
+  named in the source note.
+sourceNote: "The Reading List, Torrey Honors College, dated 9 July 2025, a PDF linked from https://www.biola.edu/torrey/academics/reading-list, with the program described at https://catalog.biola.edu/torrey/; checked 2027-01-01. Not listed because not yet on this site: Anselm, Why God Became Man; Aquinas, On Nature and Grace; Bernard of Clairvaux, On Loving God; Brontë, Jane Eyre; Chesterton, The Napoleon of Notting Hill and Orthodoxy; Cicero, On the Good Life; Eliot, Four Quartets; Eusebius, The History of the Church; Gregory of Nazianzus, On God and Christ; The Heidelberg Catechism; Herbert, Selected Poems; Hopkins, Selected Poems; Irenaeus, On the Apostolic Preaching; Justin Martyr, First and Second Apologies; King, Selected Speeches and Writings; Lewis, The Abolition of Man; Luther, Selected Writings; Rossetti, Selected Poems; Traherne, Centuries of Meditation; and Turgenev, Fathers and Sons."
+segmentLabel: List
+order: 14
+segments:
+  - id: reading-list
+    label: The Reading List
+    order: 1
+    items:
+      - work: bible
+        title: "The Bible"
+        author: "Bible"
+      - work: aeschylus-oresteia
+        title: "The Oresteia"
+        author: "Aeschylus"
+      - work: aquinas-summa-theologica
+        title: "Treatise on Law"
+        author: "Thomas Aquinas"
+        note: "Part of the Summa Theologica"
+      - work: aristotle-nicomachean-ethics
+        title: "Nicomachean Ethics"
+        author: "Aristotle"
+      - work: aristotle-physics
+        title: "Physics"
+        author: "Aristotle"
+      - work: athanasius-on-the-incarnation
+        title: "On the Incarnation"
+        author: "Athanasius"
+      - work: augustine-city-of-god
+        title: "The City of God Against the Pagans"
+        author: "Augustine"
+      - work: augustine-confessions
+        title: "Confessions"
+        author: "Augustine"
+      - work: augustine-on-christian-doctrine
+        title: "On Christian Teaching"
+        author: "Augustine"
+      - work: marcus-aurelius-meditations
+        title: "Meditations"
+        author: "Marcus Aurelius"
+      - work: austen-pride-and-prejudice
+        title: "Pride and Prejudice"
+        author: "Jane Austen"
+      - work: bacon-novum-organum
+        title: "The New Organon"
+        author: "Francis Bacon"
+      - work: boethius-consolation-of-philosophy
+        title: "The Consolation of Philosophy"
+        author: "Boethius"
+      - work: burke-reflections-on-the-revolution-in-france
+        title: "Reflections on the Revolution in France"
+        author: "Edmund Burke"
+      - work: calvin-institutes-of-the-christian-religion
+        title: "Institutes of the Christian Religion"
+        author: "John Calvin"
+      - work: chaucer-canterbury-tales
+        title: "The Canterbury Tales"
+        author: "Chaucer"
+      - work: dante-divine-comedy
+        title: "The Divine Comedy"
+        author: "Dante"
+      - work: darwin-origin-of-species
+        title: "The Origin of Species"
+        author: "Charles Darwin"
+      - work: declaration-of-independence
+        title: "The Declaration of Independence"
+        author: "Thomas Jefferson"
+      - work: us-constitution
+        title: "United States Constitution"
+        author: "Anonymous"
+      - work: descartes-meditations
+        title: "Meditations on First Philosophy"
+        author: "René Descartes"
+      - work: donne-poems
+        title: "Selected Poems"
+        author: "John Donne"
+      - work: dostoevsky-brothers-karamazov
+        title: "The Brothers Karamazov"
+        author: "Dostoevsky"
+      - work: douglass-narrative
+        title: "The Narrative"
+        author: "Frederick Douglass"
+      - work: douglass-selected-speeches
+        title: "Selected Speeches"
+        author: "Frederick Douglass"
+      - work: du-bois-souls-of-black-folk
+        title: "The Souls of Black Folk"
+        author: "W. E. B. Du Bois"
+      - work: emerson-essays
+        title: "Selected Essays"
+        author: "Ralph Waldo Emerson"
+      - work: euripides-bacchae
+        title: "The Bacchae"
+        author: "Euripides"
+      - work: freud-civilization-and-its-discontents
+        title: "Civilization and Its Discontents"
+        author: "Freud"
+      - work: hansberry-a-raisin-in-the-sun
+        title: "A Raisin in the Sun"
+        author: "Lorraine Hansberry"
+      - work: homer-iliad
+        title: "The Iliad"
+        author: "Homer"
+      - work: homer-odyssey
+        title: "The Odyssey"
+        author: "Homer"
+      - work: hume-enquiry-concerning-human-understanding
+        title: "An Enquiry Concerning Human Understanding"
+        author: "David Hume"
+      - work: johnson-rasselas
+        title: "The History of Rasselas"
+        author: "Samuel Johnson"
+      - work: kant-groundwork-of-the-metaphysics-of-morals
+        title: "Groundwork of the Metaphysics of Morals"
+        author: "Immanuel Kant"
+      - work: kierkegaard-fear-and-trembling
+        title: "Fear and Trembling"
+        author: "Kierkegaard"
+      - work: lincoln-selected-speeches
+        title: "Selected Speeches and Writings"
+        author: "Abraham Lincoln"
+      - work: locke-second-treatise-of-government
+        title: "Second Treatise of Government"
+        author: "John Locke"
+      - work: melville-moby-dick
+        title: "Moby-Dick"
+        author: "Herman Melville"
+      - work: milton-paradise-lost
+        title: "Paradise Lost"
+        author: "John Milton"
+      - work: newman-idea-of-a-university
+        title: "The Idea of a University"
+        author: "John Henry Newman"
+      - work: nietzsche-genealogy-of-morals
+        title: "On the Genealogy of Morals"
+        author: "Nietzsche"
+      - work: oconnor-a-good-man-is-hard-to-find
+        title: "Selected Stories"
+        author: "Flannery O'Connor"
+      - work: ovid-metamorphoses
+        title: "The Metamorphoses"
+        author: "Ovid"
+      - work: pascal-pensees
+        title: "Pensées"
+        author: "Blaise Pascal"
+      - work: plato-meno
+        title: "Meno"
+        author: "Plato"
+      - work: plato-phaedo
+        title: "Phaedo"
+        author: "Plato"
+      - work: plato-republic
+        title: "Republic"
+        author: "Plato"
+      - work: plato-symposium
+        title: "Symposium"
+        author: "Plato"
+      - work: plato-timaeus
+        title: "Timaeus"
+        author: "Plato"
+      - work: plutarch-lives
+        title: "Roman Lives"
+        author: "Plutarch"
+      - work: federalist-papers
+        title: "The Federalist Papers"
+        author: "Hamilton, Madison, Jay"
+      - work: shakespeare-as-you-like-it
+        title: "As You Like It"
+        author: "Shakespeare"
+      - work: shakespeare-hamlet
+        title: "Hamlet"
+        author: "Shakespeare"
+      - work: shakespeare-henry-v
+        title: "Henry V"
+        author: "Shakespeare"
+      - work: shakespeare-king-lear
+        title: "King Lear"
+        author: "Shakespeare"
+      - work: shakespeare-macbeth
+        title: "Macbeth"
+        author: "Shakespeare"
+      - work: shakespeare-midsummer-nights-dream
+        title: "A Midsummer Night's Dream"
+        author: "Shakespeare"
+      - work: shakespeare-richard-ii
+        title: "Richard II"
+        author: "Shakespeare"
+      - work: shakespeare-tempest
+        title: "The Tempest"
+        author: "Shakespeare"
+      - work: mary-shelley-frankenstein
+        title: "Frankenstein"
+        author: "Mary Shelley"
+      - work: sophocles-antigone
+        title: "Antigone"
+        author: "Sophocles"
+      - work: sophocles-oedipus-the-king
+        title: "Oedipus the King"
+        author: "Sophocles"
+      - work: spenser-faerie-queene
+        title: "The Faerie Queene"
+        author: "Edmund Spenser"
+      - work: thucydides-peloponnesian-war
+        title: "History of the Peloponnesian War"
+        author: "Thucydides"
+      - work: tocqueville-democracy-in-america
+        title: "Democracy in America"
+        author: "Alexis de Tocqueville"
+      - work: tolstoy-anna-karenina
+        title: "Anna Karenina"
+        author: "Tolstoy"
+      - work: virgil-aeneid
+        title: "The Aeneid"
+        author: "Virgil"
+      - work: wollstonecraft-vindication-of-the-rights-of-woman
+        title: "A Vindication of the Rights of Woman"
+        author: "Mary Wollstonecraft"
+      - work: wordsworth-poems
+        title: "Selected Poems"
+        author: "William Wordsworth"
