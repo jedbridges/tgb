@@ -1,0 +1,268 @@
+name: Mercer Great Books Program
+shortName: Mercer Great Books
+aliases: ["Mercer University", "Mercer University Great Books", "Mercer", "GBK"]
+kind: college
+institution: Mercer University
+url: https://greatbooks.mercer.edu/the-books/
+partial: true
+description: >-
+  The Great Books Program at Mercer University is a program of seven required courses, taught by
+  volunteers from the faculty of the College of Liberal Arts. Students begin with Among Gods and Heroes,
+  on Homer and the Greeks, and finish with The Age of Ambivalence, which opens with Dostoevsky. The
+  Great Books faculty choose the book lists together.
+
+  The list below follows the program's published Core book list, in its order. Where the list offers a
+  choice of works, each choice is shown with a note, and selections are marked. The program is reviewing
+  this Core and expects changes for 2026-27 and 2027-28. Some of the assigned works are not yet on this
+  site and are left out; they are named in the source note.
+sourceNote: "Core book list, https://greatbooks.mercer.edu/the-books/, with the program described at https://greatbooks.mercer.edu/; checked 2027-01-01. Not listed because not yet on this site: Josephus, The Jewish War, and Sulpicia, selected poems (GBK 202); Song of Songs, Ruth, the Gospel of Mark (a choice among the Synoptic Gospels), The Martyrdom of Perpetua and Felicity, and Hildegard of Bingen, Scivias (GBK 203); Bacon, Great Instauration (a choice), Cavendish, Blazing World, Montagu, Turkish Embassy Letters, and Equiano, Interesting Narrative (GBK 305); Austen, Persuasion, Marx, Capital, Volume 3 (a choice), and Romantic poetry including Wheatley, Barbauld and Charlotte Smith (GBK 306); Nietzsche, Twilight of the Idols, and Hurston, Their Eyes Were Watching God (GBK 407). Also left out, because the list does not say which texts: one play by Aeschylus (GBK 101), the Haitian Revolution documents (GBK 306), and the feminist and psychology texts (GBK 407)."
+segmentLabel: Course
+order: 12
+segments:
+  - id: gbk-101
+    label: "Among Gods and Heroes"
+    sublabel: "GBK 101"
+    order: 1
+    items:
+      - work: homer-iliad
+        title: "The Iliad"
+        author: "Homer"
+      - work: homer-odyssey
+        title: "The Odyssey"
+        author: "Homer"
+      - work: sappho-poems
+        title: "Poems"
+        author: "Sappho"
+        note: "Selections"
+      - work: herodotus-histories
+        title: "Histories"
+        author: "Herodotus"
+        note: "Herodotus or Thucydides, selections"
+      - work: thucydides-peloponnesian-war
+        title: "History of the Peloponnesian War"
+        author: "Thucydides"
+        note: "Herodotus or Thucydides, selections"
+      - work: sophocles-oedipus-the-king
+        title: "Oedipus the King"
+        author: "Sophocles"
+        note: "One play from the Oedipus cycle"
+      - work: sophocles-oedipus-at-colonus
+        title: "Oedipus at Colonus"
+        author: "Sophocles"
+        note: "One play from the Oedipus cycle"
+      - work: sophocles-antigone
+        title: "Antigone"
+        author: "Sophocles"
+        note: "One play from the Oedipus cycle"
+      - work: plato-apology
+        title: "Apology of Socrates"
+        author: "Plato"
+  - id: gbk-202
+    label: "Classical Cultures"
+    sublabel: "GBK 202"
+    order: 2
+    items:
+      - work: plato-meno
+        title: "Meno"
+        author: "Plato"
+      - work: plato-republic
+        title: "Republic"
+        author: "Plato"
+      - work: aristotle-nicomachean-ethics
+        title: "Nicomachean Ethics"
+        author: "Aristotle"
+      - work: euclid-elements
+        title: "Elements"
+        author: "Euclid"
+        note: "Book 1"
+      - work: virgil-aeneid
+        title: "Aeneid"
+        author: "Virgil"
+  - id: gbk-203
+    label: "The Hebrew and Christian Traditions"
+    sublabel: "GBK 203"
+    order: 3
+    items:
+      - work: bible-genesis
+        title: "Genesis"
+        author: "Bible"
+        note: "Chapters 1-22"
+      - work: bible-exodus
+        title: "Exodus"
+        author: "Bible"
+        note: "Chapters 1-24"
+      - work: bible-amos
+        title: "Amos"
+        author: "Bible"
+      - work: bible-isaiah
+        title: "Isaiah"
+        author: "Bible"
+        note: "Chapters 40-55"
+      - work: bible-job
+        title: "Job"
+        author: "Bible"
+        note: "Chapters 1-13, 38-42"
+      - work: bible-gospel-of-matthew
+        title: "Gospel of Matthew"
+        author: "Bible"
+        note: "One Synoptic Gospel"
+      - work: bible-gospel-of-luke
+        title: "Gospel of Luke"
+        author: "Bible"
+        note: "One Synoptic Gospel"
+      - work: bible-gospel-of-john
+        title: "Gospel of John"
+        author: "Bible"
+      - work: bible-acts
+        title: "Acts"
+        author: "Bible"
+        note: "Chapters 1-11, 15-17"
+      - work: bible-romans
+        title: "Romans"
+        author: "Bible"
+      - work: quran
+        title: "Qur'an"
+        author: "Anonymous"
+        note: "Selections"
+      - work: augustine-confessions
+        title: "Confessions"
+        author: "Augustine"
+        note: "Books 1-8"
+      - work: aquinas-summa-theologica
+        title: "Summa Theologica"
+        author: "Thomas Aquinas"
+        note: "Selections"
+  - id: gbk-304
+    label: "Order and Ingenuity"
+    sublabel: "GBK 304"
+    order: 4
+    items:
+      - work: arabian-nights
+        title: "1001 Arabian Nights"
+        author: "Anonymous"
+        note: "Selections"
+      - work: dante-divine-comedy
+        title: "The Divine Comedy"
+        author: "Dante"
+        note: "Selections"
+      - work: machiavelli-prince
+        title: "The Prince"
+        author: "Machiavelli"
+      - work: calvin-institutes-of-the-christian-religion
+        title: "Institutes of the Christian Religion"
+        author: "John Calvin"
+        note: "Selections"
+      - work: christine-de-pizan-book-of-the-city-of-ladies
+        title: "Book of the City of Ladies"
+        author: "Christine de Pizan"
+        note: "Selections"
+      - work: montaigne-essays
+        title: "Essays"
+        author: "Montaigne"
+        note: "Selections"
+      - work: cervantes-don-quixote
+        title: "Don Quixote"
+        author: "Cervantes"
+        note: "Selections"
+      - work: galileo-starry-messenger
+        title: "The Starry Messenger"
+        author: "Galileo"
+  - id: gbk-305
+    label: "The Modern Worldview"
+    sublabel: "GBK 305"
+    order: 5
+    items:
+      - work: shakespeare-hamlet
+        title: "Hamlet"
+        author: "Shakespeare"
+        note: "Hamlet or King Lear"
+      - work: shakespeare-king-lear
+        title: "King Lear"
+        author: "Shakespeare"
+        note: "Hamlet or King Lear"
+      - work: bacon-novum-organum
+        title: "Novum Organum"
+        author: "Francis Bacon"
+        note: "Novum Organum, Essays or Great Instauration, selections"
+      - work: bacon-essays
+        title: "Essays"
+        author: "Francis Bacon"
+        note: "Novum Organum, Essays or Great Instauration, selections"
+      - work: descartes-discourse-on-method
+        title: "Discourse on the Method"
+        author: "René Descartes"
+        note: "Descartes or Pascal"
+      - work: pascal-pensees
+        title: "Pensées"
+        author: "Blaise Pascal"
+        note: "Descartes or Pascal, selections"
+      - work: hobbes-leviathan
+        title: "Leviathan"
+        author: "Thomas Hobbes"
+        note: "Selections"
+      - work: locke-second-treatise-of-government
+        title: "Second Treatise of Government"
+        author: "John Locke"
+      - work: milton-paradise-lost
+        title: "Paradise Lost"
+        author: "John Milton"
+        note: "Selections"
+      - work: hume-enquiry-concerning-human-understanding
+        title: "An Enquiry Concerning Human Understanding"
+        author: "David Hume"
+        note: "Selections"
+      - work: voltaire-candide
+        title: "Candide"
+        author: "Voltaire"
+  - id: gbk-306
+    label: "Reason and Revolution"
+    sublabel: "GBK 306"
+    order: 6
+    items:
+      - work: darwin-origin-of-species
+        title: "On the Origin of Species"
+        author: "Charles Darwin"
+      - work: douglass-narrative
+        title: "Narrative of the Life of Frederick Douglass"
+        author: "Frederick Douglass"
+      - work: federalist-papers
+        title: "The Federalist Papers"
+        author: "Hamilton, Madison, Jay"
+      - work: declaration-of-independence
+        title: "The Declaration of Independence"
+        author: "Thomas Jefferson"
+      - work: us-constitution
+        title: "The United States Constitution"
+        author: "Anonymous"
+      - work: kant-groundwork-of-the-metaphysics-of-morals
+        title: "Grounding for the Metaphysics of Morals"
+        author: "Immanuel Kant"
+      - work: marx-communist-manifesto
+        title: "Communist Manifesto"
+        author: "Marx and Engels"
+        note: "The Manifesto or Capital, Volume 3"
+      - work: mary-shelley-frankenstein
+        title: "Frankenstein"
+        author: "Mary Shelley"
+        note: "1818 text"
+      - work: smith-wealth-of-nations
+        title: "Wealth of Nations"
+        author: "Adam Smith"
+      - work: wollstonecraft-vindication-of-the-rights-of-woman
+        title: "Vindication of the Rights of Woman"
+        author: "Mary Wollstonecraft"
+  - id: gbk-407
+    label: "The Age of Ambivalence"
+    sublabel: "GBK 407"
+    order: 7
+    items:
+      - work: dostoevsky-brothers-karamazov
+        title: "The Brothers Karamazov"
+        author: "Dostoevsky"
+      - work: weber-protestant-ethic
+        title: "The Protestant Ethic and the Spirit of Capitalism"
+        author: "Max Weber"
+        note: "Selections"
+      - work: du-bois-souls-of-black-folk
+        title: "The Souls of Black Folk"
+        author: "W. E. B. Du Bois"

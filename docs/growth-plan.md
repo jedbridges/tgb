@@ -177,6 +177,10 @@ blocked on setup, only on a session that can run `npm run growth`. The `ready` i
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2027-01-01: Mercer Great Books Program page (issue 138), built from the program's published
+  Core book list. Mercer expects to change that list for 2026-27 and 2027-28, so recheck it
+  in the autumn. Link: search and AI-assistant landings. Watch: the program rows of
+  `npm run growth` and GA4 landings on `/programs/*`.
 - 2027-01-01: Boston College Perspectives on Western Culture page (issue 138), built from the
   course's published Common and Recommended Texts. Biola, Shimer, Hillsdale, Dallas and Fadiman
   were checked and skipped, with the reason for each on the issue. Link: search and
