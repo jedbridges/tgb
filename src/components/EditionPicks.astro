@@ -40,7 +40,7 @@ const picks = [
           {(ed.publisher || ed.year) && <p class="pick__pub">{[ed.publisher, ed.year].filter(Boolean).join(', ')}</p>}
           {ed.why && <p class="pick__why">{ed.why}</p>}
           <p class="pick__buy">
-            <a class="btn" href={amazonUrl(info.target)} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={work.id} data-placement="picks" data-edition={key}>
+            <a class="btn" href={amazonUrl(info.target, 'guides')} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={work.id} data-placement="picks" data-edition={key}>
               Amazon<span class="visually-hidden">: the {info.editionName ?? info.short}, opens in a new tab</span>
             </a>
             <a class="btn" href={bookshopUrl(info.target)} target="_blank" rel="sponsored noopener" data-affiliate="bookshop" data-work={work.id} data-placement="picks" data-edition={key}>

@@ -1,6 +1,7 @@
 /** Post-build assertions on dist/. Fails the build on silent misconfiguration. */
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { pageTag } from '../src/lib/amazon-tags';
 
 /*
  * This runs as its own process, so it cannot inherit what astro.config resolved. It reads
@@ -33,7 +34,7 @@ for (const p of books) {
   const html = readFileSync(p, 'utf8');
   const lds = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   try { lds.forEach((m) => JSON.parse(m[1])); if (!lds.some((m) => m[1].includes('"Book"'))) jsonldBad++; } catch { jsonldBad++; }
-  if (tag && !html.includes(`tag=${tag}`)) tagBad++;
+  if (tag && !html.includes(`tag=${pageTag(tag, 'guides')}`)) tagBad++;
   if (shop && !html.includes(`bookshop.org/a/${shop}/`) && !html.includes(`affiliate=${shop}`)) shopBad++;
   for (const img of html.matchAll(/<img\b[^>]*>/g)) if (!/\bwidth=/.test(img[0]) || !/\bheight=/.test(img[0])) imgBad++;
 }
