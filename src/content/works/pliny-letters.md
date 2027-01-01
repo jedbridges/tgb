@@ -20,7 +20,7 @@ recommendedEdition:
   publisher: Penguin Classics
   year: 1969
   why: Complete, including the correspondence with Trajan, in a translation that reads easily.
-  isbn13: "9780141915944"
+  isbn13: "9780140441277"
 cover:
   source: generated
 synopsis: >-

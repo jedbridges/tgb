@@ -15,12 +15,19 @@ difficulty: 5
 length: epic
 pages: 700
 recommendedEdition:
-  title: The Guide of the Perplexed
+  title: The Guide of the Perplexed, Volume 1
   translator: Shlomo Pines
   publisher: University of Chicago Press
   year: 1963
   why: The scholarly standard in English, in two volumes, with Leo Strauss's essay on how to read the book.
-  isbn13: "9780226502274"
+  isbn13: "9780226502304"
+otherEditions:
+  - title: The Guide of the Perplexed, Volume 2
+    translator: Shlomo Pines
+    publisher: University of Chicago Press
+    year: 1963
+    why: Parts Two and Three, needed to finish the book, since Chicago sells the two volumes separately.
+    isbn13: "9780226502311"
 cover:
   source: generated
 synopsis: >-

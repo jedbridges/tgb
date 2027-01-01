@@ -34,7 +34,7 @@ otherEditions:
     translator: C. D. C. Reeve
     publisher: Hackett
     year: 2017
-    isbn13: "9781624666971"
+    isbn13: "9781624665578"
     why: >-
       Heavily annotated and cross-referenced to the Ethics, which is where many arguments are completed.
 cover: { source: openlibrary, isbn13: "9780226921846" }

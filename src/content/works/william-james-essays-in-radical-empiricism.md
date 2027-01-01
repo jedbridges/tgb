@@ -18,7 +18,7 @@ recommendedEdition:
   publisher: Dover
   year: 2003
   why: A cheap complete reprint of the 1912 collection; the Harvard critical edition is the scholarly text.
-  isbn13: "9780486149295"
+  isbn13: "9780486430942"
 cover:
   source: generated
 synopsis: >-

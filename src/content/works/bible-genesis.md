@@ -20,7 +20,7 @@ recommendedEdition:
   publisher: W. W. Norton
   year: 1996
   why: A literary translation that keeps the Hebrew rhythm, with commentary on nearly every verse.
-  isbn13: "9780393070262"
+  isbn13: "9780393316704"
 otherEditions:
   - title: The Five Books of Moses
     translator: Everett Fox

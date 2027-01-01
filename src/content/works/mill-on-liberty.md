@@ -17,7 +17,7 @@ recommendedEdition:
   publisher: Hackett
   year: 1978
   why: Elizabeth Rapaport's edition is cheap, well annotated and the one most courses assign.
-  isbn13: "9781603846172"
+  isbn13: "9780915144433"
 cover:
   source: generated
 synopsis: >-

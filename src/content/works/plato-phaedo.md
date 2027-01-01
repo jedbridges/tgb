@@ -27,7 +27,7 @@ otherEditions:
     translator: David Gallop
     publisher: Oxford World's Classics
     year: 2009
-    isbn13: "9780199540907"
+    isbn13: "9780199538935"
     why: >-
       A philosopher's translation with a commentary that takes the arguments apart properly.
   - title: The Last Days of Socrates
