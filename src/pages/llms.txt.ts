@@ -22,9 +22,9 @@ export const GET: APIRoute = async () => {
   const lines = [
     '# The Great Books',
     '',
-    `> Every work assigned by nine college Great Books and core-curriculum programs, in one place, with a reading guide for each, its themes, where it sits on each list, and the edition each program uses. ${works.length} works, ${authors.size} authors, nine programs. ${u('/')}`,
+    `> Every work assigned by ${programs.length} college Great Books and core-curriculum programs, in one place, with a reading guide for each, its themes, where it sits on each list, and the edition each program uses. ${works.length} works, ${authors.size} authors, ${programs.length} programs. ${u('/')}`,
     '',
-    'The nine lists are transcribed from each program\'s own published reading list, and every program page records the source and the date it was checked. The guides, bios and shelf notes are written for this site. Content is free to read and cite; a link back is appreciated. Program reading lists are facts and belong to nobody.',
+    `The ${programs.length} lists are transcribed from each program's own published reading list, and every program page records the source and the date it was checked. The guides, bios and shelf notes are written for this site. Content is free to read and cite; a link back is appreciated. Program reading lists are facts and belong to nobody.`,
     '',
     '## Books',
     '',
