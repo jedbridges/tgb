@@ -185,6 +185,11 @@ watch. Outcomes with figures go in `reports/growth-log.md`, not here.
   in the facts, the questions and the search description. The rules for the recurring check
   are in `docs/curriculum-watch.md`. Link: found and chosen. Watch: impressions and click
   through on `/programs/*`, and searches that carry a year.
+- 2027-01-01: the Columbia Core page opens with "Start with these books": the list's first
+  six works in program order, in their recommended editions, with both buy links. A program
+  opts in with `starters` in its front matter. Columbia is first because readers reach the
+  page and do not go on to a retailer. Link: Handed off (4). Watch: `affiliate_click` with
+  placement `starters`, before any other program gets one.
 - 2027-01-01: Biola Torrey Honors College page (issue 138, the last of the set), built from
   the college's Reading List dated 9 July 2025. Link: search and AI-assistant landings.
   Watch: the program rows of `npm run growth` and GA4 landings on `/programs/*`.

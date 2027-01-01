@@ -21,6 +21,7 @@ sourceNote: "Literature Humanities syllabus (in effect since 2024-25), https://w
 listFor: "in effect since 2024-25"
 checked: "2026-09-21"
 segmentLabel: Course
+starters: 6
 order: 2
 segments:
   - id: lit-hum
