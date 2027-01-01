@@ -1,4 +1,5 @@
 import notStocked from '~/assets/bookshop-missing.json';
+import { pageTag, type PageKind } from './amazon-tags';
 
 /** Single place for affiliate configuration. IDs come from env; blank IDs degrade to plain retailer links. */
 const AMAZON_TAG = (import.meta.env.AMAZON_ASSOCIATE_TAG as string | undefined)?.trim() || '';
@@ -33,7 +34,7 @@ export function isbn13ToAsin(isbn13?: string): string | undefined {
   return core + check;
 }
 
-export function amazonUrl(w: BuyTarget): string {
+export function amazonUrl(w: BuyTarget, page: PageKind = 'other'): string {
   const asin = w.asin ?? isbn13ToAsin(w.isbn13);
   const base = asin
     ? `https://www.amazon.com/dp/${asin}`
@@ -41,16 +42,16 @@ export function amazonUrl(w: BuyTarget): string {
       ? `https://www.amazon.com/s?k=${w.isbn13}&i=stripbooks`
       : `https://www.amazon.com/s?k=${encodeURIComponent([w.title, w.author, w.edition].filter(Boolean).join(' '))}&i=stripbooks`;
   const u = new URL(base);
-  if (AMAZON_TAG) { u.searchParams.set('tag', AMAZON_TAG); u.searchParams.set('linkCode', 'll1'); }
+  if (AMAZON_TAG) { u.searchParams.set('tag', pageTag(AMAZON_TAG, page)); u.searchParams.set('linkCode', 'll1'); }
   return u.toString();
 }
 
 /** A plain Amazon books search, for things with no single product page, like a secondhand set. */
-export function amazonSearchUrl(query: string): string {
+export function amazonSearchUrl(query: string, page: PageKind = 'other'): string {
   const u = new URL('https://www.amazon.com/s');
   u.searchParams.set('k', query);
   u.searchParams.set('i', 'stripbooks');
-  if (AMAZON_TAG) { u.searchParams.set('tag', AMAZON_TAG); u.searchParams.set('linkCode', 'll1'); }
+  if (AMAZON_TAG) { u.searchParams.set('tag', pageTag(AMAZON_TAG, page)); u.searchParams.set('linkCode', 'll1'); }
   return u.toString();
 }
 

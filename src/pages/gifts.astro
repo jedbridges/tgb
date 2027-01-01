@@ -76,7 +76,7 @@ const itemList = {
               </p>
               {ed.why && <p class="gift__why">{ed.why}</p>}
               <p class="gift__buy">
-                <a class="btn" href={amazonUrl(info.target)} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={w.id} data-placement="gifts" data-edition={editionKey(ed)}>
+                <a class="btn" href={amazonUrl(info.target, 'gifts')} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={w.id} data-placement="gifts" data-edition={editionKey(ed)}>
                   Amazon<span class="visually-hidden">: {w.data.title}, the {info.editionName ?? info.short}, opens in a new tab</span>
                 </a>
                 <a class="btn" href={bookshopUrl(info.target)} target="_blank" rel="sponsored noopener" data-affiliate="bookshop" data-work={w.id} data-placement="gifts" data-edition={editionKey(ed)}>
