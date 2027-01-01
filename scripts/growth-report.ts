@@ -199,7 +199,7 @@ async function ga4Property(token: string): Promise<string> {
   return pick.property.replace('properties/', '');
 }
 
-interface GaReport { rows?: { dimensionValues: { value: string }[]; metricValues: { value: string }[] }[] }
+interface GaReport { rows?: { dimensionValues?: { value: string }[]; metricValues: { value: string }[] }[] }
 
 async function clicksBy(token: string, property: string, dimension: string, from: Date, to: Date, event = 'affiliate_click') {
   const r = await call<GaReport>(token, `${GA_DATA}/properties/${property}:runReport`, {
@@ -210,7 +210,25 @@ async function clicksBy(token: string, property: string, dimension: string, from
     orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }],
     limit: 50,
   });
-  return (r.rows ?? []).map((row) => ({ key: row.dimensionValues[0].value, clicks: Number(row.metricValues[0].value) }));
+  return (r.rows ?? []).map((row) => ({ key: row.dimensionValues?.[0]?.value ?? '', clicks: Number(row.metricValues[0].value) }));
+}
+
+// Most GA4 traffic from these two countries is bots arriving direct, enough to drown the
+// readers, so the use report leaves them out. Buy clicks above keep every country, so the
+// running totals in reports/growth.csv stay comparable with earlier weeks.
+const BOT_COUNTRIES = ['Singapore', 'China'];
+
+/** Events and the readers behind them, one row per key, bots left out. */
+async function readersBy(token: string, property: string, dimension: string, metrics: string[], from: Date, to: Date) {
+  const r = await call<GaReport>(token, `${GA_DATA}/properties/${property}:runReport`, {
+    dateRanges: [{ startDate: ymd(from), endDate: ymd(to) }],
+    ...(dimension ? { dimensions: [{ name: dimension }] } : {}),
+    metrics: metrics.map((name) => ({ name })),
+    dimensionFilter: { notExpression: { filter: { fieldName: 'country', inListFilter: { values: BOT_COUNTRIES } } } },
+    orderBys: [{ metric: { metricName: metrics[0] }, desc: true }],
+    limit: 100,
+  });
+  return (r.rows ?? []).map((row) => ({ key: row.dimensionValues?.[0]?.value ?? '', values: row.metricValues.map((m) => Number(m.value)) }));
 }
 
 /** How many readers are on the list, if this machine holds the Buttondown key. A count and nothing else. */
@@ -352,6 +370,26 @@ try {
     ...(await subscribers()),
   );
   Object.assign(detail, { ga4Property: property, clicks: { total: clickTotal, byPage, placement, retailer }, signups });
+
+  // What readers use, and where a visit ends. A feature nobody touches is a candidate for
+  // removal (docs/team.md); a busy landing page that few engage with is one to fix.
+  const [all, events, eventsPrev, landings] = await Promise.all([
+    readersBy(token, property, '', ['totalUsers'], start, end),
+    readersBy(token, property, 'eventName', ['totalUsers', 'eventCount'], start, end),
+    readersBy(token, property, 'eventName', ['totalUsers', 'eventCount'], prevStart, prevEnd),
+    readersBy(token, property, 'landingPage', ['sessions', 'engagementRate'], start, end),
+  ]);
+  const readers = all[0]?.values[0] ?? 0;
+  const before = new Map(eventsPrev.map((e) => [e.key, e.values[0]]));
+  out.push(
+    '',
+    `What readers use (GA4, without ${BOT_COUNTRIES.join(' and ')}: ${readers} readers)`,
+    ...events.map((e) => `  ${String(e.values[0]).padStart(5)} readers (${before.get(e.key) ?? 0} before)  ${(readers ? (e.values[0] / readers) * 100 : 0).toFixed(1).padStart(5)}%  ${String(e.values[1]).padStart(5)} times  ${e.key}`),
+    '',
+    'Where visits start, and how many engage',
+    ...landings.slice(0, 20).map((l) => `  ${String(l.values[0]).padStart(5)} visits  ${(l.values[1] * 100).toFixed(0).padStart(3)}% engaged  ${l.key}`),
+  );
+  Object.assign(detail, { use: { readers, events, eventsPrev, landings } });
 } catch (err) {
   out.push('', `GA4: ${(err as Error).message}`);
 }
