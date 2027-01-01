@@ -19,6 +19,7 @@ description: >-
   with an asterisk on Columbia's pages are supplied to students as excerpts in the course readers.
 sourceNote: "Literature Humanities syllabus (in effect since 2024-25), https://www.college.columbia.edu/core-curriculum/classes/literature-humanities, and Contemporary Civilization syllabus (current), https://www.college.columbia.edu/core-curriculum/classes/contemporary-civilization; syllabus start year confirmed against Literature Humanities Texts 1937-present, https://www.college.columbia.edu/core-curriculum/lit-hum-texts-1937-2020; checked 2026-09-21"
 segmentLabel: Course
+starters: 6
 order: 2
 segments:
   - id: lit-hum

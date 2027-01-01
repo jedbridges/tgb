@@ -160,6 +160,8 @@ const programs = defineCollection({
     partial: z.boolean().default(false),
     sourceNote: z.string(),
     segmentLabel: z.string(),
+    /** How many of the list's first works to offer together at the top of the page, with buy links. */
+    starters: z.number().int().min(3).max(12).optional(),
     order: z.number().int(),
     /** For a published series sold as a boxed set: the words to search a retailer for. The
         sets are out of print and change hands secondhand, so this is a search, not an ISBN. */
