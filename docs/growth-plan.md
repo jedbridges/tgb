@@ -188,6 +188,10 @@ watch. Outcomes with figures go in `reports/growth-log.md`, not here.
   the two countries that send mostly bots left out. It is what the product role works from, and
   what decides whether a feature on trial stays (`docs/team.md`). Link: all of them. Watch:
   nothing moves on its own; it feeds the other changes.
+- 2027-01-01: Amazon links carry a tracking ID for the kind of page they are on: guides, reading
+  lists, the gift guide, everything else (`src/lib/amazon-tags.ts`). Amazon hides which titles
+  sold, but counts orders per ID. Link: Handed off (4). Watch: ordered items by tracking ID in
+  the Associates report. Sales before this date, and the weekly email, are under the store ID.
 - 2027-01-01: every school list checked against the school's own page. Notre Dame gained Kafka
   and its published order, Chicago's spring Shakespeare became Macbeth, and fifteen year and
   course descriptions stopped naming authors those lists do not assign (the validator now

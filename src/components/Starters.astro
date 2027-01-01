@@ -38,7 +38,7 @@ const picks = [...new Map(works.map((w) => [w.id, w])).values()].flatMap((work) 
             <span class="starter__meta ui">{info.editionName}</span>
           </div>
           <div class="starter__buy ui">
-            <a class="btn" href={amazonUrl(info.target)} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={work.id} data-edition={key} data-placement="starters">Amazon<span class="visually-hidden">: {work.data.title}, {info.editionName}, opens in a new tab</span></a>
+            <a class="btn" href={amazonUrl(info.target, 'lists')} target="_blank" rel="sponsored noopener" data-affiliate="amazon" data-work={work.id} data-edition={key} data-placement="starters">Amazon<span class="visually-hidden">: {work.data.title}, {info.editionName}, opens in a new tab</span></a>
             {bookshop && <a class="starter__alt" href={bookshopUrl(info.target)} target="_blank" rel="sponsored noopener" data-affiliate="bookshop" data-work={work.id} data-edition={key} data-placement="starters">Bookshop.org<span class="visually-hidden">: {work.data.title}, {info.editionName}, opens in a new tab</span></a>}
           </div>
         </li>
