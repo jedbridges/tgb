@@ -41,7 +41,7 @@ export const GET: APIRoute = async () => {
       out.push(s.items.map((it) => `- ${it.title ?? it.work.id}${it.author ? `, ${it.author}` : ''}`).join('\n'), '');
     }
   }
-  out.push('## Index of works', '', 'Title, author, date, difficulty, length, number of the nine lists that assign it, URL, the translation or edition we recommend, and where to read it free when it is out of copyright.', '');
+  out.push('## Index of works', '', `Title, author, date, difficulty, length, number of the ${programs.length} lists that assign it, URL, the translation or edition we recommend, and where to read it free when it is out of copyright.`, '');
   const { assigned } = await loadCatalog();
   const free = await loadFreeReads();
   for (const w of await sortedByAssignment(works)) {

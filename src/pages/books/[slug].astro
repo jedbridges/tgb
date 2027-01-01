@@ -142,7 +142,7 @@ const langCode: Record<string, string> = { greek: 'grc', latin: 'la', hebrew: 'h
         <h1 data-pagefind-meta="title" data-pagefind-weight="10">{d.title}</h1>
         {d.subtitle && <p class="work__subtitle" data-pagefind-weight="4">{d.subtitle}</p>}
         <p class="work__by">by <a href={authorUrl(author.id)} data-pagefind-weight="7">{author.data.name}</a>{d.originalTitle && <span class="work__orig"> · <span lang={langCode[d.language.id]}>{d.originalTitle}</span></span>}</p>
-        {count > 0 && <p class="work__assigned" data-pagefind-ignore>Assigned by <strong>{count}</strong> of the 9 reading lists{hasGuideHere ? '' : ', catalogue entry only'}</p>}
+        {count > 0 && <p class="work__assigned" data-pagefind-ignore>Assigned by <strong>{count}</strong> of the {programs.length} reading lists{hasGuideHere ? '' : ', catalogue entry only'}</p>}
         {/* What the book is comes before what to buy: a reader told the story first is
             the reader who wants the edition, and the edition sits right under the story,
             still in the first screen on a desktop. The facts follow as reference. */}
