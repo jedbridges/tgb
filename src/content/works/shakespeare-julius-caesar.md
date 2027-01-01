@@ -18,7 +18,7 @@ recommendedEdition:
   year: 2004
   isbn13: "9780743482745"
   why: Clear text and notes; the play's plain language makes it a common first Shakespeare.
-cover: { source: openlibrary, isbn13: "9780743482745" }
+cover: { source: generated }
 synopsis: >-
   Fearing that Caesar will make himself king, a group of Roman senators led by Cassius recruit the respected Brutus and stab Caesar to death in the Capitol on the Ides of March. Brutus lets Mark Antony speak at the funeral, and Antony's oration turns the crowd against the conspirators. Civil war follows. Brutus and Cassius quarrel bitterly in camp, are defeated by Antony and Octavius at Philippi, and each dies on his own sword. Caesar is killed halfway through a play named after him and has fewer lines than three other characters, and the second half belongs to the consequences.
 whyItMatters: >-

@@ -2,7 +2,7 @@
 kind: genres
 shelf: letters
 startHere: plato-apology
-startHereNote: "The speech Socrates gave at his trial, as Plato remembered it. Forty pages, on eight of the nine lists, and the place most programs begin."
+startHereNote: "The speech Socrates gave at his trial, as Plato remembered it. Forty pages, on eleven of the fourteen lists, and the place most programs begin."
 pairing:
   works: [cicero-on-duties, pascal-provincial-letters]
   note: "Cicero wrote On Duties as a letter to his son on how a Roman should live; Pascal wrote the Provincial Letters to a friend in the country to destroy the Jesuits' moral theology. The letter as instruction and the letter as weapon."

@@ -7,7 +7,7 @@ pairing:
   works: [woolf-to-the-lighthouse, beauvoir-second-sex]
   note: "Woolf wrote the novel in which a woman finishes her painting and has her vision; Beauvoir wrote the book that explained why that took until 1927. The art and the analysis of the same change."
 ---
-The century the programs are still deciding about. The nine lists agree on almost nothing after 1900, and the shelf is the union of their choices rather than a consensus: Freud, Woolf, Joyce, Kafka, Eliot, Heidegger, Wittgenstein, Arendt, Camus, Beauvoir, Orwell, Achebe, Morrison. What they share is that the certainties of the nineteenth century have gone and the books are about living without them.
+The century the programs are still deciding about. The lists agree on almost nothing after 1900, and the shelf is the union of their choices rather than a consensus: Freud, Woolf, Joyce, Kafka, Eliot, Heidegger, Wittgenstein, Arendt, Camus, Beauvoir, Orwell, Achebe, Morrison. What they share is that the certainties of the nineteenth century have gone and the books are about living without them.
 
 Freud is the most assigned, because psychoanalysis changed how every later book thought about a person. Einstein is here because relativity changed what the universe was, and William James because pragmatism was the American answer to a world without foundations. Du Bois's Souls of Black Folk opens the American twentieth century with the colour line, and Morrison's Beloved closes it.
 

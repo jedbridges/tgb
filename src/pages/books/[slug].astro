@@ -143,6 +143,9 @@ const langCode: Record<string, string> = { greek: 'grc', latin: 'la', hebrew: 'h
         {d.subtitle && <p class="work__subtitle" data-pagefind-weight="4">{d.subtitle}</p>}
         <p class="work__by">by <a href={authorUrl(author.id)} data-pagefind-weight="7">{author.data.name}</a>{d.originalTitle && <span class="work__orig"> · <span lang={langCode[d.language.id]}>{d.originalTitle}</span></span>}</p>
         {count > 0 && <p class="work__assigned" data-pagefind-ignore>Assigned by <strong>{count}</strong> of the {programs.length} reading lists{hasGuideHere ? '' : ', catalogue entry only'}</p>}
+        {/* On a phone the story pushes the edition below the first screen, and which
+            edition to get is the question most readers arrive with. */}
+        {pick.named && <p class="work__pick ui" data-pagefind-ignore>We recommend <a href="#buy-inline">{pick.editionName ?? pick.short}</a></p>}
         {/* What the book is comes before what to buy: a reader told the story first is
             the reader who wants the edition, and the edition sits right under the story,
             still in the first screen on a desktop. The facts follow as reference. */}
@@ -366,6 +369,9 @@ const langCode: Record<string, string> = { greek: 'grc', latin: 'la', hebrew: 'h
   .work__orig { color: var(--ink-mute); }
   .work__assigned { font-family: var(--font-ui); font-size: var(--step--1); color: var(--ink-soft); }
   .work__assigned strong { font-family: var(--font-display); font-size: var(--step-1); font-weight: var(--w-emph); color: var(--ink-strong); font-variant-numeric: tabular-nums; }
+  .work__pick { display: none; font-size: var(--step--1); color: var(--ink-soft); }
+  .work__pick a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -0.7rem; color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  #buy-inline { scroll-margin-top: var(--stick); }
   .work__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); margin: 0; padding: var(--s2) 0; border-top: var(--rule-section); border-bottom: var(--rule); }
   @media (max-width: 620px) { .work__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     /* Only two of the six facts carry a second gloss line, so without shared rows the labels
@@ -457,6 +463,7 @@ const langCode: Record<string, string> = { greek: 'grc', latin: 'la', hebrew: 'h
   @media (max-width: 420px) { .buybar__cta { padding-inline: 1.3em; } .buybar__title { font-size: var(--step-0); } }
   @media (max-width: 900px) {
     .stagebuy { display: none; }
+    .work__pick { display: block; }
     .buybar:not([hidden]) { display: flex; }
     .work { padding-bottom: 7rem; }  /* clears the fixed buy bar */
     .work__hero { grid-template-columns: 1fr; gap: var(--s2); }

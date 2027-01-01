@@ -13,7 +13,7 @@ have decided to read a great book and are stuck on the three questions that actu
 them: which book next, which edition or translation, and where to begin inside it.
 
 Students on or applying to a Great Books programme, second. They are not the reader the
-guides are written for, but the nine curricula are what makes the site credible, and a
+guides are written for, but the curricula are what makes the site credible, and a
 student searching for what St John's or the Columbia Core assigns is a common way in.
 
 ## Product Purpose
@@ -29,7 +29,7 @@ not as the measure.
 
 ## Positioning
 
-Nine reading lists reconciled into one catalogue, where every entry carries an opinion.
+Fourteen reading lists reconciled into one catalogue, where every entry carries an opinion.
 The guides say which translation to get and why, which specific parts to read if you read
 selectively, and what the book is arguing with. A list of titles is easy to copy; 689
 guides written to a house standard, each naming an edition and defending the choice, is
@@ -50,7 +50,7 @@ are the handoff, so they have to be right.
 
 ## Capabilities and Constraints
 
-- 689 works, 327 authors, 9 programmes, 71 shelf essays, all in Astro content collections.
+- 689 works, 327 authors, 14 programmes, 71 shelf essays, all in Astro content collections.
 - 479 works carry a recommended edition with a real ISBN, so the buy link is a product page
   rather than a search. The rest fall back to search, which is a known gap, not a design.
 - 91 works have the complete public domain text on the site, across 2,812 sections.
@@ -77,12 +77,12 @@ are the handoff, so they have to be right.
 
 ## Evidence on Hand
 
-Real: the 689 guides and 327 biographies in `src/content`, the nine programme lists, the
+Real: the 689 guides and 327 biographies in `src/content`, the fourteen programme lists, the
 2,812 text sections, the recommended editions with their reasons, live Amazon and Bookshop
 affiliate accounts.
 
 Absent, and not to be invented: there are no testimonials, no press, no case studies, no
-published traffic figures, and no endorsement from any of the nine programmes. The
+published traffic figures, and no endorsement from any of the programmes. The
 newsletter has one subscriber, the owner. Any future surface needing social proof has none
 to draw on and must not manufacture it.
 

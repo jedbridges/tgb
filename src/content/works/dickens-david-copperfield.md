@@ -20,7 +20,7 @@ recommendedEdition:
   year: 2004
   isbn13: "9780140439441"
   why: Jeremy Tambling's edition, with the original Browne illustrations and full notes.
-cover: { source: openlibrary, isbn13: "9780140439441" }
+cover: { source: generated }
 synopsis: >-
   David tells his own life from birth. His widowed mother marries the cruel Murdstone; David is sent to a brutal school, then to label bottles in a London warehouse, lodging with the hopeful, penniless Micawber. He runs away to his aunt Betsey Trotwood, who takes him in without hesitation, is properly educated for the first time, and eventually becomes a writer. Around him move Steerforth, the charming schoolfellow who seduces Little Em'ly; the fawning, secretly ambitious clerk Uriah Heep; his beloved but impractical child-wife Dora; and Agnes Wickfield, present all along, whom he comes to love only much later. Dickens called it his favourite child.
 whyItMatters: >-

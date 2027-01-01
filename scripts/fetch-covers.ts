@@ -36,6 +36,7 @@ const luminance = (hex: string) => { const [r, g, b] = [1, 3, 5].map((i) => pars
 
 async function fetchCover(keys: { kind: 'id' | 'olid' | 'isbn'; value: string }[], rejectTitlePages = false): Promise<Buffer | null> {
   for (const k of keys) {
+    if (k.kind === 'isbn' && REJECTED.has(k.value)) continue;
     const url = `https://covers.openlibrary.org/b/${k.kind}/${k.value}-L.jpg?default=false`;
     try {
       const res = await fetch(url, { headers: { 'User-Agent': 'the-great-books/1.0 (cover cache build)' } });
@@ -69,6 +70,39 @@ async function paleShare(buf: Buffer): Promise<number> {
   return pale / n;
 }
 const TITLE_PAGE = 0.5;
+
+/**
+ * ISBNs whose Open Library image was looked at and thrown out: a library's barcode or a
+ * rental sticker across the jacket, a blank board, a bare title page, a screenshot of a web
+ * page. No statistic catches these, so they are listed, and the work keeps its generated
+ * cover. Delete a line once Open Library has a clean jacket for that ISBN.
+ */
+const REJECTED = new Set([
+  '9780521479042', // conway-principles-of-the-most-ancient-and-modern-philosophy
+  '9780140439441', // dickens-david-copperfield
+  '9781854593726', // dryden-all-for-love
+  '9780802141323', // fanon-wretched-of-the-earth
+  '9780743273565', // fitzgerald-great-gatsby
+  '9781107604636', // hardy-mathematicians-apology
+  '9780061627019', // heidegger-what-is-metaphysics
+  '9780140444513', // hippocrates-works
+  '9780521348928', // kant-critique-of-judgment
+  '9781107401068', // kant-groundwork-of-the-metaphysics-of-morals
+  '9780486646244', // lavoisier-elements-of-chemistry
+  '9780684826806', // levi-if-this-is-a-man
+  '9780140447965', // lucretius-on-the-nature-of-things
+  '9780679772873', // mann-magic-mountain
+  '9780140445688', // marx-capital
+  '9780226671109', // plato-laws
+  '9780872201583', // plato-theaetetus
+  '9780140448153', // presocratics-fragments
+  '9780679600060', // proust-in-search-of-lost-time
+  '9780415474443', // russell-human-knowledge
+  '9780743482745', // shakespeare-julius-caesar
+  '9780393241754', // sor-juana-selected-works
+  '9780141439495', // swift-gullivers-travels
+  '9780674706255', // william-james-principles-of-psychology
+]);
 
 /** Normalised word overlap, for deciding which work an anthology cover belongs to. */
 const normTitle = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();

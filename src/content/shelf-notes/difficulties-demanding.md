@@ -2,7 +2,7 @@
 kind: difficulties
 shelf: demanding
 startHere: augustine-confessions
-startHereNote: "Two hundred pages, on seven lists, and the book that connects the ancient world to everything after. The first nine books are a story; the last four are the hard part, and the best."
+startHereNote: "Two hundred pages, on thirteen lists, and the book that connects the ancient world to everything after. The first nine books are a story; the last four are the hard part, and the best."
 pairing:
   works: [homer-iliad, hobbes-leviathan]
   note: "The two most assigned demanding books, one a poem about a war and one a treatise about avoiding one. Both are long, both are clear sentence by sentence, and both ask to be read whole before they make their full sense."

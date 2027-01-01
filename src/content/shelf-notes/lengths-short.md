@@ -2,10 +2,10 @@
 kind: lengths
 shelf: short
 startHere: plato-apology
-startHereNote: "Forty pages, on eight lists, and the place most programs begin. An afternoon, and the rest of the shelf opens from it."
+startHereNote: "Forty pages, on eleven lists, and the place most programs begin. An afternoon, and the rest of the shelf opens from it."
 pairing:
   works: [machiavelli-prince, marx-communist-manifesto]
-  note: "A hundred pages and forty, on nine lists and seven, and between them the two most influential short books on power ever written. Read both in a weekend and argue about them for a year."
+  note: "A hundred pages and forty, on thirteen lists and nine, and between them the two most influential short books on power ever written. Read both in a weekend and argue about them for a year."
 ---
 This is the largest length shelf, three hundred and sixty-five works, more than half the site, and it is the answer to the objection that the great books are too long. They are not, mostly. The Apology, the Crito, the Enchiridion, the Prince, the Manifesto, the Declaration, the Groundwork, Antigone, Oedipus, the Symposium, the Bacchae, Descartes's Meditations, Locke's Second Treatise, the Second Discourse: these are the most assigned works on the site, and every one of them is under a hundred and twenty pages.
 

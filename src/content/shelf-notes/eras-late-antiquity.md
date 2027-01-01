@@ -2,7 +2,7 @@
 kind: eras
 shelf: late-antiquity
 startHere: augustine-confessions
-startHereNote: "The first autobiography, and the book that connects the classical world to everything after it. Two hundred pages, on seven of the nine lists."
+startHereNote: "The first autobiography, and the book that connects the classical world to everything after it. Two hundred pages, on thirteen of the fourteen lists."
 pairing:
   works: [augustine-city-of-god, boethius-consolation-of-philosophy]
   note: "Augustine, as Rome fell, wrote the theology of history that replaced it; Boethius, in a Gothic prison a century later, wrote the last classical book. The beginning of the Middle Ages and the end of antiquity, side by side."

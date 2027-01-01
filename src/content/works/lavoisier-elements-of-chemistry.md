@@ -20,7 +20,7 @@ recommendedEdition:
   year: 1965
   isbn13: "9780486646244"
   why: An affordable reprint of the 1790 English translation, with the original plates.
-cover: { source: openlibrary, isbn13: "9780486646244" }
+cover: { source: generated }
 synopsis: >-
   The first modern chemistry textbook, published in the year the Revolution began and five years
   before its author was guillotined. Lavoisier sets out the theory that combustion, rusting and

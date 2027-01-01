@@ -75,7 +75,7 @@ const groups = bySegment ? shelves : [{ id: 'all', label: '', books: shelves.fla
   ))}
   <span class="visually-hidden" aria-live="polite" data-announce></span>
   <p class="bookcase__caption ui">
-    <span class="bookcase__hint">{all.length} works, spine out. <span class="bookcase__hint-fine">Take one down to see its cover.</span><span class="bookcase__hint-touch">Tap one to take it down.</span></span>
+    <span class="bookcase__hint">{new Set(all.map((b) => b.slug)).size} works, spine out. <span class="bookcase__hint-fine">Take one down to see its cover.</span><span class="bookcase__hint-touch">Tap one to take it down.</span></span>
   </p>
   <script type="application/json" class="bookcase__data" set:html={data}></script>
 </section>

@@ -33,9 +33,7 @@ otherEditions:
     publisher: Princeton University Press
     year: 2024
     why: A new translation from the German fourth edition, edited by Paul North, with extensive annotation.
-cover:
-  source: openlibrary
-  isbn13: "9780140445688"
+cover: { source: generated }
 synopsis: >-
   Marx's analysis of the capitalist mode of production, of which only the first volume appeared in his lifetime; Engels edited the second and third from his manuscripts. Volume I begins with the commodity and the distinction between use value and exchange value, derives money and capital, and argues that profit arises from surplus value, the unpaid portion of the working day. Long chapters on the factory, machinery and the English working day document the history of capital's growth from parliamentary reports and factory inspectors' testimony, and the book closes with primitive accumulation, the enclosures and the expropriation of the peasantry that made a class of wage labourers in the first place.
 whyItMatters: >-

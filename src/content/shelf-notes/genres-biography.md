@@ -2,7 +2,7 @@
 kind: genres
 shelf: biography
 startHere: augustine-confessions
-startHereNote: "The first autobiography, addressed to God, about a man who stole pears, kept a mistress, and could not make himself believe. On seven of the nine lists."
+startHereNote: "The first autobiography, addressed to God, about a man who stole pears, kept a mistress, and could not make himself believe. On thirteen of the fourteen lists."
 pairing:
   works: [plutarch-lives, boswell-life-of-johnson]
   note: "Plutarch wrote lives to show what greatness was; Boswell wrote one to show what a man was like, at dinner, in argument, in his cups. The biography of the exemplary and the biography of the particular."
