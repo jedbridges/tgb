@@ -19,7 +19,7 @@ recommendedEdition:
   publisher: Dover
   year: 2008
   why: Marian Evans's 1854 translation, the one English readers have always used, in a cheap reprint.
-  isbn13: "9780486119229"
+  isbn13: "9780486454214"
 cover:
   source: generated
 synopsis: >-

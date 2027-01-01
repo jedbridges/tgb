@@ -16,9 +16,9 @@ pages: 240
 recommendedEdition:
   title: As You Like It
   publisher: Folger Shakespeare Library (Simon and Schuster)
-  year: 2004
+  year: 2019
   why: Glosses the wordplay, which is most of the fun.
-  isbn13: "9781988120065"
+  isbn13: "9781982109400"
 cover:
   source: generated
 synopsis: >-

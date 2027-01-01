@@ -19,8 +19,8 @@ recommendedEdition:
   publisher: Hackett
   year: 1995
   why: A careful philosophical translation with notes, paired with the early dialogue on scepticism.
-  isbn13: "9781603848558"
-cover: { source: generated }
+  isbn13: "9780872202122"
+cover: { source: openlibrary, isbn13: "9780872202122" }
 synopsis: >-
   A dialogue between Augustine and his sixteen-year-old son Adeodatus, written soon after their
   return to Africa and shortly before the boy died. It opens with an innocuous question, what we

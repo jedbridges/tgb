@@ -18,7 +18,7 @@ recommendedEdition:
   publisher: Fortress Press
   year: 1970
   why: Prints the essay with the two other 1520 treatises it was written alongside.
-  isbn13: "9781451414295"
+  isbn13: "9780800616397"
 otherEditions:
   - title: The Freedom of a Christian, 1520
     translator: Timothy J. Wengert
