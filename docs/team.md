@@ -40,6 +40,9 @@ Times are Boise. Each role is a scheduled Claude agent.
 6. **Ask for a second pair of eyes on the big ones.** A PR that adds or removes a feature,
    changes the Worker, or changes how buy links are built carries `needs-review`. The
    reviewer clears it, or the manager does if it has waited a day. The owner does not.
+   Clearing means merging the PR once it is reviewed and green. Taking the label off does
+   not start auto-merge ([#160](https://github.com/jedbridges/tgb/issues/160)). For the same
+   reason open a PR ready: one marked ready after its checks pass is not picked up either.
 7. **What waits for the owner** (`chairman`): spending money, new accounts or sign-ins,
    contacting anyone, and breaking a rule in `PRODUCT.md`. Nothing else does.
 8. **The growth plan's limits apply to everyone.** Guides, biographies, shelf notes and edition

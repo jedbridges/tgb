@@ -83,7 +83,7 @@ its schedule and the rules they all share.
 | --- | --- | --- |
 | PM | Mondays | Measures, re-ranks the backlog, keeps at most three `growth` issues labelled `ready`, each with a definition of done and the metric to watch, and writes the chairman's brief |
 | Builder | Daily | Takes the top `ready` issue, builds it on a `growth/` branch from a fresh `origin/master`, runs the three checks, opens a PR that closes the issue, labels it `needs-review` |
-| Reviewer | Daily, after the builder | Reviews each `needs-review` PR against the rules above and the checks; removes `needs-review` (the auto-merge workflow then merges and deploys it) and confirms the live page, or labels it `needs-changes` with what to fix. Merges green Dependabot PRs itself, and merges a `chairman` PR only when the owner has said so |
+| Reviewer | Daily, after the builder | Reviews each `needs-review` PR against the rules above and the checks; merges it, which deploys it, and confirms the live page, or labels it `needs-changes` with what to fix. Merges green Dependabot PRs itself, and merges a `chairman` PR only when the owner has said so |
 | Chairman (the owner) | Weekly | Reads the brief, settles issues labelled `chairman`, does what only the owner can: accounts, keys and outreach |
 
 The rules that keep it safe:
