@@ -64,8 +64,8 @@ export const GROUPS: Group[] = [
   },
   {
     id: 'short',
-    label: 'Short enough to finish by New Year',
-    intro: 'Each is under 120 pages and fits a stocking.',
+    label: 'Short enough for a weekend',
+    intro: 'Each is under 120 pages and fits a coat pocket.',
     picks: [
       { slug: 'kafka-metamorphosis', note: 'A man wakes up as an insect, and his family\'s first worry is his job. Sixty pages, read in an afternoon, and hard to forget.' },
       { slug: 'woolf-a-room-of-ones-own', note: 'Woolf on money, rooms and why there was no woman Shakespeare. Witty enough to read aloud, and the easiest way into her.' },

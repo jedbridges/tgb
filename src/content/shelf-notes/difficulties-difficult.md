@@ -2,7 +2,7 @@
 kind: difficulties
 shelf: difficult
 startHere: plato-republic
-startHereNote: "The book the whole tradition is arguing with, on eight of the nine lists. Four hundred pages; read it with someone, and read Book 7 twice."
+startHereNote: "The book the whole tradition is arguing with, on thirteen of the fourteen lists. Four hundred pages; read it with someone, and read Book 7 twice."
 pairing:
   works: [kant-groundwork-of-the-metaphysics-of-morals, dante-divine-comedy]
   note: "Kant's sixty pages on the moral law and Dante's fourteen thousand lines through the afterlife are difficult in opposite ways: one because every sentence is dense, the other because every canto assumes a world. Both are on most lists, and both repay a guide."

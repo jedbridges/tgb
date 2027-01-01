@@ -139,7 +139,7 @@ const hints = [
   const loadNames = () => (names ??= fetch('/search-names.json').then((r) => r.json()).then((j) => j.authors as string[]).catch(() => []));
 
   const SEARCH_PLACEHOLDER = input.placeholder;
-  const ASK_PLACEHOLDER = 'Ask a question about the books…';
+  const ASK_PLACEHOLDER = 'Ask about the books…';
   function setMode(m: 'search' | 'ask') {
     if (mode === m) return;
     mode = m;

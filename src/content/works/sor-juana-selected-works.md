@@ -20,7 +20,7 @@ recommendedEdition:
   year: 2014
   isbn13: "9780393241754"
   why: Grossman's translation with an introduction by Julia Alvarez; includes the Response and First Dream.
-cover: { source: openlibrary, isbn13: "9780393241754" }
+cover: { source: generated }
 synopsis: >-
   The principal writings of the nun and scholar who was the leading poet of colonial Mexico. They include sonnets and other lyrics on love, jealousy, portraiture and death; the satirical poem Hombres necios, which turns on men who blame women for the faults men cause; the long philosophical poem First Dream, in which the soul rises by night toward total knowledge and falls back; and the Response to Sor Filotea, her defence of a woman's right to study, written to a bishop who had reproved her and published after her death.
 whyItMatters: >-

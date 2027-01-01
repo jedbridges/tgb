@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { parse } from 'yaml';
 import { readPrograms } from './lib/programs';
+import { numberWord } from '../src/lib/words';
 
 let errors = 0, warnings = 0;
 const err = (m: string) => { console.error(`✗ ${m}`); errors++; };
@@ -147,6 +148,13 @@ for (const [slug, { body }] of works) {
   const w = body.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
   const local = new Set<string>();
   for (let i = 0; i + 12 <= w.length; i++) { const g = w.slice(i, i + 12).join(' '); if (local.has(g)) continue; local.add(g); const o = grams.get(g); if (o && o !== slug) { err(`${slug} shares a 12-word run with ${o}: "${g}"`); break; } grams.set(g, slug); }
+}
+/* A shelf note that says "on eight of the nine lists" goes stale the day a list is added, and
+   the guides once read "12 of the 9". The total is checked here; the other number needs a
+   count when this fails. */
+for (const f of readdirSync('src/content/shelf-notes')) {
+  for (const [said, total] of readFileSync(`src/content/shelf-notes/${f}`, 'utf8').matchAll(/\bof the ([a-z]+) lists\b/g))
+    if (total !== numberWord(programs.length)) err(`shelf note ${f}: says "${said}", and there are ${programs.length} lists`);
 }
 /* The weekly email's running order. A dangling slug here would not fail the build, it
    would fail the Thursday job with nobody watching, so it is checked with everything else. */

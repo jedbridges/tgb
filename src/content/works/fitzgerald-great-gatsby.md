@@ -18,7 +18,7 @@ recommendedEdition:
   year: 2004
   isbn13: "9780743273565"
   why: The authorised text, based on the Cambridge edition, in the most widely available paperback.
-cover: { source: openlibrary, isbn13: "9780743273565" }
+cover: { source: generated }
 synopsis: >-
   Nick Carraway, a young Midwesterner selling bonds in New York in the summer of 1922, rents a modest cottage on Long Island next to the enormous mansion of Jay Gatsby, a mysterious millionaire of uncertain background who throws lavish, constantly rumored-about parties he barely seems to enjoy himself. Gatsby, it gradually emerges, has built his entire fortune and his house specifically to win back Daisy, Nick's own cousin, whom he loved intensely before the war and who has since married the wealthy and brutal Tom Buchanan. Their renewed affair ends in a hit-and-run death, a retaliatory murder, and a funeral almost no one from Gatsby's own famous parties actually bothers to attend.
 whyItMatters: >-

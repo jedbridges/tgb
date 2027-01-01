@@ -20,7 +20,7 @@ recommendedEdition:
   year: 2001
   isbn13: "9780140448153"
   why: A full selection of fragments and testimonies in a single volume, arranged by thinker and clearly introduced.
-cover: { source: openlibrary, isbn13: "9780140448153" }
+cover: { source: generated }
 synopsis: >-
   The surviving words of the Greek thinkers before Socrates, preserved as quotations and reports in later authors. They include the Milesians Thales, Anaximander and Anaximenes, who sought the single stuff of the world; Pythagoras and his school; Heraclitus on flux and the logos; Parmenides' poem arguing that what is cannot change; Zeno's paradoxes; Empedocles' four elements; Anaxagoras' mind; and the atomists Leucippus and Democritus. Xenophanes attacks the anthropomorphic gods, and the fragments of the sophists close the collection. Almost none of it survives whole: these are sentences quoted by later writers, often in order to disagree with them. Together the scraps mark the beginning of natural science and the moment when explanation by myth gives way to explanation by argument.
 whyItMatters: >-

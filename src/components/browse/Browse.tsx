@@ -240,7 +240,7 @@ export default function Browse({ facets, total }: { facets: Facets; total: numbe
           and the filters come after both. */}
       <div class="browse-search">
         <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" stroke-linecap="round" /></svg>
-        <input id="browse-q" type="search" value={s.q} placeholder="Search titles, authors, summaries…" aria-label="Search inside every book" onInput={(e) => set({ q: (e.target as HTMLInputElement).value })} />
+        <input id="browse-q" type="search" value={s.q} placeholder="Title, author, subject…" aria-label="Search inside every book" onInput={(e) => set({ q: (e.target as HTMLInputElement).value })} />
         {s.q && <button type="button" class="browse-search__clear" onClick={() => set({ q: '' })} aria-label="Clear search">×</button>}
       </div>
 

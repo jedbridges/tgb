@@ -18,7 +18,7 @@ recommendedEdition:
   year: 1983
   isbn13: "9780674706255"
   why: The complete critical text in one volume; the two-volume Dover reprint is the cheaper alternative.
-cover: { source: openlibrary, isbn13: "9780674706255" }
+cover: { source: generated }
 synopsis: >-
   James's two-volume foundation of American psychology, twelve years in the writing. It treats the brain and habit, the stream of thought, the consciousness of self, attention, memory, perception, reasoning, instinct, emotion and will, mixing physiology, introspection and literature. Its most famous chapters argue that consciousness is a continuous stream rather than a chain of ideas, that we feel sorry because we cry rather than the reverse, and that habit is the enormous flywheel of society. James treats consciousness as something that evolved because it does work, and ends by declaring the question of free will unanswerable by psychology and choosing, as a matter of will, to believe in it.
 whyItMatters: >-

@@ -33,9 +33,7 @@ otherEditions:
     year: 1993
     isbn13: "9780872201668"
     why: Cheap, short and widely assigned, bound with the essay on the supposed right to lie.
-cover:
-  source: openlibrary
-  isbn13: "9781107401068"
+cover: { source: generated }
 synopsis: >-
   Kant's short foundational work in ethics sets out to find the supreme principle of morality. Starting from the claim that nothing is good without qualification except a good will, he argues that moral worth lies in acting from duty rather than from inclination, and that duty is obedience to a law reason gives to itself. He formulates this law as the categorical imperative in several versions, including the demand to act only on maxims one could will to be universal laws and the demand to treat humanity always as an end and never merely as a means. The last section argues that morality and freedom imply each other, and that neither can be explained further.
 whyItMatters: >-

@@ -2,7 +2,7 @@
 kind: lengths
 shelf: epic
 startHere: cervantes-don-quixote
-startHereNote: "Nine hundred pages, on seven lists, and the funniest long book ever written. Read Part One first and decide about Part Two when you get there; most people keep going."
+startHereNote: "Nine hundred pages, on ten lists, and the funniest long book ever written. Read Part One first and decide about Part Two when you get there; most people keep going."
 pairing:
   works: [tolstoy-war-and-peace, george-eliot-middlemarch]
   note: "The two longest novels on the site and the two most often called the greatest. One is a war and a peace; the other is a provincial town. Read them a year apart and you will have a view on what the novel is for."

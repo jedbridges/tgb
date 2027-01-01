@@ -9,6 +9,7 @@ import { placeholderAuthor, loadCatalog, sortedByAssignment, hasGuide } from '~/
 import { programUrl, taxUrl, url } from '~/lib/url';
 import { websiteLd } from '~/lib/seo';
 import { giftSeason } from '~/lib/gifts';
+import { numberWord } from '~/lib/words';
 
 const { works, authors, programs } = await loadCatalog();
 const top = (await sortedByAssignment(works)).slice(0, 12);
@@ -75,7 +76,7 @@ const HEADLINE_WORDS = [
            anything, are answered inside the sentence rather than under the buttons. Under
            the buttons they read as a smaller second voice saying "and also". They take the
            site's own inline link style from base.css and need nothing of their own. -->
-      <p class="hero__lede">The ideas that built the West, argued out in the books themselves. {works.length} works, nine reading lists, a guide to each, <a href={url('/translations/')}>which translation to read</a>, and <a href={url('/free/')}>which you can read free</a>.</p>
+      <p class="hero__lede">The ideas that built the West, argued out in the books themselves. {works.length} works, {numberWord(programs.length)} reading lists, a guide to each, <a href={url('/translations/')}>which translation to read</a>, and <a href={url('/free/')}>which you can read free</a>.</p>
       <div class="hero__actions set-hold">
         <a class="btn btn--accent" href={url('/books/')}>Browse the shelf</a>
         <button class="btn" type="button" data-open-search="ask">Ask the books a question</button>
@@ -402,7 +403,7 @@ const HEADLINE_WORDS = [
   /* Wide enough that the longest name on the list, Great Books (Britannica), keeps one
      line. Rows take their height from their tallest name, so a single wrapped name opens a
      band of dead space under every short name beside it; the fix is to stop it wrapping
-     rather than to let the rules drift apart. Nine programs land as three rows of three. */
+     rather than to let the rules drift apart. */
   .proglist {
     list-style: none; margin: 0; padding: 0;
     display: grid; grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));

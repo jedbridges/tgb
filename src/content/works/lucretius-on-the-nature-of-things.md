@@ -34,9 +34,7 @@ otherEditions:
     year: 2008
     isbn13: "9780199555147"
     why: Line-numbered verse with notes that keep the physics straight.
-cover:
-  source: openlibrary
-  isbn13: "9780140447965"
+cover: { source: generated }
 synopsis: >-
   A Latin poem in six books, some 7,400 hexameter lines, expounding the philosophy of Epicurus to a Roman patron named Memmius. Books 1 and 2 argue that everything is made of atoms moving in a void, with an unpredictable swerve that leaves room for free will. Book 3 argues that the soul is material and dies with the body, so that death is nothing to us. Book 4 treats the senses, dreams and sexual passion. Book 5 gives the origin of the world, of life and of human society without any divine plan. Book 6 explains weather, earthquakes and disease, and ends with the plague at Athens.
 whyItMatters: >-
