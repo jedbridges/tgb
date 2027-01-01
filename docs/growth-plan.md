@@ -29,9 +29,11 @@ arriving, at no cost to anything else.
 
 These come from `PRODUCT.md` and bind every pass:
 
-- **Prose stays human-written.** No guide text, biography, shelf note or edition reason is
-  generated. Growth work may restructure, template, link and measure existing prose, and
-  may prepare research for the owner to write from. It does not write the prose.
+- **Prose stays human-written, except short intros.** No guide text, biography, shelf note or
+  edition reason is generated. Agents may write interface words, and an intro of up to three
+  sentences for a new page, from cited sources (the owner's decision, 2027-01-01). Growth work
+  may restructure, template, link and measure existing prose, and may prepare research for the
+  owner to write from.
 - **No invented evidence.** No testimonials, ratings, counts of readers, or endorsements.
 - **Count readers, do not follow them.** No new trackers, pixels or vendor scripts.
 - **The free texts stay free and whole.**
@@ -48,7 +50,8 @@ These come from `PRODUCT.md` and bind every pass:
 | Cloudflare Web Analytics | Real readers, visits, referrers, landing pages | `npm run report` |
 | Google Search Console | Queries, impressions, clicks, position, per page | `npm run growth` |
 | GA4 `affiliate_click` | Buy clicks by page, placement and retailer | `npm run growth` |
-| Amazon Associates, Bookshop | Orders and earnings | The owner, monthly |
+| GA4, every event | Which features readers use, and where visits start | `npm run growth` |
+| Amazon Associates, Bookshop | Orders and earnings | Finance, monthly |
 
 `npm run growth` needs a read-only Google service account (below). Each run appends to
 `reports/growth.csv` and writes the full detail to `reports/growth-YYYY-MM-DD.json`.
@@ -71,19 +74,22 @@ A one-time job for the owner, since it happens inside the owner's Google account
 
 ## The agent loop
 
-Three scheduled Claude agents work this plan on the owner's Mac, and the owner acts as
-chairman. GitHub issues are the queue between them, so every decision is visible there.
+The agents below work this plan, and the owner acts as chairman. GitHub issues are the queue
+between them, so every decision is visible there. They are part of a wider team, which also
+covers design, engineering, product, curriculum and finance: `docs/team.md` has every role,
+its schedule and the rules they all share.
 
 | Role | When | Job |
 | --- | --- | --- |
 | PM | Mondays | Measures, re-ranks the backlog, keeps at most three `growth` issues labelled `ready`, each with a definition of done and the metric to watch, and writes the chairman's brief |
 | Builder | Daily | Takes the top `ready` issue, builds it on a `growth/` branch from a fresh `origin/master`, runs the three checks, opens a PR that closes the issue, labels it `needs-review` |
 | Reviewer | Daily, after the builder | Reviews each `needs-review` PR against the rules above and the checks; removes `needs-review` (the auto-merge workflow then merges and deploys it) and confirms the live page, or labels it `needs-changes` with what to fix. Merges green Dependabot PRs itself, and merges a `chairman` PR only when the owner has said so |
-| Chairman (the owner) | Weekly | Reads the brief, settles issues labelled `chairman`, does what only the owner can: accounts, keys, outreach, and the monthly Amazon and Bookshop figures |
+| Chairman (the owner) | Weekly | Reads the brief, settles issues labelled `chairman`, does what only the owner can: accounts, keys and outreach |
 
 The rules that keep it safe:
 
-- **One change in flight.** The builder does nothing while a growth PR is open.
+- **One growth change in flight.** The builder does nothing while a PR from a `growth/` branch is
+  open. The other roles work on their own branches and do not hold it up.
 - **Anything the rules do not settle waits.** An agent unsure whether something is allowed
   labels the issue `chairman` and moves on; nobody acts on it until the owner answers.
 - **Nothing leaves the site.** No outreach, posting, emails, new accounts or spending. The
@@ -95,8 +101,8 @@ The rules that keep it safe:
   smoke checks and `scripts/verify-editions.ts` are the gate; the reviewer is a second look.
 
 Each week the PM also appends to `reports/growth-log.md` (private) with the figures and how
-the last change looks, and on the first Monday of a month asks the owner for the previous
-month's Amazon and Bookshop figures for `reports/earnings.csv`.
+the last change looks. Finance reads the previous month's Amazon and Bookshop figures on the
+2nd (`docs/team.md`).
 
 ## Backlog
 
@@ -178,6 +184,10 @@ blocked on setup, only on a session that can run `npm run growth`. The `ready` i
 Newest first. One line per shipped change: date, PR, the link it targets, the metric to
 watch. Outcomes with figures go in `reports/growth-log.md`, not here.
 
+- 2027-01-01: `npm run growth` reports which features readers use and where visits start, with
+  the two countries that send mostly bots left out. It is what the product role works from, and
+  what decides whether a feature on trial stays (`docs/team.md`). Link: all of them. Watch:
+  nothing moves on its own; it feeds the other changes.
 - 2027-01-01: every school list checked against the school's own page. Notre Dame gained Kafka
   and its published order, Chicago's spring Shakespeare became Macbeth, and fifteen year and
   course descriptions stopped naming authors those lists do not assign (the validator now

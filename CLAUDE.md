@@ -20,6 +20,8 @@ README.md has the commands.
   growth work may not do, the agent loop (PM, builder, reviewer) that works it, and the
   ranked backlog. Read it before growth work. The repository is public, so traffic, click
   and earnings figures never go in it, a commit or a PR; they stay in `reports/` (gitignored).
+- `docs/team.md` says which scheduled agents work on the site, what each looks after, the rules
+  they share, and which features are on trial. A scheduled role reads it before acting.
 - `docs/curriculum-watch.md` says where each school publishes its reading list, when it tends to
   change and how to update ours. Read it before touching `src/content/programs`.
 - `.claude/skills/impeccable/` is installed; run `/impeccable context` before design work.

@@ -90,9 +90,10 @@ to draw on and must not manufacture it.
 
 1. **Every entry carries an opinion.** A list of titles is a commodity; the recommendation
    and the reason are the product.
-2. **Prose stays human-written.** Guides are written and validated, never generated. The
-   weekly email assembles existing prose rather than composing new prose, for the same
-   reason.
+2. **Prose stays human-written.** Guides, biographies, shelf notes and edition reasons are
+   written and validated, never generated. The weekly email assembles existing prose rather
+   than composing new prose, for the same reason. The one exception the owner has made is an
+   intro of up to three sentences for a new page, drawn from cited sources.
 3. **The free texts stay free and whole.** No gate, no truncation, no account.
 4. **Count readers, do not follow them.** No accounts, no comments, nothing loaded from a
    vendor until a reader chooses to act.
