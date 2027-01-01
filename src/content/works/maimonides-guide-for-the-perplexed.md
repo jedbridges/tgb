@@ -28,8 +28,7 @@ otherEditions:
     year: 1963
     why: Parts Two and Three, needed to finish the book, since Chicago sells the two volumes separately.
     isbn13: "9780226502311"
-cover:
-  source: generated
+cover: { source: openlibrary, isbn13: "9780226502304" }
 synopsis: >-
   Written in Judeo-Arabic as a long letter to a former student, the Guide is addressed to readers who know both philosophy and the Law and cannot see how they fit. Part One reads the physical language of scripture, God's hand, place and speech, as figurative, and argues that nothing positive can be said of God at all, only what he is not. Part Two examines the Aristotelian proofs of God and the eternity of the world, defends creation as possible rather than demonstrated, and explains prophecy. Part Three turns to providence, the book of Job, evil, and the reasons behind the commandments.
 whyItMatters: >-

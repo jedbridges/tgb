@@ -29,7 +29,7 @@ otherEditions:
     why: Follows the sound of the Hebrew even further than Alter, laid out for reading aloud.
   - title: The King James Version
     why: The wording four centuries of English literature quotes and alludes to, which is a reason to have read it in this form at least once.
-cover: { source: generated }
+cover: { source: openlibrary, isbn13: "9780393316704" }
 synopsis: >-
   The first book of the Bible begins with two accounts of creation, the garden of Eden, Cain's murder of Abel, the flood and the tower of Babel. It then narrows to one family. God calls Abraham out of Mesopotamia with a promise of land and descendants; the promise passes through Isaac to Jacob, who wrestles with a stranger at a river and is renamed Israel. The last quarter follows Jacob's son Joseph, sold into Egypt by his brothers, who rises to govern the country and eventually saves and forgives the family that betrayed him.
 whyItMatters: >-
